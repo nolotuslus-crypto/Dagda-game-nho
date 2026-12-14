@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="wood">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f5ebe0">
+    <title>Tìm Điểm Khác Biệt - Spot the Difference</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Be Vietnam Pro sắc nét cho tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           HỆ THỐNG BIẾN GIAO DIỆN (4 THEMES)
+           ========================================================= */
+        :root, [data-theme="wood"] {
+            --bg-gradient: radial-gradient(circle at top, #f7ede2, #e6ccb2);
+            --panel-bg: #fffaf3;
+            --panel-sub-bg: #f5ebe0;
+            --panel-border: rgba(156, 102, 68, 0.25);
+            --text-primary: #3d2516;
+            --text-secondary: #7f5539;
+            --text-muted: #9c6644;
+            --btn-bg: #f5ebe0;
+            --btn-hover: #eddcd2;
+            --btn-border: rgba(156, 102, 68, 0.3);
+            --btn-text: #432818;
+            --pill-bg: rgba(176, 137, 104, 0.22);
+            --pill-active-bg: #fffdf9;
+            --pill-active-text: #9a3412;
+            --accent-primary: #b45309;
+            --accent-gradient: linear-gradient(135deg, #c2410c, #9a3412);
+            --frame-bg: #d4a373;
+            --frame-border: rgba(111, 69, 34, 0.45);
+            --frame-shadow: 0 14px 28px -6px rgba(67, 40, 24, 0.22), 0 4px 10px -3px rgba(67, 40, 24, 0.14);
+            --badge-bg: rgba(156, 102, 68, 0.16);
+            --badge-text: #582f0e;
+        }
+
+        [data-theme="dark"] {
+            --bg-gradient: radial-gradient(circle at top, #1e293b, #090d16);
+            --panel-bg: #131c2e;
+            --panel-sub-bg: #0f172a;
+            --panel-border: rgba(148, 163, 184, 0.18);
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --btn-bg: #1e293b;
+            --btn-hover: #273549;
+            --btn-border: rgba(148, 163, 184, 0.22);
+            --btn-text: #e2e8f0;
+            --pill-bg: #090d16;
+            --pill-active-bg: #1e293b;
+            --pill-active-text: #38bdf8;
+            --accent-primary: #38bdf8;
+            --accent-gradient: linear-gradient(135deg, #0284c7, #38bdf8);
+            --frame-bg: #182234;
+            --frame-border: rgba(56, 189, 248, 0.3);
+            --frame-shadow: 0 18px 32px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.14);
+            --badge-bg: rgba(56, 189, 248, 0.15);
+            --badge-text: #7dd3fc;
+        }
+
+        [data-theme="paper"] {
+            --bg-gradient: radial-gradient(circle at top, #f8fafc, #e2e8f0);
+            --panel-bg: #ffffff;
+            --panel-sub-bg: #f1f5f9;
+            --panel-border: rgba(59, 130, 246, 0.22);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --btn-bg: #eff6ff;
+            --btn-hover: #dbeafe;
+            --btn-border: rgba(59, 130, 246, 0.25);
+            --btn-text: #1e40af;
+            --pill-bg: #e2e8f0;
+            --pill-active-bg: #ffffff;
+            --pill-active-text: #1d4ed8;
+            --accent-primary: #2563eb;
+            --accent-gradient: linear-gradient(135deg, #2563eb, #1d4ed8);
+            --frame-bg: #e2e8f0;
+            --frame-border: rgba(37, 99, 235, 0.3);
+            --frame-shadow: 0 14px 26px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+            --badge-bg: #dbeafe;
+            --badge-text: #1e40af;
+        }
+
+        [data-theme="neon"] {
+            --bg-gradient: radial-gradient(circle at top, #170a33, #06030d);
+            --panel-bg: #0f0722;
+            --panel-sub-bg: #090416;
+            --panel-border: rgba(255, 42, 133, 0.34);
+            --text-primary: #f8fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #a78bfa;
+            --btn-bg: #1a0d36;
+            --btn-hover: #25134d;
+            --btn-border: rgba(0, 240, 255, 0.32);
+            --btn-text: #e0f2fe;
+            --pill-bg: #070312;
+            --pill-active-bg: #1e1040;
+            --pill-active-text: #00f0ff;
+            --accent-primary: #ff2a85;
+            --accent-gradient: linear-gradient(135deg, #ff2a85, #00f0ff);
+            --frame-bg: #0b051a;
+            --frame-border: rgba(0, 240, 255, 0.45);
+            --frame-shadow: 0 0 28px rgba(255, 42, 133, 0.22), 0 0 16px rgba(0, 240, 255, 0.2);
+            --badge-bg: rgba(255, 42, 133, 0.22);
+            --badge-text: #ff7ab8;
+        }
+
+        /* =========================================================
+           CẤU TRÚC TỔNG THỂ & RESPONSIVE
+           ========================================================= */
+        html, body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            overscroll-behavior: none;
+            overflow: hidden;
+            width: 100%;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s ease, color 0.25s ease;
+        }
+
+        .app-shell {
+            padding-top: max(6px, env(safe-area-inset-top));
+            padding-bottom: max(8px, env(safe-area-inset-bottom));
+            padding-left: max(8px, env(safe-area-inset-left));
+            padding-right: max(8px, env(safe-area-inset-right));
+            height: 100dvh;
+            width: 100%;
+        }
+
+        .theme-panel {
+            background-color: var(--panel-bg);
+            border-color: var(--panel-border);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .theme-sub-panel {
+            background-color: var(--panel-sub-bg);
+            border-color: var(--panel-border);
+        }
+
+        .theme-text-primary { color: var(--text-primary); }
+        .theme-text-secondary { color: var(--text-secondary); }
+        .theme-text-muted { color: var(--text-muted); }
+
+        .theme-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+        }
+
+        .theme-pill-group {
+            background-color: var(--pill-bg);
+        }
+
+        .theme-pill-active {
+            background-color: var(--pill-active-bg);
+            color: var(--pill-active-text);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+        }
+
+        .theme-btn {
+            background-color: var(--btn-bg);
+            border-color: var(--btn-border);
+            color: var(--btn-text);
+        }
+        .theme-btn:hover:not(:disabled) {
+            background-color: var(--btn-hover);
+        }
+
+        .theme-primary-cta {
+            background: var(--accent-gradient);
+            color: #ffffff;
+        }
+
+        .btn-game {
+            min-height: 40px;
+            transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease, opacity 0.15s ease;
+            touch-action: manipulation;
+        }
+        .btn-game:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+        .btn-game:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        /* Khung ảnh Canvas đôi */
+        .image-frame {
+            background: var(--frame-bg);
+            box-shadow: var(--frame-shadow), inset 0 0 0 1.5px var(--frame-border);
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        canvas.game-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        canvas.game-canvas.is-panning {
+            cursor: grabbing !important;
+        }
+
+        /* Chip chọn Theme */
+        .theme-chip {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .theme-chip.selected {
+            box-shadow: 0 0 0 2.5px var(--accent-primary);
+            transform: scale(1.06);
+        }
+
+        /* Trạng thái kéo thả file ảnh */
+        .drop-active {
+            outline: 3px dashed var(--accent-primary);
+            outline-offset: -4px;
+        }
+
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INPUT FILE ẨN ĐỂ CHỌN HÌNH TỪ MÁY -->
+    <input type="file" id="imageFileInput" accept="image/*" class="hidden">
+
+    <div id="appRoot" class="app-shell flex flex-col justify-between max-w-7xl mx-auto gap-1.5 sm:gap-2">
+
+        <!-- =========================================================
+             PHẦN 1: THANH ĐIỀU HƯỚNG & CÔNG CỤ TRÊN CÙNG
+             ========================================================= -->
+        <header class="theme-panel border rounded-2xl px-2.5 py-1.5 sm:px-4 sm:py-2 shadow-sm flex flex-wrap items-center justify-between gap-2 shrink-0">
+            
+            <!-- Bên trái: Tiêu đề + Nút Chọn hình từ máy + Tranh mẫu -->
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 pr-1">
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl theme-primary-cta flex items-center justify-center font-black text-sm sm:text-base shadow-sm">🔍</span>
+                    <div class="leading-tight">
+                        <h1 class="font-extrabold text-xs sm:text-sm md:text-base tracking-tight theme-text-primary">TÌM ĐIỂM KHÁC BIỆT</h1>
+                        <p id="imageSourceLabel" class="text-[10px] sm:text-[11px] theme-text-muted truncate max-w-[130px] sm:max-w-[200px]">Mẫu: Lâu Đài Kỳ Ảo</p>
+                    </div>
+                </div>
+
+                <!-- Nút Chọn Hình Từ Máy nổi bật -->
+                <button id="btnUploadPhoto" class="btn-game theme-primary-cta px-2.5 sm:px-3.5 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span>Chọn hình từ máy</span>
+                </button>
+
+                <!-- Nút mở danh sách tranh mẫu có sẵn -->
+                <button id="btnSampleGallery" class="btn-game theme-btn px-2.5 py-1.5 rounded-xl font-bold text-xs border flex items-center gap-1">
+                    <span>🖼️</span>
+                    <span class="hidden sm:inline">Tranh mẫu</span>
+                </button>
+            </div>
+
+            <!-- Ở giữa: Tiến độ tìm điểm lạ + Đồng hồ + Điểm số -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <!-- Số điểm khác đã tìm -->
+                <div class="theme-sub-panel border rounded-xl px-2.5 py-1 flex items-center gap-2">
+                    <div class="text-center">
+                        <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider theme-text-muted">Đã tìm</div>
+                        <div class="text-xs sm:text-base font-black theme-text-primary leading-tight">
+                            <span id="foundCountText" class="text-emerald-500">0</span><span class="opacity-50">/</span><span id="totalCountText">7</span>
+                        </div>
+                    </div>
+                    <div class="h-6 w-px bg-current opacity-15"></div>
+                    <div class="text-center">
+                        <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider theme-text-muted">Thời gian</div>
+                        <div id="timerText" class="text-xs sm:text-base font-extrabold tabular-nums theme-text-primary leading-tight">00:00</div>
+                    </div>
+                    <div class="hidden md:block h-6 w-px bg-current opacity-15"></div>
+                    <div class="hidden md:block text-center">
+                        <div class="text-[10px] font-bold uppercase tracking-wider theme-text-muted">Điểm</div>
+                        <div id="scoreText" class="text-base font-black tabular-nums text-amber-500 leading-tight">0</div>
+                    </div>
+                </div>
+
+                <!-- Chọn số lượng điểm lạ (Mức độ) -->
+                <div class="hidden xl:flex items-center theme-pill-group p-1 rounded-xl gap-1">
+                    <button data-diff="5" class="diff-btn px-2.5 py-1 rounded-lg text-xs font-semibold theme-text-muted">Dễ (5)</button>
+                    <button data-diff="7" class="diff-btn px-2.5 py-1 rounded-lg text-xs font-bold theme-pill-active">Vừa (7)</button>
+                    <button data-diff="10" class="diff-btn px-2.5 py-1 rounded-lg text-xs font-semibold theme-text-muted">Khó (10)</button>
+                </div>
+            </div>
+
+            <!-- Bên phải: 4 Theme + Bật/Tắt Âm thanh -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Chọn nhanh 4 Theme -->
+                <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl theme-sub-panel border" title="Đổi giao diện (Theme)">
+                    <button data-theme-id="wood" title="Gỗ Ấm Cổ Điển" class="theme-chip selected w-5 h-5 rounded-full border border-amber-900/40" style="background: linear-gradient(135deg, #eab676, #a46835);"></button>
+                    <button data-theme-id="dark" title="Ban Đêm Hiện Đại" class="theme-chip w-5 h-5 rounded-full border border-slate-500/50" style="background: linear-gradient(135deg, #1e293b, #38bdf8);"></button>
+                    <button data-theme-id="paper" title="Giấy Sổ Tay Sáng" class="theme-chip w-5 h-5 rounded-full border border-blue-400/60" style="background: linear-gradient(135deg, #ffffff 55%, #2563eb 100%);"></button>
+                    <button data-theme-id="neon" title="Cyberpunk Neon" class="theme-chip w-5 h-5 rounded-full border border-pink-500/60" style="background: linear-gradient(135deg, #ff2a85, #00f0ff);"></button>
+                </div>
+
+                <!-- Nút Âm thanh -->
+                <button id="btnSoundToggle" title="Bật / Tắt âm thanh" class="btn-game theme-btn px-2.5 rounded-xl border flex items-center justify-center">
+                    <svg id="iconSoundOn" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="iconSoundOff" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 opacity-45 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             PHẦN 2: KHU VỰC SO SÁNH 2 HÌNH SONG SONG (TRÁI & PHẢI)
+             ========================================================= -->
+        <main id="arenaContainer" class="flex-1 min-h-0 w-full flex flex-col md:flex-row items-center justify-center gap-2 sm:gap-3 relative">
+            
+            <!-- KHUNG HÌNH 1: HÌNH GỐC (BÊN TRÁI / PHÍA TRÊN) -->
+            <div id="leftFrameWrapper" class="image-frame p-1.5 sm:p-2 flex items-center justify-center">
+                <canvas id="canvasLeft" class="game-canvas"></canvas>
+                <div class="pointer-events-none absolute top-2.5 left-2.5 bg-slate-900/75 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-lg backdrop-blur-xs border border-white/15 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                    <span>HÌNH GỐC</span>
+                </div>
+            </div>
+
+            <!-- KHUNG HÌNH 2: HÌNH ĐÃ CHẾ THÊM ĐIỂM LẠ (BÊN PHẢI / PHÍA DƯỚI) -->
+            <div id="rightFrameWrapper" class="image-frame p-1.5 sm:p-2 flex items-center justify-center">
+                <canvas id="canvasRight" class="game-canvas"></canvas>
+                <div class="pointer-events-none absolute top-2.5 left-2.5 bg-slate-900/75 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-lg backdrop-blur-xs border border-white/15 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span>HÌNH CHẾ ĐIỂM LẠ</span>
+                </div>
+            </div>
+
+            <!-- Thông báo nổi (Toast) -->
+            <div id="toastMessage" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute top-2 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-lg whitespace-nowrap z-30 border border-white/15">
+                Thông báo
+            </div>
+
+            <!-- =========================================================
+                 MODAL HOÀN THÀNH MÀN CHƠI (CHIẾN THẮNG)
+                 ========================================================= -->
+            <div id="victoryModal" class="hidden absolute inset-0 bg-slate-950/65 backdrop-blur-xs rounded-2xl flex items-center justify-center p-4 z-40">
+                <div class="modal-animate theme-panel rounded-2xl p-5 sm:p-6 max-w-sm w-full shadow-2xl border text-center">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-emerald-500/15 text-4xl flex items-center justify-center shadow-inner">
+                        🎉
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold theme-text-primary mb-1">Xuất Sắc! Đã Tìm Hết!</h2>
+                    <p class="text-xs sm:text-sm theme-text-secondary mb-4">Bạn đã phát hiện toàn bộ điểm lạ trên bức hình.</p>
+
+                    <div class="grid grid-cols-3 gap-2 theme-sub-panel p-3 rounded-xl border mb-4">
+                        <div>
+                            <div class="text-[10px] font-bold uppercase theme-text-muted">Thời gian</div>
+                            <div id="winTimeStat" class="text-base font-black theme-text-primary">00:25</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase theme-text-muted">Điểm số</div>
+                            <div id="winScoreStat" class="text-base font-black text-amber-500">700</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase theme-text-muted">Chính xác</div>
+                            <div id="winAccuracyStat" class="text-base font-black text-emerald-500">100%</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <button id="btnPlayAgainReroll" class="btn-game theme-primary-cta w-full py-2.5 px-4 rounded-xl font-bold text-sm shadow-md">
+                            ✨ Chế điểm lạ mới trên ảnh này
+                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="btnVictoryUpload" class="btn-game theme-btn py-2 px-3 rounded-xl font-bold text-xs border">
+                                📁 Chọn ảnh khác
+                            </button>
+                            <button id="btnVictoryViewBoard" class="btn-game theme-btn py-2 px-3 rounded-xl font-bold text-xs border">
+                                🔍 Xem lại hình
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 MODAL CHỌN TRANH MẪU CÓ SẴN
+                 ========================================================= -->
+            <div id="sampleModal" class="hidden absolute inset-0 bg-slate-950/65 backdrop-blur-xs rounded-2xl flex items-center justify-center p-4 z-40">
+                <div class="modal-animate theme-panel rounded-2xl p-5 max-w-md w-full shadow-2xl border">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base sm:text-lg font-extrabold theme-text-primary">Chọn Tranh Mẫu Hoặc Tải Ảnh</h3>
+                        <button id="btnCloseSampleModal" class="p-1.5 rounded-lg theme-btn border text-xs font-bold">✕</button>
+                    </div>
+                    <p class="text-xs theme-text-muted mb-3">Chọn một bức tranh vẽ sẵn bên dưới hoặc tải ảnh bất kỳ từ thiết bị của bạn:</p>
+
+                    <div class="grid grid-cols-3 gap-2.5 mb-4">
+                        <button data-sample="castle" class="sample-pick-btn theme-sub-panel hover:opacity-90 border rounded-xl p-2 text-center flex flex-col items-center gap-1.5 transition">
+                            <canvas id="thumbCastle" width="120" height="90" class="w-full rounded-lg shadow-xs"></canvas>
+                            <span class="text-xs font-bold theme-text-primary">Lâu Đài Kỳ Ảo</span>
+                        </button>
+                        <button data-sample="cafe" class="sample-pick-btn theme-sub-panel hover:opacity-90 border rounded-xl p-2 text-center flex flex-col items-center gap-1.5 transition">
+                            <canvas id="thumbCafe" width="120" height="90" class="w-full rounded-lg shadow-xs"></canvas>
+                            <span class="text-xs font-bold theme-text-primary">Phố Cổ & Quán</span>
+                        </button>
+                        <button data-sample="space" class="sample-pick-btn theme-sub-panel hover:opacity-90 border rounded-xl p-2 text-center flex flex-col items-center gap-1.5 transition">
+                            <canvas id="thumbSpace" width="120" height="90" class="w-full rounded-lg shadow-xs"></canvas>
+                            <span class="text-xs font-bold theme-text-primary">Vũ Trụ Huyền Bí</span>
+                        </button>
+                    </div>
+
+                    <button id="btnSampleModalUpload" class="btn-game theme-primary-cta w-full py-2.5 px-4 rounded-xl font-bold text-sm shadow-md flex items-center justify-center gap-2">
+                        <span>📁 Tải hình từ máy tính / điện thoại</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- =========================================================
+             PHẦN 3: THANH ĐIỀU KHIỂN ZOOM ĐỒNG BỘ & TRỢ GIÚP DƯỚI ĐÁY
+             ========================================================= -->
+        <footer class="theme-panel border rounded-2xl px-2.5 py-1.5 sm:px-4 sm:py-2 shadow-sm flex flex-wrap items-center justify-between gap-2 shrink-0">
+            
+            <!-- Nhóm 1: Điều khiển Zoom đồng bộ cả 2 hình -->
+            <div class="flex items-center gap-1 theme-sub-panel p-1 rounded-xl border">
+                <button id="btnZoomOut" title="Thu nhỏ cả 2 hình" class="btn-game theme-btn px-2.5 rounded-lg font-black text-sm border border-transparent">
+                    −
+                </button>
+                <button id="btnZoomReset" title="Đặt lại kích thước 100%" class="btn-game px-2 rounded-lg text-xs font-extrabold tabular-nums theme-text-primary">
+                    <span id="zoomPercentText">100%</span>
+                </button>
+                <button id="btnZoomIn" title="Phóng to đồng bộ cả 2 hình" class="btn-game theme-btn px-2.5 rounded-lg font-black text-sm border border-transparent">
+                    +
+                </button>
+                <button id="btnZoomFit" title="Thu về toàn cảnh" class="hidden btn-game theme-btn px-2 rounded-lg text-xs font-bold border border-transparent">
+                    1:1
+                </button>
+            </div>
+
+            <!-- Nhóm 2: Mức độ số điểm khác (hiện trên mobile/tablet) -->
+            <div class="flex xl:hidden items-center theme-pill-group p-1 rounded-xl gap-0.5">
+                <button data-diff="5" class="diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold theme-text-muted">5 điểm</button>
+                <button data-diff="7" class="diff-btn px-2 py-1.5 rounded-lg text-[11px] font-bold theme-pill-active">7 điểm</button>
+                <button data-diff="10" class="diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold theme-text-muted">10 điểm</button>
+            </div>
+
+            <!-- Nhóm 3: Các nút hỗ trợ chơi dễ dàng -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Nút Chế lại điểm khác mới -->
+                <button id="btnReroll" title="Tạo bộ điểm khác mới ngẫu nhiên trên hình hiện tại" class="btn-game theme-btn px-2.5 sm:px-3.5 rounded-xl font-bold text-xs border flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                    </svg>
+                    <span>Đổi điểm lạ</span>
+                </button>
+
+                <!-- Nút So sánh nháy nhanh (Giữ để chớp giữa ảnh gốc và ảnh chế) -->
+                <button id="btnPeekCompare" title="Nhấn giữ để nháy so sánh nhanh" class="btn-game theme-btn px-2.5 sm:px-3.5 rounded-xl font-bold text-xs border flex items-center gap-1.5">
+                    <span>👁️</span>
+                    <span class="hidden sm:inline">So sánh</span>
+                </button>
+
+                <!-- Nút Gợi ý khoanh vùng 1 điểm chưa tìm ra -->
+                <button id="btnHint" class="btn-game theme-primary-cta px-3 sm:px-4 rounded-xl font-bold text-xs shadow-sm flex items-center gap-1.5">
+                    <span>💡</span>
+                    <span>Gợi ý</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * 1. HỆ THỐNG ÂM THANH TỔNG HỢP (WEB AUDIO API)
+         */
+        class SoundFX {
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            vibrate(pattern) {
+                if (navigator.vibrate) {
+                    try { navigator.vibrate(pattern); } catch (_) {}
+                }
+            }
+
+            playFound(combo = 1) {
+                this.vibrate([18, 30, 25]);
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const baseFreq = Math.min(880, 523.25 + (combo - 1) * 45);
+                const notes = [baseFreq, baseFreq * 1.25, baseFreq * 1.5];
+
+                notes.forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    const t = now + i * 0.055;
+                    osc.frequency.setValueAtTime(freq, t);
+
+                    gain.gain.setValueAtTime(0.18, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.25);
+                });
+            }
+
+            playMiss() {
+                this.vibrate(35);
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(190, now);
+                osc.frequency.exponentialRampToValueAtTime(110, now + 0.14);
+
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.16);
+            }
+
+            playHint() {
+                this.vibrate(15);
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(740, now);
+                osc.frequency.exponentialRampToValueAtTime(980, now + 0.18);
+
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.23);
+            }
+
+            playWin() {
+                this.vibrate([40, 50, 60, 50, 100]);
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const fanfare = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                fanfare.forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    const t = now + i * 0.09;
+                    osc.frequency.setValueAtTime(freq, t);
+
+                    gain.gain.setValueAtTime(0.22, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.44);
+                });
+            }
+        }
+
+        /**
+         * 2. TRÌNH VẼ TRANH MẪU SẮC NÉT (KHÔNG CẦN MẠNG)
+         */
+        class SampleArtGenerator {
+            static renderToCanvas(type, width = 900, height = 675) {
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+
+                if (type === 'castle') {
+                    this.drawCastleScene(ctx, width, height);
+                } else if (type === 'cafe') {
+                    this.drawCafeScene(ctx, width, height);
+                } else {
+                    this.drawSpaceScene(ctx, width, height);
+                }
+                return canvas;
+            }
+
+            static drawCastleScene(ctx, w, h) {
+                // Bầu trời hoàng hôn rực rỡ
+                const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+                sky.addColorStop(0, '#1e3a8a');
+                sky.addColorStop(0.45, '#7c3aed');
+                sky.addColorStop(0.8, '#f97316');
+                sky.addColorStop(1, '#fde047');
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, w, h);
+
+                // Mặt trời lớn
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(w * 0.72, h * 0.34, w * 0.085, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Đám mây bồng bềnh
+                const drawCloud = (cx, cy, s, color) => {
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, s, 0, Math.PI * 2);
+                    ctx.arc(cx + s * 0.8, cy - s * 0.2, s * 0.85, 0, Math.PI * 2);
+                    ctx.arc(cx + s * 1.5, cy + s * 0.05, s * 0.7, 0, Math.PI * 2);
+                    ctx.arc(cx - s * 0.7, cy + s * 0.1, s * 0.65, 0, Math.PI * 2);
+                    ctx.fill();
+                };
+                drawCloud(w * 0.2, h * 0.18, w * 0.036, 'rgba(255,255,255,0.85)');
+                drawCloud(w * 0.55, h * 0.14, w * 0.028, 'rgba(254,243,199,0.75)');
+                drawCloud(w * 0.84, h * 0.22, w * 0.032, 'rgba(255,255,255,0.8)');
+
+                // Dãy núi xa
+                ctx.fillStyle = '#312e81';
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.68);
+                ctx.lineTo(w * 0.18, h * 0.44);
+                ctx.lineTo(w * 0.38, h * 0.65);
+                ctx.lineTo(w * 0.62, h * 0.42);
+                ctx.lineTo(w * 0.85, h * 0.64);
+                ctx.lineTo(w, h * 0.48);
+                ctx.lineTo(w, h * 0.72);
+                ctx.lineTo(0, h * 0.72);
+                ctx.fill();
+
+                // Lâu đài trung tâm
+                const drawTower = (x, y, tw, th, roofColor) => {
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.fillRect(x, y, tw, th);
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x, y, tw, th);
+
+                    // Mái chóp nhọn
+                    ctx.fillStyle = roofColor;
+                    ctx.beginPath();
+                    ctx.moveTo(x - tw * 0.12, y);
+                    ctx.lineTo(x + tw * 0.5, y - th * 0.42);
+                    ctx.lineTo(x + tw * 1.12, y);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Cửa sổ
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.beginPath();
+                    ctx.arc(x + tw * 0.5, y + th * 0.32, tw * 0.18, Math.PI, 0);
+                    ctx.lineTo(x + tw * 0.68, y + th * 0.55);
+                    ctx.lineTo(x + tw * 0.32, y + th * 0.55);
+                    ctx.closePath();
+                    ctx.fill();
+                };
+
+                drawTower(w * 0.33, h * 0.42, w * 0.06, h * 0.25, '#dc2626');
+                drawTower(w * 0.56, h * 0.42, w * 0.06, h * 0.25, '#dc2626');
+                drawTower(w * 0.43, h * 0.33, w * 0.09, h * 0.34, '#2563eb');
+
+                // Tường thành nối
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillRect(w * 0.39, h * 0.51, w * 0.17, h * 0.16);
+                ctx.fillStyle = '#78350f';
+                ctx.beginPath();
+                ctx.arc(w * 0.475, h * 0.67, w * 0.032, Math.PI, 0);
+                ctx.fill();
+
+                // Đồi cỏ xanh & Hồ nước
+                ctx.fillStyle = '#15803d';
+                ctx.beginPath();
+                ctx.ellipse(w * 0.3, h * 0.78, w * 0.55, h * 0.18, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#22c55e';
+                ctx.beginPath();
+                ctx.ellipse(w * 0.75, h * 0.82, w * 0.5, h * 0.2, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Hồ phản chiếu
+                ctx.fillStyle = '#0284c7';
+                ctx.beginPath();
+                ctx.ellipse(w * 0.48, h * 0.85, w * 0.24, h * 0.075, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Cây thông & Hoa ven hồ
+                const drawTree = (tx, ty, s) => {
+                    ctx.fillStyle = '#713f12';
+                    ctx.fillRect(tx - s * 0.12, ty, s * 0.24, s * 0.5);
+                    ctx.fillStyle = '#14532d';
+                    for (let i = 0; i < 3; i++) {
+                        ctx.beginPath();
+                        ctx.moveTo(tx, ty - s * (0.9 - i * 0.22));
+                        ctx.lineTo(tx - s * (0.45 + i * 0.1), ty - s * (0.3 - i * 0.22));
+                        ctx.lineTo(tx + s * (0.45 + i * 0.1), ty - s * (0.3 - i * 0.22));
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                };
+                drawTree(w * 0.14, h * 0.76, w * 0.06);
+                drawTree(w * 0.23, h * 0.81, w * 0.05);
+                drawTree(w * 0.82, h * 0.75, w * 0.065);
+                drawTree(w * 0.9, h * 0.83, w * 0.055);
+
+                // Khinh khí cầu bay trên trời
+                ctx.fillStyle = '#ec4899';
+                ctx.beginPath();
+                ctx.arc(w * 0.28, h * 0.31, w * 0.026, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fbbf24';
+                ctx.fillRect(w * 0.272, h * 0.345, w * 0.016, w * 0.012);
+            }
+
+            static drawCafeScene(ctx, w, h) {
+                // Nền phố ấm áp
+                ctx.fillStyle = '#fef3c7';
+                ctx.fillRect(0, 0, w, h);
+
+                // Tường gạch vàng phố cổ
+                ctx.fillStyle = '#f59e0b';
+                ctx.fillRect(w * 0.08, h * 0.12, w * 0.84, h * 0.66);
+
+                // Mái ngói đỏ nâu
+                ctx.fillStyle = '#7c2d12';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.04, h * 0.14);
+                ctx.lineTo(w * 0.15, h * 0.04);
+                ctx.lineTo(w * 0.85, h * 0.04);
+                ctx.lineTo(w * 0.96, h * 0.14);
+                ctx.closePath();
+                ctx.fill();
+
+                // Cửa sổ tầng trên
+                for (let i = 0; i < 3; i++) {
+                    const wx = w * (0.18 + i * 0.26);
+                    const wy = h * 0.2;
+                    ctx.fillStyle = '#78350f';
+                    ctx.fillRect(wx, wy, w * 0.12, h * 0.15);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillRect(wx + 8, wy + 8, w * 0.12 - 16, h * 0.15 - 16);
+                }
+
+                // Mái hiên sọc đỏ trắng
+                const stripes = 12;
+                const sw = (w * 0.84) / stripes;
+                for (let i = 0; i < stripes; i++) {
+                    ctx.fillStyle = i % 2 === 0 ? '#dc2626' : '#ffffff';
+                    ctx.fillRect(w * 0.08 + i * sw, h * 0.41, sw, h * 0.08);
+                }
+
+                // Cửa kính tiệm cà phê & biển hiệu
+                ctx.fillStyle = '#451a03';
+                ctx.fillRect(w * 0.15, h * 0.52, w * 0.22, h * 0.26);
+                ctx.fillStyle = '#bae6fd';
+                ctx.fillRect(w * 0.44, h * 0.52, w * 0.38, h * 0.18);
+
+                // Vỉa hè lát đá
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillRect(0, h * 0.78, w, h * 0.22);
+
+                // Bàn ghế ngoài trời + Ly cà phê + Chậu hoa
+                const drawTableSet = (tx, ty) => {
+                    ctx.fillStyle = '#78350f';
+                    ctx.fillRect(tx - 4, ty, 8, h * 0.12);
+                    ctx.beginPath();
+                    ctx.ellipse(tx, ty, w * 0.055, h * 0.018, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Tách cà phê trắng
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(tx - 10, ty - 14, 16, 12);
+                };
+                drawTableSet(w * 0.52, h * 0.76);
+                drawTableSet(w * 0.76, h * 0.76);
+
+                // Xe đạp dựng bên tường
+                ctx.strokeStyle = '#0f766e';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.arc(w * 0.22, h * 0.82, w * 0.035, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(w * 0.34, h * 0.82, w * 0.035, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(w * 0.22, h * 0.82);
+                ctx.lineTo(w * 0.28, h * 0.74);
+                ctx.lineTo(w * 0.34, h * 0.82);
+                ctx.stroke();
+            }
+
+            static drawSpaceScene(ctx, w, h) {
+                // Nền vũ trụ sâu thẳm
+                const bg = ctx.createRadialGradient(w * 0.5, h * 0.4, 30, w * 0.5, h * 0.5, w * 0.8);
+                bg.addColorStop(0, '#311042');
+                bg.addColorStop(0.55, '#13092b');
+                bg.addColorStop(1, '#05020d');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, w, h);
+
+                // Hàng trăm ngôi sao lấp lánh cố định theo công thức
+                for (let i = 0; i < 95; i++) {
+                    const sx = ((i * 197) % 100) / 100 * w;
+                    const sy = ((i * 313) % 100) / 100 * h;
+                    const sr = (i % 3) + 1.2;
+                    ctx.fillStyle = i % 4 === 0 ? '#fde047' : '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Hành tinh có vành đai (Sao Thổ)
+                ctx.save();
+                ctx.translate(w * 0.26, h * 0.32);
+                ctx.fillStyle = '#f59e0b';
+                ctx.beginPath();
+                ctx.arc(0, 0, w * 0.075, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#fde68a';
+                ctx.lineWidth = 8;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, w * 0.14, w * 0.035, -0.35, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+
+                // Hành tinh xanh lục bảo
+                ctx.fillStyle = '#10b981';
+                ctx.beginPath();
+                ctx.arc(w * 0.78, h * 0.25, w * 0.055, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Tên lửa bay chéo
+                ctx.save();
+                ctx.translate(w * 0.54, h * 0.46);
+                ctx.rotate(-0.65);
+                // Lửa đuôi
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.moveTo(-18, 45);
+                ctx.lineTo(0, 88);
+                ctx.lineTo(18, 45);
+                ctx.fill();
+                // Thân tên lửa
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 26, 52, 0, 0, Math.PI * 2);
+                ctx.fill();
+                // Mũi đỏ
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.moveTo(-22, -25);
+                ctx.lineTo(0, -64);
+                ctx.lineTo(22, -25);
+                ctx.fill();
+                // Cửa sổ tròn
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(0, -5, 11, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // Mặt trăng bề mặt dưới đáy
+                ctx.fillStyle = '#475569';
+                ctx.beginPath();
+                ctx.ellipse(w * 0.5, h * 0.98, w * 0.65, h * 0.2, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Hố thiên thạch
+                ctx.fillStyle = '#334155';
+                ctx.beginPath();
+                ctx.ellipse(w * 0.35, h * 0.87, 36, 12, 0, 0, Math.PI * 2);
+                ctx.ellipse(w * 0.68, h * 0.89, 44, 14, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        /**
+         * 3. BỘ MÁY TỰ ĐỘNG "CHẾ THÊM ĐIỂM LẠ" TỪ BẤT KỲ TẤM ẢNH NÀO
+         */
+        class ImageAnomalyEngine {
+            /**
+             * Nhận ảnh gốc (Canvas/Image), trả về:
+             * - originalCanvas: Bản chuẩn hóa sắc nét
+             * - modifiedCanvas: Bản đã chế N điểm lạ rõ nét, dễ phân biệt nhưng thú vị
+             * - anomalies: Mảng tọa độ chuẩn hóa [{ id, nx, ny, nr, type, label, found }]
+             */
+            static generate(sourceDrawable, count = 7) {
+                const maxDim = 1080;
+                let w = sourceDrawable.naturalWidth || sourceDrawable.width || 900;
+                let h = sourceDrawable.naturalHeight || sourceDrawable.height || 675;
+
+                if (w > maxDim || h > maxDim) {
+                    const scale = maxDim / Math.max(w, h);
+                    w = Math.round(w * scale);
+                    h = Math.round(h * scale);
+                }
+
+                // Tạo Canvas Gốc
+                const originalCanvas = document.createElement('canvas');
+                originalCanvas.width = w;
+                originalCanvas.height = h;
+                const origCtx = originalCanvas.getContext('2d');
+                origCtx.drawImage(sourceDrawable, 0, 0, w, h);
+
+                // Tạo Canvas Chế (sao chép từ gốc rồi biến đổi cục bộ)
+                const modifiedCanvas = document.createElement('canvas');
+                modifiedCanvas.width = w;
+                modifiedCanvas.height = h;
+                const modCtx = modifiedCanvas.getContext('2d');
+                modCtx.drawImage(originalCanvas, 0, 0);
+
+                const minSide = Math.min(w, h);
+                // Bán kính mỗi điểm lạ (~4.6% cạnh nhỏ nhất để rõ ràng trên cả điện thoại)
+                const baseRadiusPx = Math.max(24, Math.round(minSide * 0.048));
+                const marginX = baseRadiusPx * 1.45;
+                const marginY = baseRadiusPx * 1.45;
+                const minCenterDist = baseRadiusPx * 2.55;
+
+                const spots = [];
+                let attempts = 0;
+
+                // Chọn N vị trí phân bố đều, không chồng chéo và tránh đè lên nhãn góc trên bên trái
+                while (spots.length < count && attempts < 1200) {
+                    attempts++;
+                    const cx = marginX + Math.random() * Math.max(20, w - marginX * 2);
+                    const cy = marginY + Math.random() * Math.max(20, h - marginY * 2);
+
+                    // Tránh vùng nhãn "HÌNH GỐC / HÌNH CHẾ" ở góc trên trái
+                    if (cx < w * 0.24 && cy < h * 0.1) continue;
+
+                    const tooClose = spots.some(s => Math.hypot(s.cx - cx, s.cy - cy) < minCenterDist);
+                    if (!tooClose) {
+                        spots.push({ cx, cy, r: baseRadiusPx });
+                    }
+                }
+
+                // Các kiểu "chế điểm lạ" đa dạng, trực quan & dễ nhận ra khi so sánh
+                const mutationTypes = [
+                    'sticker_star',
+                    'color_shift',
+                    'sticker_ufo',
+                    'mirror_patch',
+                    'sticker_crown',
+                    'clone_erase',
+                    'sticker_ghost',
+                    'invert_ring',
+                    'sticker_gem',
+                    'sticker_butterfly'
+                ];
+
+                const anomalies = spots.map((spot, idx) => {
+                    const type = mutationTypes[idx % mutationTypes.length];
+                    this.applyMutation(modCtx, originalCanvas, spot.cx, spot.cy, spot.r, type, w, h);
+
+                    return {
+                        id: idx + 1,
+                        nx: spot.cx / w,
+                        ny: spot.cy / h,
+                        nr: (spot.r * 1.28) / minSide, // Vùng chạm hào phóng hơn một chút để dễ bấm
+                        type,
+                        found: false
+                    };
+                });
+
+                return { originalCanvas, modifiedCanvas, anomalies };
+            }
+
+            static applyMutation(ctx, origCanvas, cx, cy, r, type, w, h) {
+                ctx.save();
+
+                if (type === 'color_shift') {
+                    // Đổi tông màu rực rỡ (Hue Rotate 165 độ + tăng độ bão hòa) trong vùng tròn viền mềm
+                    const temp = document.createElement('canvas');
+                    const size = Math.ceil(r * 2.4);
+                    temp.width = size;
+                    temp.height = size;
+                    const tctx = temp.getContext('2d');
+
+                    tctx.beginPath();
+                    tctx.arc(size / 2, size / 2, r * 0.96, 0, Math.PI * 2);
+                    tctx.clip();
+                    tctx.filter = 'hue-rotate(165deg) saturate(185%) contrast(115%)';
+                    tctx.drawImage(origCanvas, cx - size / 2, cy - size / 2, size, size, 0, 0, size, size);
+
+                    ctx.drawImage(temp, cx - size / 2, cy - size / 2);
+
+                    // Viền sáng tinh tế giúp mắt dễ nhận diện vùng đổi màu
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r * 0.96, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else if (type === 'invert_ring') {
+                    // Đảo màu âm bản cục bộ
+                    const temp = document.createElement('canvas');
+                    const size = Math.ceil(r * 2.2);
+                    temp.width = size;
+                    temp.height = size;
+                    const tctx = temp.getContext('2d');
+
+                    tctx.beginPath();
+                    tctx.arc(size / 2, size / 2, r * 0.9, 0, Math.PI * 2);
+                    tctx.clip();
+                    tctx.filter = 'invert(90%) hue-rotate(45deg)';
+                    tctx.drawImage(origCanvas, cx - size / 2, cy - size / 2, size, size, 0, 0, size, size);
+
+                    ctx.drawImage(temp, cx - size / 2, cy - size / 2);
+                } else if (type === 'mirror_patch') {
+                    // Lật ngược gương chi tiết bên trong vùng tròn
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r * 0.95, 0, Math.PI * 2);
+                    ctx.clip();
+
+                    ctx.translate(cx, cy);
+                    ctx.scale(-1, 1);
+                    ctx.drawImage(origCanvas, cx - r, cy - r, r * 2, r * 2, -r, -r, r * 2, r * 2);
+                } else if (type === 'clone_erase') {
+                    // Che/xóa chi tiết bằng cách lấy mẫu vùng nền lân cận đè lên
+                    const offsetAngle = Math.random() * Math.PI * 2;
+                    const dist = r * 1.45;
+                    let sx = cx + Math.cos(offsetAngle) * dist;
+                    let sy = cy + Math.sin(offsetAngle) * dist;
+                    sx = Math.max(r, Math.min(w - r, sx));
+                    sy = Math.max(r, Math.min(h - r, sy));
+
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r * 0.92, 0, Math.PI * 2);
+                    ctx.clip();
+                    ctx.drawImage(origCanvas, sx - r, sy - r, r * 2, r * 2, cx - r, cy - r, r * 2, r * 2);
+                } else {
+                    // Các vật thể lạ vẽ vector sắc nét, có bóng đổ tự nhiên để hòa vào ảnh
+                    ctx.translate(cx, cy);
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                    ctx.shadowBlur = 8;
+                    ctx.shadowOffsetY = 3;
+
+                    if (type === 'sticker_star') {
+                        // Ngôi sao vàng lấp lánh 5 cánh
+                        ctx.fillStyle = '#facc15';
+                        ctx.strokeStyle = '#854d0e';
+                        ctx.lineWidth = 2.5;
+                        ctx.beginPath();
+                        for (let i = 0; i < 10; i++) {
+                            const rad = i % 2 === 0 ? r * 0.85 : r * 0.38;
+                            const ang = (i * Math.PI) / 5 - Math.PI / 2;
+                            if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+                            else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    } else if (type === 'sticker_ufo') {
+                        // Đĩa bay UFO mini
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.beginPath();
+                        ctx.arc(0, -r * 0.12, r * 0.42, Math.PI, 0);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#a855f7';
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, r * 0.85, r * 0.28, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#fde047';
+                        [-0.45, 0, 0.45].forEach(ox => {
+                            ctx.beginPath();
+                            ctx.arc(r * ox, 0, r * 0.08, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+                    } else if (type === 'sticker_crown') {
+                        // Vương miện hoàng gia
+                        ctx.fillStyle = '#f59e0b';
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 2.2;
+                        ctx.beginPath();
+                        ctx.moveTo(-r * 0.72, r * 0.45);
+                        ctx.lineTo(-r * 0.8, -r * 0.35);
+                        ctx.lineTo(-r * 0.32, r * 0.05);
+                        ctx.lineTo(0, -r * 0.55);
+                        ctx.lineTo(r * 0.32, r * 0.05);
+                        ctx.lineTo(r * 0.8, -r * 0.35);
+                        ctx.lineTo(r * 0.72, r * 0.45);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    } else if (type === 'sticker_ghost') {
+                        // Chú ma nhỏ dễ thương
+                        ctx.fillStyle = '#ffffff';
+                        ctx.strokeStyle = '#334155';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.arc(0, -r * 0.1, r * 0.58, Math.PI, 0);
+                        ctx.lineTo(r * 0.58, r * 0.58);
+                        ctx.lineTo(r * 0.2, r * 0.38);
+                        ctx.lineTo(0, r * 0.58);
+                        ctx.lineTo(-r * 0.2, r * 0.38);
+                        ctx.lineTo(-r * 0.58, r * 0.58);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#0f172a';
+                        ctx.beginPath();
+                        ctx.arc(-r * 0.2, -r * 0.1, r * 0.09, 0, Math.PI * 2);
+                        ctx.arc(r * 0.2, -r * 0.1, r * 0.09, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else if (type === 'sticker_gem') {
+                        // Viên kim cương hồng ngọc
+                        ctx.fillStyle = '#ec4899';
+                        ctx.strokeStyle = '#fdf2f8';
+                        ctx.lineWidth = 2.2;
+                        ctx.beginPath();
+                        ctx.moveTo(-r * 0.45, -r * 0.45);
+                        ctx.lineTo(r * 0.45, -r * 0.45);
+                        ctx.lineTo(r * 0.82, -r * 0.05);
+                        ctx.lineTo(0, r * 0.78);
+                        ctx.lineTo(-r * 0.82, -r * 0.05);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    } else {
+                        // Bướm neon xinh xắn
+                        ctx.fillStyle = '#22d3ee';
+                        ctx.strokeStyle = '#0f172a';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.ellipse(-r * 0.36, -r * 0.15, r * 0.42, r * 0.28, -0.4, 0, Math.PI * 2);
+                        ctx.ellipse(r * 0.36, -r * 0.15, r * 0.42, r * 0.28, 0.4, 0, Math.PI * 2);
+                        ctx.ellipse(-r * 0.28, r * 0.26, r * 0.3, r * 0.22, 0.4, 0, Math.PI * 2);
+                        ctx.ellipse(r * 0.28, r * 0.26, r * 0.3, r * 0.22, -0.4, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+                }
+
+                ctx.restore();
+            }
+        }
+
+        /**
+         * 4. BỘ ĐIỀU KHIỂN CHÍNH CỦA TRÒ CHƠI TÌM ĐIỂM KHÁC BIỆT
+         */
+        class SpotTheDifferenceGame {
+            constructor() {
+                this.canvasLeft = document.getElementById('canvasLeft');
+                this.canvasRight = document.getElementById('canvasRight');
+                this.ctxLeft = this.canvasLeft.getContext('2d');
+                this.ctxRight = this.canvasRight.getContext('2d');
+
+                this.sfx = new SoundFX();
+
+                // Dữ liệu ảnh & điểm khác
+                this.currentDrawable = null;
+                this.currentSourceTitle = 'Mẫu: Lâu Đài Kỳ Ảo';
+                this.originalCanvas = null;
+                this.modifiedCanvas = null;
+                this.anomalies = [];
+                this.difficultyCount = 7;
+
+                // Trạng thái chơi
+                this.score = 0;
+                this.combo = 0;
+                this.totalClicks = 0;
+                this.correctClicks = 0;
+                this.elapsedSeconds = 0;
+                this.timerInterval = null;
+                this.isCleared = false;
+                this.isPeeking = false;
+
+                // Hiệu ứng phản hồi trực quan trên Canvas
+                this.missMarkers = [];   // [{ nx, ny, createdAt }]
+                this.floatingTexts = []; // [{ nx, ny, text, color, createdAt }]
+                this.activeHint = null;  // { nx, ny, nr, expiresAt }
+
+                // Hệ thống Zoom & Pan ĐỒNG BỘ cho cả 2 hình
+                this.zoom = 1.0;
+                this.minZoom = 1.0;
+                this.maxZoom = 3.5;
+                this.panX = 0; // Tọa độ pan trong không gian logical của canvas
+                this.panY = 0;
+                this.logicalW = 400;
+                this.logicalH = 300;
+
+                // Quản lý con trỏ & cảm ứng (Pinch / Pan / Tap)
+                this.pointers = new Map();
+                this.activeCanvas = null;
+                this.isPinching = false;
+                this.pinchStartDist = 0;
+                this.pinchStartZoom = 1.0;
+                this.isDraggingPan = false;
+                this.dragMoved = false;
+                this.dragStartScreen = { x: 0, y: 0 };
+                this.dragStartPan = { x: 0, y: 0 };
+
+                this.loadSavedTheme();
+                this.renderSampleThumbnails();
+                this.bindEvents();
+
+                // Khởi tạo với tranh mẫu đầu tiên
+                this.loadSampleArt('castle');
+                this.startRenderLoop();
+            }
+
+            loadSavedTheme() {
+                try {
+                    const saved = localStorage.getItem('spot_diff_theme_v1');
+                    if (saved) this.applyTheme(saved, false);
+                } catch (_) {}
+            }
+
+            applyTheme(themeId, notify = true) {
+                document.documentElement.setAttribute('data-theme', themeId);
+                document.querySelectorAll('[data-theme-id]').forEach(btn => {
+                    btn.classList.toggle('selected', btn.dataset.themeId === themeId);
+                });
+                const names = {
+                    wood: 'Gỗ Ấm Cổ Điển',
+                    dark: 'Ban Đêm Hiện Đại',
+                    paper: 'Giấy Sổ Tay Sáng',
+                    neon: 'Cyberpunk Neon'
+                };
+                try { localStorage.setItem('spot_diff_theme_v1', themeId); } catch (_) {}
+                if (notify && names[themeId]) {
+                    this.showToast(`Giao diện: ${names[themeId]}`);
+                }
+            }
+
+            renderSampleThumbnails() {
+                const samples = [
+                    { id: 'castle', el: 'thumbCastle' },
+                    { id: 'cafe', el: 'thumbCafe' },
+                    { id: 'space', el: 'thumbSpace' }
+                ];
+                samples.forEach(s => {
+                    const thumbCanvas = document.getElementById(s.el);
+                    if (!thumbCanvas) return;
+                    const art = SampleArtGenerator.renderToCanvas(s.id, 240, 180);
+                    const ctx = thumbCanvas.getContext('2d');
+                    ctx.drawImage(art, 0, 0, thumbCanvas.width, thumbCanvas.height);
+                });
+            }
+
+            loadSampleArt(sampleId) {
+                const titles = {
+                    castle: 'Mẫu: Lâu Đài Kỳ Ảo',
+                    cafe: 'Mẫu: Phố Cổ & Quán Cà Phê',
+                    space: 'Mẫu: Vũ Trụ Huyền Bí'
+                };
+                this.currentSourceTitle = titles[sampleId] || 'Tranh Mẫu';
+                this.currentDrawable = SampleArtGenerator.renderToCanvas(sampleId, 960, 720);
+                this.setupRound();
+            }
+
+            handleUploadedFile(file) {
+                if (!file || !file.type.startsWith('image/')) {
+                    this.showToast('Vui lòng chọn tệp hình ảnh hợp lệ!');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        this.currentDrawable = img;
+                        const cleanName = file.name.replace(/\.[^/.]+$/, '');
+                        this.currentSourceTitle = `Ảnh của bạn: ${cleanName}`;
+                        this.setupRound();
+                        this.showToast('Đã chế xong điểm lạ từ ảnh của bạn!');
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            setupRound() {
+                if (!this.currentDrawable) return;
+
+                const result = ImageAnomalyEngine.generate(this.currentDrawable, this.difficultyCount);
+                this.originalCanvas = result.originalCanvas;
+                this.modifiedCanvas = result.modifiedCanvas;
+                this.anomalies = result.anomalies;
+
+                this.score = 0;
+                this.combo = 0;
+                this.totalClicks = 0;
+                this.correctClicks = 0;
+                this.elapsedSeconds = 0;
+                this.isCleared = false;
+                this.missMarkers = [];
+                this.floatingTexts = [];
+                this.activeHint = null;
+
+                this.resetCamera();
+                document.getElementById('victoryModal').classList.add('hidden');
+                document.getElementById('sampleModal').classList.add('hidden');
+                document.getElementById('imageSourceLabel').textContent = this.currentSourceTitle;
+
+                this.updateHUD();
+                this.resizeFrames();
+                this.startTimer();
+            }
+
+            startTimer() {
+                if (this.timerInterval) clearInterval(this.timerInterval);
+                this.timerInterval = setInterval(() => {
+                    if (!this.isCleared) {
+                        this.elapsedSeconds++;
+                        this.updateTimerDisplay();
+                    }
+                }, 1000);
+            }
+
+            updateTimerDisplay() {
+                const mins = String(Math.floor(this.elapsedSeconds / 60)).padStart(2, '0');
+                const secs = String(this.elapsedSeconds % 60).padStart(2, '0');
+                document.getElementById('timerText').textContent = `${mins}:${secs}`;
+            }
+
+            updateHUD() {
+                const found = this.anomalies.filter(a => a.found).length;
+                document.getElementById('foundCountText').textContent = found;
+                document.getElementById('totalCountText').textContent = this.anomalies.length;
+                document.getElementById('scoreText').textContent = this.score;
+                this.updateTimerDisplay();
+            }
+
+            /**
+             * TÍNH TOÁN KÍCH THƯỚC 2 KHUNG HÌNH SONG SONG TỐI ƯU DIỆN TÍCH
+             */
+            resizeFrames() {
+                if (!this.originalCanvas) return;
+
+                const arena = document.getElementById('arenaContainer');
+                const availW = arena.clientWidth;
+                const availH = arena.clientHeight;
+                const isSideBySide = window.innerWidth >= 768; // Ngang/Desktop đặt trái-phải; Dọc đặt trên-dưới
+
+                const imgRatio = this.originalCanvas.width / this.originalCanvas.height;
+                const gap = isSideBySide ? 12 : 8;
+                const framePad = window.innerWidth >= 640 ? 16 : 12;
+
+                let maxBoxW, maxBoxH;
+                if (isSideBySide) {
+                    maxBoxW = (availW - gap) / 2;
+                    maxBoxH = availH;
+                } else {
+                    maxBoxW = availW;
+                    maxBoxH = (availH - gap) / 2;
+                }
+
+                let innerW = maxBoxW - framePad;
+                let innerH = innerW / imgRatio;
+
+                if (innerH > maxBoxH - framePad) {
+                    innerH = maxBoxH - framePad;
+                    innerW = innerH * imgRatio;
+                }
+
+                innerW = Math.max(140, Math.floor(innerW));
+                innerH = Math.max(105, Math.floor(innerH));
+
+                const outerW = innerW + framePad;
+                const outerH = innerH + framePad;
+
+                const leftWrap = document.getElementById('leftFrameWrapper');
+                const rightWrap = document.getElementById('rightFrameWrapper');
+                leftWrap.style.width = `${outerW}px`;
+                leftWrap.style.height = `${outerH}px`;
+                rightWrap.style.width = `${outerW}px`;
+                rightWrap.style.height = `${outerH}px`;
+
+                const dpr = window.devicePixelRatio || 1;
+                [this.canvasLeft, this.canvasRight].forEach(c => {
+                    c.width = innerW * dpr;
+                    c.height = innerH * dpr;
+                });
+
+                // Quy đổi tọa độ pan theo tỷ lệ kích thước mới
+                if (this.logicalW > 0 && this.logicalH > 0) {
+                    this.panX = (this.panX / this.logicalW) * innerW;
+                    this.panY = (this.panY / this.logicalH) * innerH;
+                }
+
+                this.logicalW = innerW;
+                this.logicalH = innerH;
+                this.clampPan();
+            }
+
+            /**
+             * HỆ THỐNG ZOOM & KÉO DI CHUYỂN ĐỒNG BỘ CẢ 2 HÌNH
+             */
+            resetCamera() {
+                this.zoom = 1.0;
+                this.panX = 0;
+                this.panY = 0;
+                this.updateZoomUI();
+            }
+
+            clampZoom(z) {
+                const c = Math.min(this.maxZoom, Math.max(this.minZoom, z));
+                return Math.abs(c - 1.0) < 0.03 ? 1.0 : c;
+            }
+
+            clampPan() {
+                if (this.zoom <= 1.001) {
+                    this.zoom = 1.0;
+                    this.panX = 0;
+                    this.panY = 0;
+                    return;
+                }
+                const minX = this.logicalW * (1 - this.zoom);
+                const minY = this.logicalH * (1 - this.zoom);
+                this.panX = Math.min(0, Math.max(minX, this.panX));
+                this.panY = Math.min(0, Math.max(minY, this.panY));
+            }
+
+            zoomAtScreenPoint(targetZoom, sx, sy) {
+                const z = this.clampZoom(targetZoom);
+                if (z === 1.0) {
+                    this.zoom = 1.0;
+                    this.panX = 0;
+                    this.panY = 0;
+                } else {
+                    const wx = (sx - this.panX) / this.zoom;
+                    const wy = (sy - this.panY) / this.zoom;
+                    this.zoom = z;
+                    this.panX = sx - wx * this.zoom;
+                    this.panY = sy - wy * this.zoom;
+                    this.clampPan();
+                }
+                this.updateZoomUI();
+            }
+
+            stepZoom(delta) {
+                const cx = this.logicalW * 0.5;
+                const cy = this.logicalH * 0.5;
+                this.zoomAtScreenPoint(this.zoom + delta, cx, cy);
+            }
+
+            updateZoomUI() {
+                const pct = Math.round(this.zoom * 100);
+                document.getElementById('zoomPercentText').textContent = `${pct}%`;
+                document.getElementById('btnZoomOut').disabled = this.zoom <= this.minZoom + 0.01;
+                document.getElementById('btnZoomIn').disabled = this.zoom >= this.maxZoom - 0.01;
+                document.getElementById('btnZoomFit').classList.toggle('hidden', this.zoom <= 1.01);
+            }
+
+            /**
+             * XỬ LÝ TƯƠNG TÁC CHẠM / CHUỘT TRÊN CẢ 2 KHUNG HÌNH
+             */
+            bindEvents() {
+                window.addEventListener('resize', () => this.resizeFrames());
+                window.addEventListener('orientationchange', () => setTimeout(() => this.resizeFrames(), 120));
+
+                // Nút chọn hình từ máy
+                const fileInput = document.getElementById('imageFileInput');
+                const triggerUpload = () => fileInput.click();
+                document.getElementById('btnUploadPhoto').addEventListener('click', triggerUpload);
+                document.getElementById('btnVictoryUpload').addEventListener('click', triggerUpload);
+                document.getElementById('btnSampleModalUpload').addEventListener('click', triggerUpload);
+
+                fileInput.addEventListener('change', (e) => {
+                    if (e.target.files && e.target.files[0]) {
+                        this.handleUploadedFile(e.target.files[0]);
+                        fileInput.value = '';
+                    }
+                });
+
+                // Hỗ trợ kéo thả ảnh trực tiếp vào màn hình
+                const appRoot = document.getElementById('appRoot');
+                appRoot.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    appRoot.classList.add('drop-active');
+                });
+                appRoot.addEventListener('dragleave', () => appRoot.classList.remove('drop-active'));
+                appRoot.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    appRoot.classList.remove('drop-active');
+                    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                        this.handleUploadedFile(e.dataTransfer.files[0]);
+                    }
+                });
+
+                // Tranh mẫu
+                document.getElementById('btnSampleGallery').addEventListener('click', () => {
+                    document.getElementById('sampleModal').classList.remove('hidden');
+                });
+                document.getElementById('btnCloseSampleModal').addEventListener('click', () => {
+                    document.getElementById('sampleModal').classList.add('hidden');
+                });
+                document.querySelectorAll('.sample-pick-btn').forEach(btn => {
+                    btn.addEventListener('click', () => this.loadSampleArt(btn.dataset.sample));
+                });
+
+                // Đổi Theme
+                document.querySelectorAll('[data-theme-id]').forEach(btn => {
+                    btn.addEventListener('click', () => this.applyTheme(btn.dataset.themeId, true));
+                });
+
+                // Bật/Tắt Âm thanh
+                document.getElementById('btnSoundToggle').addEventListener('click', () => {
+                    this.sfx.enabled = !this.sfx.enabled;
+                    document.getElementById('iconSoundOn').classList.toggle('hidden', !this.sfx.enabled);
+                    document.getElementById('iconSoundOff').classList.toggle('hidden', this.sfx.enabled);
+                    if (this.sfx.enabled) this.sfx.playHint();
+                });
+
+                // Đổi số lượng điểm khác (Dễ / Vừa / Khó)
+                document.querySelectorAll('.diff-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const count = parseInt(btn.dataset.diff, 10);
+                        this.difficultyCount = count;
+                        document.querySelectorAll('.diff-btn').forEach(b => {
+                            const active = parseInt(b.dataset.diff, 10) === count;
+                            b.className = active
+                                ? 'diff-btn px-2.5 py-1 rounded-lg text-xs font-bold theme-pill-active'
+                                : 'diff-btn px-2.5 py-1 rounded-lg text-xs font-semibold theme-text-muted';
+                        });
+                        this.setupRound();
+                        this.showToast(`Đã chế ${count} điểm khác biệt!`);
+                    });
+                });
+
+                // Điều khiển Zoom đồng bộ
+                document.getElementById('btnZoomIn').addEventListener('click', () => this.stepZoom(0.4));
+                document.getElementById('btnZoomOut').addEventListener('click', () => this.stepZoom(-0.4));
+                document.getElementById('btnZoomReset').addEventListener('click', () => this.resetCamera());
+                document.getElementById('btnZoomFit').addEventListener('click', () => this.resetCamera());
+
+                // Đổi bộ điểm lạ mới
+                document.getElementById('btnReroll').addEventListener('click', () => {
+                    this.setupRound();
+                    this.showToast('Đã tạo bộ điểm lạ mới ngẫu nhiên!');
+                });
+                document.getElementById('btnPlayAgainReroll').addEventListener('click', () => {
+                    this.setupRound();
+                });
+                document.getElementById('btnVictoryViewBoard').addEventListener('click', () => {
+                    document.getElementById('victoryModal').classList.add('hidden');
+                });
+
+                // Gợi ý
+                document.getElementById('btnHint').addEventListener('click', () => this.triggerHint());
+
+                // Giữ để nháy so sánh nhanh
+                const btnPeek = document.getElementById('btnPeekCompare');
+                const startPeek = (e) => { e.preventDefault(); this.isPeeking = true; };
+                const stopPeek = () => { this.isPeeking = false; };
+                btnPeek.addEventListener('pointerdown', startPeek);
+                btnPeek.addEventListener('pointerup', stopPeek);
+                btnPeek.addEventListener('pointerleave', stopPeek);
+                btnPeek.addEventListener('pointercancel', stopPeek);
+
+                // Gắn sự kiện Pointer & Wheel đồng bộ lên CẢ 2 CANVAS
+                [this.canvasLeft, this.canvasRight].forEach(canvas => {
+                    canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+                    canvas.addEventListener('wheel', (e) => {
+                        e.preventDefault();
+                        const rect = canvas.getBoundingClientRect();
+                        const sx = e.clientX - rect.left;
+                        const sy = e.clientY - rect.top;
+                        const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+                        this.zoomAtScreenPoint(this.zoom * factor, sx, sy);
+                    }, { passive: false });
+
+                    canvas.addEventListener('pointerdown', (e) => {
+                        this.sfx.init();
+                        const rect = canvas.getBoundingClientRect();
+                        const sx = e.clientX - rect.left;
+                        const sy = e.clientY - rect.top;
+
+                        this.activeCanvas = canvas;
+                        this.pointers.set(e.pointerId, { x: sx, y: sy });
+                        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+                        if (this.pointers.size === 2) {
+                            const pts = Array.from(this.pointers.values());
+                            this.isPinching = true;
+                            this.isDraggingPan = false;
+                            this.pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                            this.pinchStartZoom = this.zoom;
+                            return;
+                        }
+
+                        this.isDraggingPan = false;
+                        this.dragMoved = false;
+                        this.dragStartScreen = { x: sx, y: sy };
+                        this.dragStartPan = { x: this.panX, y: this.panY };
+                    });
+
+                    canvas.addEventListener('pointermove', (e) => {
+                        if (!this.pointers.has(e.pointerId)) return;
+                        const rect = canvas.getBoundingClientRect();
+                        const sx = e.clientX - rect.left;
+                        const sy = e.clientY - rect.top;
+                        this.pointers.set(e.pointerId, { x: sx, y: sy });
+
+                        if (this.isPinching && this.pointers.size >= 2) {
+                            const pts = Array.from(this.pointers.values());
+                            const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                            const midX = (pts[0].x + pts[1].x) * 0.5;
+                            const midY = (pts[0].y + pts[1].y) * 0.5;
+                            if (this.pinchStartDist > 10) {
+                                this.zoomAtScreenPoint(this.pinchStartZoom * (dist / this.pinchStartDist), midX, midY);
+                            }
+                            return;
+                        }
+
+                        const dx = sx - this.dragStartScreen.x;
+                        const dy = sy - this.dragStartScreen.y;
+                        if (!this.dragMoved && Math.hypot(dx, dy) > 6) {
+                            this.dragMoved = true;
+                            if (this.zoom > 1.001) {
+                                this.isDraggingPan = true;
+                                canvas.classList.add('is-panning');
+                            }
+                        }
+
+                        if (this.isDraggingPan) {
+                            this.panX = this.dragStartPan.x + dx;
+                            this.panY = this.dragStartPan.y + dy;
+                            this.clampPan();
+                        }
+                    });
+
+                    const endPointer = (e) => {
+                        this.pointers.delete(e.pointerId);
+                        canvas.classList.remove('is-panning');
+
+                        if (this.isPinching) {
+                            if (this.pointers.size < 2) this.isPinching = false;
+                            return;
+                        }
+
+                        const wasMoved = this.dragMoved;
+                        this.isDraggingPan = false;
+                        this.dragMoved = false;
+
+                        if (!wasMoved && (e.button === undefined || e.button === 0)) {
+                            const rect = canvas.getBoundingClientRect();
+                            const sx = e.clientX - rect.left;
+                            const sy = e.clientY - rect.top;
+                            this.handleGuessTap(sx, sy);
+                        }
+                    };
+
+                    canvas.addEventListener('pointerup', endPointer);
+                    canvas.addEventListener('pointercancel', endPointer);
+                });
+            }
+
+            /**
+             * KIỂM TRA CHẠM CHỌN ĐIỂM KHÁC BIỆT (HOẠT ĐỘNG TRÊN CẢ 2 HÌNH)
+             */
+            handleGuessTap(screenX, screenY) {
+                if (this.isCleared || !this.originalCanvas) return;
+
+                // Quy đổi tọa độ màn hình -> tọa độ chuẩn hóa [0..1] của bức ảnh
+                const worldX = (screenX - this.panX) / this.zoom;
+                const worldY = (screenY - this.panY) / this.zoom;
+                const nx = worldX / this.logicalW;
+                const ny = worldY / this.logicalH;
+
+                if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return;
+
+                this.totalClicks++;
+                const aspect = this.logicalW / this.logicalH;
+
+                // Tìm điểm chưa phát hiện gần vị trí chạm nhất
+                let matched = null;
+                let bestDist = Infinity;
+
+                for (const item of this.anomalies) {
+                    if (item.found) continue;
+                    const dx = (nx - item.nx) * (aspect >= 1 ? aspect : 1);
+                    const dy = (ny - item.ny) * (aspect < 1 ? 1 / aspect : 1);
+                    const dist = Math.hypot(dx, dy);
+
+                    if (dist <= item.nr && dist < bestDist) {
+                        bestDist = dist;
+                        matched = item;
+                    }
+                }
+
+                if (matched) {
+                    matched.found = true;
+                    this.correctClicks++;
+                    this.combo++;
+                    const earned = 100 + (this.combo - 1) * 20;
+                    this.score += earned;
+                    this.activeHint = null;
+
+                    this.sfx.playFound(this.combo);
+                    this.floatingTexts.push({
+                        nx: matched.nx,
+                        ny: matched.ny,
+                        text: `+${earned}`,
+                        color: '#22c55e',
+                        createdAt: performance.now()
+                    });
+
+                    this.updateHUD();
+
+                    // Kiểm tra hoàn thành toàn bộ
+                    if (this.anomalies.every(a => a.found)) {
+                        this.handleStageClear();
+                    }
+                } else {
+                    // Chạm nhầm chỗ giống nhau
+                    this.combo = 0;
+                    this.sfx.playMiss();
+                    this.missMarkers.push({
+                        nx,
+                        ny,
+                        createdAt: performance.now()
+                    });
+                }
+            }
+
+            triggerHint() {
+                if (this.isCleared) return;
+                const unfound = this.anomalies.filter(a => !a.found);
+                if (unfound.length === 0) return;
+
+                const pick = unfound[Math.floor(Math.random() * unfound.length)];
+                this.activeHint = {
+                    nx: pick.nx,
+                    ny: pick.ny,
+                    nr: pick.nr,
+                    expiresAt: performance.now() + 4500
+                };
+
+                // Nếu đang zoom và điểm gợi ý nằm ngoài khung nhìn, tự động trượt tới điểm đó
+                if (this.zoom > 1.05) {
+                    const targetPanX = this.logicalW * 0.5 - pick.nx * this.logicalW * this.zoom;
+                    const targetPanY = this.logicalH * 0.5 - pick.ny * this.logicalH * this.zoom;
+                    this.panX = targetPanX;
+                    this.panY = targetPanY;
+                    this.clampPan();
+                }
+
+                this.sfx.playHint();
+                this.showToast('Đã khoanh vùng gợi ý trên cả 2 hình!');
+            }
+
+            handleStageClear() {
+                this.isCleared = true;
+                this.sfx.playWin();
+
+                const accuracy = this.totalClicks > 0
+                    ? Math.round((this.correctClicks / this.totalClicks) * 100)
+                    : 100;
+
+                document.getElementById('winTimeStat').textContent = document.getElementById('timerText').textContent;
+                document.getElementById('winScoreStat').textContent = this.score;
+                document.getElementById('winAccuracyStat').textContent = `${accuracy}%`;
+
+                setTimeout(() => {
+                    document.getElementById('victoryModal').classList.remove('hidden');
+                }, 450);
+            }
+
+            /**
+             * VÒNG LẶP VẼ ĐỒNG BỘ 60FPS CHO CẢ 2 CANVAS
+             */
+            startRenderLoop() {
+                const render = (now) => {
+                    this.drawCanvas(this.ctxLeft, this.canvasLeft, this.originalCanvas, now);
+                    const rightSource = this.isPeeking ? this.originalCanvas : this.modifiedCanvas;
+                    this.drawCanvas(this.ctxRight, this.canvasRight, rightSource, now);
+                    requestAnimationFrame(render);
+                };
+                requestAnimationFrame(render);
+            }
+
+            drawCanvas(ctx, canvas, sourceImg, now) {
+                if (!sourceImg) return;
+                const dpr = window.devicePixelRatio || 1;
+                const w = this.logicalW;
+                const h = this.logicalH;
+                const minSide = Math.min(w, h);
+
+                ctx.save();
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, w, h);
+
+                // Áp dụng Zoom & Pan đồng bộ
+                ctx.translate(this.panX, this.panY);
+                ctx.scale(this.zoom, this.zoom);
+
+                // Vẽ hình ảnh sắc nét
+                ctx.drawImage(sourceImg, 0, 0, w, h);
+
+                // 1. Vẽ vòng tròn xanh lá + dấu tích cho các điểm đã tìm thấy trên CẢ 2 HÌNH
+                for (const item of this.anomalies) {
+                    if (!item.found) continue;
+                    const cx = item.nx * w;
+                    const cy = item.ny * h;
+                    const r = Math.max(16, item.nr * minSide * 0.85);
+
+                    ctx.save();
+                    ctx.strokeStyle = '#22c55e';
+                    ctx.lineWidth = 3.5 / Math.sqrt(this.zoom);
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+                    ctx.shadowBlur = 6;
+
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Vòng sáng trắng bên trong
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+                    ctx.lineWidth = 1.5 / Math.sqrt(this.zoom);
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r - 2.5, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // 2. Vẽ hiệu ứng radar Gợi ý (nếu đang bật)
+                if (this.activeHint && now < this.activeHint.expiresAt) {
+                    const cx = this.activeHint.nx * w;
+                    const cy = this.activeHint.ny * h;
+                    const pulse = 0.85 + 0.25 * Math.sin(now * 0.008);
+                    const r = Math.max(22, this.activeHint.nr * minSide * pulse);
+
+                    ctx.save();
+                    ctx.strokeStyle = '#facc15';
+                    ctx.lineWidth = 3.5 / Math.sqrt(this.zoom);
+                    ctx.setLineDash([6, 4]);
+                    ctx.shadowColor = '#f59e0b';
+                    ctx.shadowBlur = 12;
+
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // 3. Vẽ dấu X đỏ tạm thời khi bấm nhầm
+                this.missMarkers = this.missMarkers.filter(m => now - m.createdAt < 650);
+                for (const m of this.missMarkers) {
+                    const age = (now - m.createdAt) / 650;
+                    const cx = m.nx * w;
+                    const cy = m.ny * h;
+                    const s = 10 / Math.sqrt(this.zoom);
+
+                    ctx.save();
+                    ctx.globalAlpha = 1 - age;
+                    ctx.strokeStyle = '#ef4444';
+                    ctx.lineWidth = 3.5 / Math.sqrt(this.zoom);
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(cx - s, cy - s);
+                    ctx.lineTo(cx + s, cy + s);
+                    ctx.moveTo(cx + s, cy - s);
+                    ctx.lineTo(cx - s, cy + s);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // 4. Vẽ điểm số bay lên (+100)
+                this.floatingTexts = this.floatingTexts.filter(f => now - f.createdAt < 900);
+                for (const f of this.floatingTexts) {
+                    const progress = (now - f.createdAt) / 900;
+                    const cx = f.nx * w;
+                    const cy = f.ny * h - progress * 28;
+
+                    ctx.save();
+                    ctx.globalAlpha = 1 - progress;
+                    ctx.font = `800 ${Math.round(16 / Math.sqrt(this.zoom))}px "Be Vietnam Pro", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#ffffff';
+                    ctx.strokeStyle = '#15803d';
+                    ctx.lineWidth = 4;
+                    ctx.strokeText(f.text, cx, cy);
+                    ctx.fillText(f.text, cx, cy);
+                    ctx.restore();
+                }
+
+                ctx.restore();
+            }
+
+            showToast(msg) {
+                const toast = document.getElementById('toastMessage');
+                toast.textContent = msg;
+                toast.classList.remove('opacity-0');
+                if (this.toastTimer) clearTimeout(this.toastTimer);
+                this.toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2200);
+            }
+        }
+
+        window.onload = function () {
+            window.spotDiffGame = new SpotTheDifferenceGame();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="wood">
+<head>
+    <meta charset="UTF-8">
+    <!-- Cấu hình Viewport chuẩn App di động: khóa zoom, tràn viền tai thỏ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#f5ebe0">
+    <title>Cờ Caro - Gomoku Đa Giao Diện</title>
+
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Be Vietnam Pro sắc nét cho tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================================
+           HỆ THỐNG BIẾN GIAO DIỆN (4 THEMES)
+           ========================================================= */
+        :root, [data-theme="wood"] {
+            --bg-gradient: radial-gradient(circle at top, #f7ede2, #e6ccb2);
+            --panel-bg: #fffaf3;
+            --panel-sub-bg: #f5ebe0;
+            --panel-border: rgba(156, 102, 68, 0.25);
+            --text-primary: #3d2516;
+            --text-secondary: #7f5539;
+            --text-muted: #9c6644;
+            --btn-bg: #f5ebe0;
+            --btn-hover: #eddcd2;
+            --btn-border: rgba(156, 102, 68, 0.28);
+            --btn-text: #432818;
+            --pill-bg: rgba(176, 137, 104, 0.22);
+            --pill-active-bg: #fffdf9;
+            --pill-active-text: #432818;
+            --accent-primary: #b45309;
+            --accent-gradient: linear-gradient(135deg, #c2410c, #9a3412);
+            --board-shell-bg: #c68b59;
+            --board-shell-border: rgba(111, 69, 34, 0.55);
+            --board-shadow: 0 18px 32px -6px rgba(67, 40, 24, 0.26), 0 6px 14px -4px rgba(67, 40, 24, 0.16);
+            --card-x-bg: #fef2f2;
+            --card-x-border: #dc2626;
+            --card-o-bg: #f5f5f4;
+            --card-o-border: #292524;
+            --card-idle-bg: rgba(255, 250, 243, 0.85);
+            --card-idle-border: rgba(156, 102, 68, 0.22);
+            --badge-bg: rgba(156, 102, 68, 0.16);
+            --badge-text: #582f0e;
+        }
+
+        [data-theme="dark"] {
+            --bg-gradient: radial-gradient(circle at top, #1e293b, #090d16);
+            --panel-bg: #131c2e;
+            --panel-sub-bg: #0f172a;
+            --panel-border: rgba(148, 163, 184, 0.16);
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --btn-bg: #1e293b;
+            --btn-hover: #273549;
+            --btn-border: rgba(148, 163, 184, 0.2);
+            --btn-text: #e2e8f0;
+            --pill-bg: #090d16;
+            --pill-active-bg: #1e293b;
+            --pill-active-text: #38bdf8;
+            --accent-primary: #38bdf8;
+            --accent-gradient: linear-gradient(135deg, #fb7185, #38bdf8);
+            --board-shell-bg: #182234;
+            --board-shell-border: rgba(56, 189, 248, 0.28);
+            --board-shadow: 0 20px 35px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.15);
+            --card-x-bg: rgba(251, 113, 133, 0.14);
+            --card-x-border: #fb7185;
+            --card-o-bg: rgba(56, 189, 248, 0.14);
+            --card-o-border: #38bdf8;
+            --card-idle-bg: rgba(30, 41, 59, 0.65);
+            --card-idle-border: rgba(148, 163, 184, 0.16);
+            --badge-bg: rgba(56, 189, 248, 0.15);
+            --badge-text: #7dd3fc;
+        }
+
+        [data-theme="notebook"] {
+            --bg-gradient: radial-gradient(circle at top, #f0f7ff, #dbeafe);
+            --panel-bg: #ffffff;
+            --panel-sub-bg: #f8fafc;
+            --panel-border: rgba(59, 130, 246, 0.22);
+            --text-primary: #1e3a8a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --btn-bg: #eff6ff;
+            --btn-hover: #dbeafe;
+            --btn-border: rgba(59, 130, 246, 0.25);
+            --btn-text: #1e40af;
+            --pill-bg: #e2e8f0;
+            --pill-active-bg: #ffffff;
+            --pill-active-text: #1d4ed8;
+            --accent-primary: #2563eb;
+            --accent-gradient: linear-gradient(135deg, #dc2626, #2563eb);
+            --board-shell-bg: #fffdf7;
+            --board-shell-border: rgba(37, 99, 235, 0.35);
+            --board-shadow: 0 16px 28px -6px rgba(30, 58, 138, 0.16), 0 4px 10px -2px rgba(30, 58, 138, 0.08);
+            --card-x-bg: #fef2f2;
+            --card-x-border: #dc2626;
+            --card-o-bg: #eff6ff;
+            --card-o-border: #2563eb;
+            --card-idle-bg: rgba(255, 255, 255, 0.9);
+            --card-idle-border: rgba(148, 163, 184, 0.3);
+            --badge-bg: #dbeafe;
+            --badge-text: #1e40af;
+        }
+
+        [data-theme="neon"] {
+            --bg-gradient: radial-gradient(circle at top, #170a33, #06030d);
+            --panel-bg: #0f0722;
+            --panel-sub-bg: #090416;
+            --panel-border: rgba(255, 42, 133, 0.32);
+            --text-primary: #f8fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #a78bfa;
+            --btn-bg: #1a0d36;
+            --btn-hover: #25134d;
+            --btn-border: rgba(0, 240, 255, 0.3);
+            --btn-text: #e0f2fe;
+            --pill-bg: #070312;
+            --pill-active-bg: #1e1040;
+            --pill-active-text: #00f0ff;
+            --accent-primary: #ff2a85;
+            --accent-gradient: linear-gradient(135deg, #ff2a85, #00f0ff);
+            --board-shell-bg: #0b051a;
+            --board-shell-border: rgba(0, 240, 255, 0.45);
+            --board-shadow: 0 0 32px rgba(255, 42, 133, 0.24), 0 0 18px rgba(0, 240, 255, 0.22);
+            --card-x-bg: rgba(255, 42, 133, 0.16);
+            --card-x-border: #ff2a85;
+            --card-o-bg: rgba(0, 240, 255, 0.14);
+            --card-o-border: #00f0ff;
+            --card-idle-bg: rgba(26, 13, 54, 0.72);
+            --card-idle-border: rgba(167, 139, 250, 0.24);
+            --badge-bg: rgba(255, 42, 133, 0.2);
+            --badge-text: #ff7ab8;
+        }
+
+        /* =========================================================
+           CẤU TRÚC & HIỆU ỨNG CHUNG
+           ========================================================= */
+        html, body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            overscroll-behavior: none;
+            overflow: hidden;
+            width: 100%;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s ease, color 0.25s ease;
+        }
+
+        .app-shell {
+            padding-top: max(6px, env(safe-area-inset-top));
+            padding-bottom: max(8px, env(safe-area-inset-bottom));
+            padding-left: max(10px, env(safe-area-inset-left));
+            padding-right: max(10px, env(safe-area-inset-right));
+            height: 100dvh;
+            width: 100%;
+        }
+
+        /* Khung bàn cờ ăn theo biến Theme */
+        .board-container {
+            background: var(--board-shell-bg);
+            box-shadow: var(--board-shadow), inset 0 0 0 1.5px var(--board-shell-border);
+            border-radius: 16px;
+            position: relative;
+            transition: background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        canvas.is-panning {
+            cursor: grabbing !important;
+        }
+
+        /* Thanh điều khiển Zoom nổi góc bàn cờ */
+        .zoom-hud {
+            background-color: var(--panel-bg);
+            border-color: var(--panel-border);
+            color: var(--text-primary);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(8px);
+        }
+        .zoom-hud-btn {
+            min-width: 34px;
+            min-height: 34px;
+            transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+        }
+        .zoom-hud-btn:active:not(:disabled) {
+            transform: scale(0.92);
+        }
+        .zoom-hud-btn:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+
+        /* Các lớp tiện ích dùng biến Theme */
+        .theme-panel {
+            background-color: var(--panel-bg);
+            border-color: var(--panel-border);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .theme-sub-panel {
+            background-color: var(--panel-sub-bg);
+            border-color: var(--panel-border);
+        }
+
+        .theme-text-primary { color: var(--text-primary); }
+        .theme-text-secondary { color: var(--text-secondary); }
+        .theme-text-muted { color: var(--text-muted); }
+
+        .theme-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+        }
+
+        .theme-pill-group {
+            background-color: var(--pill-bg);
+        }
+
+        .theme-pill-active {
+            background-color: var(--pill-active-bg);
+            color: var(--pill-active-text);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .theme-btn {
+            background-color: var(--btn-bg);
+            border-color: var(--btn-border);
+            color: var(--btn-text);
+        }
+        .theme-btn:hover:not(:disabled) {
+            background-color: var(--btn-hover);
+        }
+
+        .theme-primary-cta {
+            background: var(--accent-gradient);
+            color: #ffffff;
+        }
+
+        /* Tùy chỉnh thanh cuộn */
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+
+        /* Nút bấm cảm ứng chuẩn >= 44px */
+        .btn-game {
+            min-height: 44px;
+            transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+            touch-action: manipulation;
+        }
+        .btn-game:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+        .btn-game:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        /* Thẻ lượt đi & tỷ số ăn theo Theme */
+        .card-idle {
+            background-color: var(--card-idle-bg);
+            border-color: var(--card-idle-border);
+        }
+        .active-turn-x {
+            border-color: var(--card-x-border);
+            background-color: var(--card-x-bg);
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.2);
+        }
+        .active-turn-o {
+            border-color: var(--card-o-border);
+            background-color: var(--card-o-bg);
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Nút chọn Theme */
+        .theme-chip {
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .theme-chip.selected {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        /* Hiệu ứng xuất hiện Modal / Bottom Sheet */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Nhắc xoay dọc khi điện thoại xoay ngang */
+        #rotateWarning { display: none; }
+        @media screen and (orientation: landscape) and (max-height: 520px) {
+            #rotateWarning { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MÀN HÌNH NHẮC XOAY DỌC KHI ĐIỆN THOẠI VÔ TÌNH XOAY NGANG -->
+    <div id="rotateWarning" class="fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-md text-white flex-col items-center justify-center p-6 text-center">
+        <div class="w-16 h-16 mb-4 rounded-2xl bg-white/10 flex items-center justify-center animate-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+        </div>
+        <h2 class="text-xl font-extrabold mb-1.5">Vui lòng xoay dọc điện thoại</h2>
+        <p class="text-sm text-slate-300 max-w-xs">Cờ Caro được tối ưu ở chế độ màn hình dọc để bàn cờ lớn và dễ bấm nhất.</p>
+    </div>
+
+    <!-- KHUNG ỨNG DỤNG CHÍNH -->
+    <div class="app-shell flex flex-col lg:flex-row items-center justify-between lg:justify-center max-w-6xl mx-auto gap-1.5 sm:gap-2.5 lg:gap-6">
+        
+        <!-- PHẦN 1: THANH TRẠNG THÁI, CHỌN THEME NHANH & TỶ SỐ TRÊN DI ĐỘNG -->
+        <header class="w-full max-w-[min(95vw,61vh)] lg:hidden flex flex-col gap-1.5 shrink-0">
+            <!-- Dòng 1: Tiêu đề + Bộ chọn Theme nhanh (4 chấm màu) + Rung & Âm thanh -->
+            <div class="flex items-center justify-between px-0.5 gap-1">
+                <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-extrabold text-sm sm:text-base tracking-tight theme-text-primary shrink-0">CỜ CARO</span>
+                    <span id="mobileModeBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full theme-badge truncate">Máy (TB)</span>
+                    <span id="mobileRuleBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full theme-badge shrink-0">Tự do</span>
+                </div>
+
+                <!-- Thanh chọn nhanh 4 Theme ngay trên Header Mobile -->
+                <div class="flex items-center gap-1.5 px-2 py-1 rounded-full theme-panel border shadow-xs">
+                    <button data-theme-id="wood" title="Gỗ Truyền Thống" class="theme-chip selected w-5 h-5 rounded-full border border-amber-900/40 shadow-inner" style="background: linear-gradient(135deg, #eab676, #a46835);"></button>
+                    <button data-theme-id="dark" title="Ban Đêm Hiện Đại" class="theme-chip w-5 h-5 rounded-full border border-slate-500/50 shadow-inner" style="background: linear-gradient(135deg, #1e293b, #38bdf8);"></button>
+                    <button data-theme-id="notebook" title="Giấy Ô Ly Học Trò" class="theme-chip w-5 h-5 rounded-full border border-blue-400/60 shadow-inner" style="background: linear-gradient(135deg, #ffffff 55%, #3b82f6 100%);"></button>
+                    <button data-theme-id="neon" title="Cyberpunk Neon" class="theme-chip w-5 h-5 rounded-full border border-pink-500/60 shadow-inner" style="background: linear-gradient(135deg, #ff2a85, #00f0ff);"></button>
+                </div>
+
+                <!-- Nút Rung & Âm thanh -->
+                <div class="flex items-center gap-1 shrink-0">
+                    <button id="btnMobileVibrate" title="Bật / Tắt rung" class="p-1.5 rounded-xl theme-panel border active:scale-95">
+                        <svg id="iconVibOnMobile" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect>
+                            <path d="M2 8v8"></path>
+                            <path d="M22 8v8"></path>
+                        </svg>
+                        <svg id="iconVibOffMobile" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 opacity-40 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect>
+                            <line x1="2" y1="2" x2="22" y2="22"></line>
+                        </svg>
+                    </button>
+                    <button id="btnMobileSound" title="Bật / Tắt âm thanh" class="p-1.5 rounded-xl theme-panel border active:scale-95">
+                        <svg id="iconSoundOnMobile" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        <svg id="iconSoundOffMobile" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 opacity-40 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dòng 2: 2 Thẻ người chơi & Tỷ số (Thắng - Hòa - Thắng) -->
+            <div class="grid grid-cols-[1fr_auto_1fr] gap-1.5 items-stretch">
+                <div id="mobileCardX" class="active-turn-x border-2 rounded-xl px-2 py-1 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span id="mobileBadgeX" class="w-6 h-6 shrink-0 rounded-lg bg-red-500/15 text-red-600 flex items-center justify-center font-black text-sm">X</span>
+                        <div class="truncate">
+                            <div id="mobileLabelX" class="text-[11px] font-bold theme-text-primary truncate">Bạn (X)</div>
+                            <div id="mobileStatusX" class="text-[10px] font-bold text-red-500 truncate">Đang đi...</div>
+                        </div>
+                    </div>
+                    <span id="mobileScoreX" class="text-lg font-black theme-text-primary pl-1">0</span>
+                </div>
+
+                <!-- Ô Hòa ở giữa -->
+                <div class="theme-panel border rounded-xl px-2 py-1 flex flex-col items-center justify-center min-w-[46px]">
+                    <span class="text-[9px] font-bold uppercase tracking-wider theme-text-muted">Hòa</span>
+                    <span id="mobileScoreDraw" class="text-sm font-black theme-text-primary leading-tight">0</span>
+                </div>
+
+                <div id="mobileCardO" class="card-idle border-2 rounded-xl px-2 py-1 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span id="mobileBadgeO" class="w-6 h-6 shrink-0 rounded-lg bg-blue-500/15 text-blue-600 flex items-center justify-center font-black text-sm">O</span>
+                        <div class="truncate">
+                            <div id="mobileLabelO" class="text-[11px] font-bold theme-text-primary truncate">Máy (O)</div>
+                            <div id="mobileStatusO" class="text-[10px] font-medium theme-text-muted truncate">Chờ lượt</div>
+                        </div>
+                    </div>
+                    <span id="mobileScoreO" class="text-lg font-black theme-text-primary pl-1">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- PHẦN 2: KHU VỰC BÀN CỜ TRUNG TÂM -->
+        <main class="flex-1 w-full flex items-center justify-center min-h-0">
+            <div id="boardWrapper" class="board-container p-1.5 sm:p-2.5 flex items-center justify-center">
+                <canvas id="caroCanvas"></canvas>
+
+                <!-- Thanh công cụ Zoom & Pan nổi góc dưới bên phải bàn cờ -->
+                <div id="zoomHud" class="zoom-hud absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex items-center gap-0.5 p-1 rounded-xl border select-none">
+                    <button id="btnZoomOut" title="Thu nhỏ (-)" class="zoom-hud-btn theme-btn rounded-lg flex items-center justify-center font-extrabold text-base border border-transparent">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+
+                    <button id="btnZoomReset" title="Đặt lại góc nhìn 100%" class="zoom-hud-btn px-2 rounded-lg text-[11px] sm:text-xs font-extrabold tabular-nums tracking-tight hover:opacity-80 flex items-center justify-center gap-1">
+                        <span id="zoomLevelText">100%</span>
+                    </button>
+
+                    <button id="btnZoomIn" title="Phóng to (+)" class="zoom-hud-btn theme-btn rounded-lg flex items-center justify-center font-extrabold text-base border border-transparent">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+
+                    <button id="btnZoomFit" title="Toàn cảnh bàn cờ (1:1)" class="zoom-hud-btn theme-btn rounded-lg flex items-center justify-center border border-transparent ml-0.5 hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <polyline points="9 21 3 21 3 15"></polyline>
+                            <line x1="21" y1="3" x2="14" y2="10"></line>
+                            <line x1="3" y1="21" x2="10" y2="14"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Thông báo nổi (Toast) -->
+                <div id="toastMessage" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute top-3 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-lg whitespace-nowrap z-20 border border-white/10">
+                    Thông báo
+                </div>
+
+                <!-- Hộp thoại kết thúc ván đấu -->
+                <div id="gameOverModal" class="hidden absolute inset-0 bg-slate-950/60 backdrop-blur-[2px] rounded-2xl flex items-center justify-center p-4 z-30">
+                    <div class="modal-animate theme-panel rounded-2xl p-5 max-w-xs w-full shadow-2xl border text-center">
+                        <div id="winnerIcon" class="w-14 h-14 mx-auto mb-2.5 rounded-2xl flex items-center justify-center text-3xl font-black shadow-inner bg-amber-500/15">
+                            🏆
+                        </div>
+                        <h2 id="winnerTitle" class="text-xl font-extrabold theme-text-primary mb-1">Quân X Chiến Thắng!</h2>
+                        <p id="winnerSubtitle" class="text-xs sm:text-sm theme-text-secondary mb-4">Chúc mừng! Bạn đã tạo được 5 quân liên tiếp.</p>
+                        
+                        <div class="flex gap-2">
+                            <button id="btnModalViewBoard" class="btn-game theme-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border">
+                                Xem bàn cờ
+                            </button>
+                            <button id="btnModalNewGame" class="btn-game theme-primary-cta flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm shadow-md">
+                                Ván mới
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- PHẦN 3: THANH CÔNG CỤ NHANH DƯỚI ĐÁY TRÊN DI ĐỘNG (Nút lớn >= 44px) -->
+        <footer class="w-full max-w-[min(95vw,61vh)] lg:hidden grid grid-cols-4 gap-2 shrink-0">
+            <button id="btnMobileUndo" class="btn-game theme-btn rounded-xl font-bold text-xs border shadow-sm flex flex-col items-center justify-center py-1.5 gap-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7v6h6"></path>
+                    <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+                </svg>
+                <span>Đi lại</span>
+            </button>
+
+            <button id="btnMobileHint" class="btn-game theme-btn rounded-xl font-bold text-xs border shadow-sm flex flex-col items-center justify-center py-1.5 gap-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                    <path d="M9 18h6"></path>
+                    <path d="M10 22h4"></path>
+                </svg>
+                <span>Gợi ý</span>
+            </button>
+
+            <button id="btnMobileNewGame" class="btn-game theme-primary-cta rounded-xl font-bold text-xs shadow-sm flex flex-col items-center justify-center py-1.5 gap-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                </svg>
+                <span>Ván mới</span>
+            </button>
+
+            <button id="btnMobileSettings" class="btn-game theme-btn rounded-xl font-bold text-xs border shadow-sm flex flex-col items-center justify-center py-1.5 gap-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Cài đặt</span>
+            </button>
+        </footer>
+
+        <!-- PHẦN 4: BẢNG ĐIỀU KHIỂN ĐẦY ĐỦ (Sidebar trên Desktop & Drawer trên Mobile) -->
+        <div id="settingsBackdrop" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden"></div>
+        <aside id="settingsDrawer" class="hidden lg:flex fixed lg:static inset-x-3 bottom-3 lg:inset-auto z-50 lg:z-auto max-h-[86dvh] lg:max-h-none lg:w-[400px] flex-col justify-between gap-3 theme-panel p-4 sm:p-5 rounded-2xl shadow-2xl lg:shadow-xl border overflow-y-auto custom-scroll">
+            
+            <!-- Header & Nút âm thanh / rung -->
+            <div>
+                <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--panel-border);">
+                    <div>
+                        <h1 class="text-xl font-extrabold tracking-tight theme-text-primary flex items-center gap-2">
+                            <span>CỜ CARO</span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded-md theme-badge">15×15</span>
+                        </h1>
+                        <p class="text-xs theme-text-muted mt-0.5">Chạm giữ ngắm ô • Chụm 2 ngón / Lăn chuột để Zoom</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="btnVibrate" title="Bật / Tắt rung phản hồi" class="btn-game theme-btn px-3 rounded-xl border flex items-center justify-center">
+                            <svg id="iconVibOn" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect>
+                                <path d="M2 8v8"></path>
+                                <path d="M22 8v8"></path>
+                            </svg>
+                            <svg id="iconVibOff" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 opacity-40 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect>
+                                <line x1="2" y1="2" x2="22" y2="22"></line>
+                            </svg>
+                        </button>
+
+                        <button id="btnSound" title="Bật / Tắt âm thanh" class="btn-game theme-btn px-3 rounded-xl border flex items-center justify-center">
+                            <svg id="iconSoundOn" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                            </svg>
+                            <svg id="iconSoundOff" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 opacity-40 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                <line x1="17" y1="9" x2="23" y2="15"></line>
+                            </svg>
+                        </button>
+
+                        <button id="btnCloseDrawer" class="lg:hidden btn-game theme-primary-cta px-3.5 rounded-xl font-bold text-xs">
+                            Xong
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bảng Tỷ Số (Thắng - Hòa - Thua) & Lượt Đi (Desktop) -->
+                <div class="hidden lg:grid grid-cols-[1fr_auto_1fr] gap-2 mt-3 items-stretch">
+                    <div id="cardPlayerX" class="active-turn-x border-2 rounded-xl p-2.5 transition-all duration-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-red-500/15 text-red-500 flex items-center justify-center font-black text-lg">X</div>
+                            <div>
+                                <div id="labelPlayerX" class="text-xs font-bold theme-text-primary">Bạn (X)</div>
+                                <div id="statusPlayerX" class="text-[11px] font-semibold text-red-500">Đang đi...</div>
+                            </div>
+                        </div>
+                        <div id="scoreX" class="text-2xl font-black theme-text-primary">0</div>
+                    </div>
+
+                    <!-- Ô Hòa -->
+                    <div class="theme-sub-panel border rounded-xl px-2.5 py-2 flex flex-col items-center justify-center min-w-[54px]">
+                        <span class="text-[10px] font-bold uppercase tracking-wider theme-text-muted">Hòa</span>
+                        <span id="scoreDraw" class="text-lg font-black theme-text-primary">0</span>
+                    </div>
+
+                    <div id="cardPlayerO" class="card-idle border-2 rounded-xl p-2.5 transition-all duration-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-500 flex items-center justify-center font-black text-lg">O</div>
+                            <div>
+                                <div id="labelPlayerO" class="text-xs font-bold theme-text-primary">Máy (O)</div>
+                                <div id="statusPlayerO" class="text-[11px] font-medium theme-text-muted">Chờ lượt</div>
+                            </div>
+                        </div>
+                        <div id="scoreO" class="text-2xl font-black theme-text-primary">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BỘ CHỌN GIAO DIỆN (4 THEMES) -->
+            <div class="theme-sub-panel p-3 rounded-xl border">
+                <div class="flex items-center justify-between mb-2">
+                    <label class="text-xs font-bold theme-text-secondary uppercase tracking-wider">🎨 Giao diện (Theme)</label>
+                    <span id="activeThemeName" class="text-[11px] font-bold theme-badge px-2 py-0.5 rounded-full">Gỗ Truyền Thống</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button data-theme-id="wood" class="theme-chip selected theme-btn btn-game px-2.5 py-2 rounded-xl border text-left flex items-center gap-2">
+                        <span class="w-5 h-5 shrink-0 rounded-full border border-amber-900/40 shadow-inner" style="background: linear-gradient(135deg, #eab676, #a46835);"></span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold truncate">Gỗ Truyền Thống</div>
+                            <div class="text-[10px] theme-text-muted truncate">Vân gỗ ấm áp</div>
+                        </div>
+                    </button>
+
+                    <button data-theme-id="dark" class="theme-chip theme-btn btn-game px-2.5 py-2 rounded-xl border text-left flex items-center gap-2">
+                        <span class="w-5 h-5 shrink-0 rounded-full border border-slate-500/50 shadow-inner" style="background: linear-gradient(135deg, #1e293b, #38bdf8);"></span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold truncate">Ban Đêm</div>
+                            <div class="text-[10px] theme-text-muted truncate">Tối dịu mắt</div>
+                        </div>
+                    </button>
+
+                    <button data-theme-id="notebook" class="theme-chip theme-btn btn-game px-2.5 py-2 rounded-xl border text-left flex items-center gap-2">
+                        <span class="w-5 h-5 shrink-0 rounded-full border border-blue-400/60 shadow-inner" style="background: linear-gradient(135deg, #ffffff 50%, #3b82f6 100%);"></span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold truncate">Giấy Ô Ly</div>
+                            <div class="text-[10px] theme-text-muted truncate">Vở học trò</div>
+                        </div>
+                    </button>
+
+                    <button data-theme-id="neon" class="theme-chip theme-btn btn-game px-2.5 py-2 rounded-xl border text-left flex items-center gap-2">
+                        <span class="w-5 h-5 shrink-0 rounded-full border border-pink-500/60 shadow-inner" style="background: linear-gradient(135deg, #ff2a85, #00f0ff);"></span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold truncate">Cyberpunk Neon</div>
+                            <div class="text-[10px] theme-text-muted truncate">Phát sáng rực rỡ</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cài đặt Chế độ & Luật chơi -->
+            <div class="space-y-3 theme-sub-panel p-3.5 rounded-xl border">
+                <!-- Chế độ chơi -->
+                <div>
+                    <label class="block text-xs font-bold theme-text-secondary uppercase tracking-wider mb-1.5">Chế độ chơi</label>
+                    <div class="grid grid-cols-2 gap-1.5 theme-pill-group p-1 rounded-xl">
+                        <button id="modeAI" class="btn-game py-2 px-2.5 rounded-lg text-xs font-bold theme-pill-active">
+                            🤖 Chơi với Máy
+                        </button>
+                        <button id="modePvP" class="btn-game py-2 px-2.5 rounded-lg text-xs font-semibold theme-text-muted">
+                            👥 2 Người chơi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tùy chọn riêng cho Chế độ Máy (AI) -->
+                <div id="aiOptionsGroup" class="space-y-2.5 pt-0.5">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-xs font-semibold theme-text-secondary">Độ khó của Máy:</label>
+                            <span id="aiDiffDesc" class="text-[11px] font-semibold" style="color: var(--accent-primary);">Cân bằng công thủ</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button data-diff="easy" class="diff-btn theme-btn btn-game py-2 px-2 rounded-xl text-xs font-semibold border">
+                                Dễ
+                            </button>
+                            <button data-diff="medium" class="diff-btn theme-btn btn-game py-2 px-2 rounded-xl text-xs font-bold border-2">
+                                Trung bình
+                            </button>
+                            <button data-diff="hard" class="diff-btn theme-btn btn-game py-2 px-2 rounded-xl text-xs font-semibold border">
+                                Khó
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chọn phe đi trước / đi sau -->
+                    <div class="flex items-center justify-between pt-0.5 gap-2">
+                        <span class="text-xs font-semibold theme-text-secondary shrink-0">Bạn cầm quân:</span>
+                        <div class="inline-flex flex-1 rounded-xl theme-pill-group p-1 gap-1">
+                            <button id="pickSideX" class="btn-game flex-1 px-2 py-1.5 rounded-lg text-xs font-bold theme-pill-active">
+                                X (Đi trước)
+                            </button>
+                            <button id="pickSideO" class="btn-game flex-1 px-2 py-1.5 rounded-lg text-xs font-semibold theme-text-muted">
+                                O (Đi sau)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Luật chơi -->
+                <div class="pt-1 border-t" style="border-color: var(--panel-border);">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-bold theme-text-secondary uppercase tracking-wider">Luật chiến thắng</label>
+                        <span id="ruleTooltip" class="text-[11px] theme-text-muted">5 quân liên tiếp</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 theme-pill-group p-1 rounded-xl">
+                        <button id="ruleFree" class="btn-game py-2 px-2 rounded-lg text-xs font-bold theme-pill-active">
+                            Tự do
+                        </button>
+                        <button id="ruleBlocked" class="btn-game py-2 px-2 rounded-lg text-xs font-semibold theme-text-muted">
+                            Chặn 2 đầu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Các nút hành động chính -->
+            <div class="space-y-2 pt-0.5">
+                <div class="hidden lg:grid grid-cols-2 gap-2">
+                    <button id="btnUndo" class="btn-game theme-btn py-2.5 px-3 rounded-xl font-semibold text-sm border flex items-center justify-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7v6h6"></path>
+                            <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+                        </svg>
+                        <span>Đi lại</span>
+                    </button>
+
+                    <button id="btnHint" class="btn-game theme-btn py-2.5 px-3 rounded-xl font-semibold text-sm border flex items-center justify-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                            <path d="M9 18h6"></path>
+                            <path d="M10 22h4"></path>
+                        </svg>
+                        <span>Gợi ý</span>
+                    </button>
+                </div>
+
+                <div class="flex gap-2">
+                    <button id="btnResetScore" title="Đặt lại tỷ số về 0 - 0" class="btn-game theme-btn px-3.5 rounded-xl font-bold text-xs sm:text-sm border">
+                        Xóa tỷ số
+                    </button>
+                    <button id="btnNewGame" class="btn-game theme-primary-cta flex-1 px-4 rounded-xl font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                        </svg>
+                        <span>Ván Mới</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        /**
+         * CẤU HÌNH CHI TIẾT 4 GIAO DIỆN (THEMES) CHO CANVAS & HỆ THỐNG
+         */
+        const THEMES = {
+            wood: {
+                name: 'Gỗ Truyền Thống',
+                metaColor: '#f5ebe0',
+                boardBg: '#e4b77d',
+                woodGrain: 'rgba(139, 82, 34, 0.065)',
+                gridLine: '#8d5b32',
+                borderLine: '#5c3818',
+                starColor: '#432818',
+                xColors: ['#c81e1e', '#991b1b'],
+                xGlow: null,
+                oColors: ['#292524', '#0c0a09'],
+                oGlow: null,
+                lastMoveX: 'rgba(200, 30, 30, 0.16)',
+                lastMoveO: 'rgba(28, 25, 23, 0.14)',
+                lastDotX: '#991b1b',
+                lastDotO: '#1c1917',
+                winHighlight: 'rgba(253, 224, 71, 0.45)',
+                winLine: '#eab308',
+                winLineGlow: 'rgba(234, 179, 8, 0.7)',
+                hintBg: 'rgba(217, 119, 6, 0.25)',
+                hintBorder: '#b45309',
+                notebookMargin: false
+            },
+            dark: {
+                name: 'Ban Đêm Hiện Đại',
+                metaColor: '#0f172a',
+                boardBg: '#1e293b',
+                woodGrain: null,
+                gridLine: '#334155',
+                borderLine: '#475569',
+                starColor: '#94a3b8',
+                xColors: ['#fb7185', '#f43f5e'],
+                xGlow: 'rgba(251, 113, 133, 0.4)',
+                oColors: ['#38bdf8', '#0284c7'],
+                oGlow: 'rgba(56, 189, 248, 0.4)',
+                lastMoveX: 'rgba(251, 113, 133, 0.16)',
+                lastMoveO: 'rgba(56, 189, 248, 0.16)',
+                lastDotX: '#fda4af',
+                lastDotO: '#7dd3fc',
+                winHighlight: 'rgba(250, 204, 21, 0.25)',
+                winLine: '#facc15',
+                winLineGlow: 'rgba(250, 204, 21, 0.8)',
+                hintBg: 'rgba(251, 191, 36, 0.2)',
+                hintBorder: '#fbbf24',
+                notebookMargin: false
+            },
+            notebook: {
+                name: 'Giấy Ô Ly Học Trò',
+                metaColor: '#f0f7ff',
+                boardBg: '#fffef9',
+                woodGrain: null,
+                gridLine: '#93c5fd',
+                borderLine: '#3b82f6',
+                starColor: '#2563eb',
+                xColors: ['#dc2626', '#b91c1c'],
+                xGlow: null,
+                oColors: ['#2563eb', '#1d4ed8'],
+                oGlow: null,
+                lastMoveX: 'rgba(220, 38, 38, 0.12)',
+                lastMoveO: 'rgba(37, 99, 235, 0.12)',
+                lastDotX: '#991b1b',
+                lastDotO: '#1e3a8a',
+                winHighlight: 'rgba(254, 240, 138, 0.65)',
+                winLine: '#ef4444',
+                winLineGlow: 'rgba(239, 68, 68, 0.45)',
+                hintBg: 'rgba(245, 158, 11, 0.22)',
+                hintBorder: '#d97706',
+                notebookMargin: true
+            },
+            neon: {
+                name: 'Cyberpunk Neon',
+                metaColor: '#06030d',
+                boardBg: '#090418',
+                woodGrain: null,
+                gridLine: 'rgba(139, 92, 246, 0.34)',
+                borderLine: '#00f0ff',
+                starColor: '#00f0ff',
+                xColors: ['#ff2a85', '#ff0055'],
+                xGlow: '#ff2a85',
+                oColors: ['#00f0ff', '#00b8ff'],
+                oGlow: '#00f0ff',
+                lastMoveX: 'rgba(255, 42, 133, 0.22)',
+                lastMoveO: 'rgba(0, 240, 255, 0.2)',
+                lastDotX: '#ffffff',
+                lastDotO: '#ffffff',
+                winHighlight: 'rgba(250, 204, 21, 0.22)',
+                winLine: '#fde047',
+                winLineGlow: '#fde047',
+                hintBg: 'rgba(253, 224, 71, 0.2)',
+                hintBorder: '#fde047',
+                notebookMargin: false
+            }
+        };
+
+        const STORAGE_THEME_KEY = 'caro_selected_theme_v1';
+
+        /**
+         * HỆ THỐNG ÂM THANH & PHẢN HỒI RUNG CHO DI ĐỘNG
+         */
+        class FeedbackEngine {
+            constructor() {
+                this.soundEnabled = true;
+                this.vibrateEnabled = true;
+                this.ctx = null;
+            }
+
+            initAudio() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        this.ctx = new AudioContext();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            vibrate(pattern) {
+                if (!this.vibrateEnabled) return;
+                if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                    try { navigator.vibrate(pattern); } catch (_) {}
+                }
+            }
+
+            playPlace(player) {
+                this.vibrate(15);
+                if (!this.soundEnabled) return;
+                this.initAudio();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                const startFreq = player === 1 ? 520 : 420;
+                osc.frequency.setValueAtTime(startFreq, now);
+                osc.frequency.exponentialRampToValueAtTime(140, now + 0.08);
+
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.09);
+            }
+
+            playAimTick() {
+                this.vibrate(5);
+            }
+
+            playHint() {
+                this.vibrate([12, 30, 12]);
+                if (!this.soundEnabled) return;
+                this.initAudio();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(660, now);
+                osc.frequency.setValueAtTime(880, now + 0.07);
+
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.21);
+            }
+
+            playUndo() {
+                this.vibrate(12);
+                if (!this.soundEnabled) return;
+                this.initAudio();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(340, now);
+                osc.frequency.exponentialRampToValueAtTime(200, now + 0.1);
+
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.12);
+            }
+
+            playWin(isPlayerWin = true) {
+                this.vibrate(isPlayerWin ? [45, 55, 90] : [60, 40, 60]);
+                if (!this.soundEnabled) return;
+                this.initAudio();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const notes = isPlayerWin ? [523.25, 659.25, 783.99, 1046.50] : [440, 392, 349.23, 293.66];
+                
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = isPlayerWin ? 'triangle' : 'sawtooth';
+                    
+                    const t = now + idx * 0.11;
+                    osc.frequency.setValueAtTime(freq, t);
+                    
+                    gain.gain.setValueAtTime(isPlayerWin ? 0.2 : 0.1, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(t);
+                    osc.stop(t + 0.36);
+                });
+            }
+        }
+
+        /**
+         * LOGIC TRÒ CHƠI CỜ CARO 15x15 & AI
+         */
+        const BOARD_SIZE = 15;
+        const EMPTY = 0;
+        const PLAYER_X = 1;
+        const PLAYER_O = 2;
+
+        const STAR_POINTS = [
+            [3, 3], [3, 11],
+            [7, 7],
+            [11, 3], [11, 11]
+        ];
+
+        const DIRECTIONS = [
+            [0, 1],
+            [1, 0],
+            [1, 1],
+            [1, -1]
+        ];
+
+        class CaroGame {
+            constructor() {
+                this.canvas = document.getElementById('caroCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.feedback = new FeedbackEngine();
+
+                // Khôi phục Theme từ localStorage
+                this.currentThemeId = this.loadSavedTheme();
+
+                // Trạng thái bàn cờ
+                this.board = Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(EMPTY));
+                this.history = [];
+                this.currentPlayer = PLAYER_X;
+                this.gameOver = false;
+                this.winningLine = null;
+                this.hintCell = null;
+
+                // Tùy chọn cài đặt
+                this.gameMode = 'ai';         // 'ai' | 'pvp'
+                this.aiDifficulty = 'medium'; // 'easy' | 'medium' | 'hard'
+                this.humanSide = PLAYER_X;    // PLAYER_X | PLAYER_O
+                this.ruleType = 'free';       // 'free' | 'blocked'
+
+                // Tỷ số (Thắng X, Thắng O, Hòa)
+                this.scores = { [PLAYER_X]: 0, [PLAYER_O]: 0, draw: 0 };
+
+                // Tương tác Pointer
+                this.hoverCell = null;
+                this.isTouchAiming = false;
+                this.activePointerId = null;
+                this.orientationLocked = false;
+
+                this.aiThinking = false;
+                this.aiTimeout = null;
+
+                this.cellSize = 0;
+                this.padding = 0;
+                this.logicalSize = 0;
+
+                // Trạng thái Zoom & Pan (Camera)
+                this.minZoom = 1.0;
+                this.maxZoom = 2.8;
+                this.zoom = 1.0;
+                this.panX = 0;
+                this.panY = 0;
+                this.cameraAnimFrame = null;
+
+                // Trạng thái tương tác đa chạm (Pinch / Pan / Tap)
+                this.activePointers = new Map();
+                this.isPinching = false;
+                this.initialPinchDist = 0;
+                this.initialPinchZoom = 1.0;
+
+                this.isPanning = false;
+                this.panMoved = false;
+                this.panStartScreen = { x: 0, y: 0 };
+                this.panStartOffset = { x: 0, y: 0 };
+                this.spacePressed = false;
+
+                this.applyTheme(this.currentThemeId, false);
+                this.bindEvents();
+                this.setDifficulty('medium', false);
+                this.resizeCanvas();
+                this.updateZoomHUD();
+                this.updateUI();
+            }
+
+            loadSavedTheme() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_THEME_KEY);
+                    if (saved && THEMES[saved]) return saved;
+                } catch (_) {}
+                return 'wood';
+            }
+
+            applyTheme(themeId, showNotification = true) {
+                if (!THEMES[themeId]) return;
+                this.currentThemeId = themeId;
+                const theme = THEMES[themeId];
+
+                document.documentElement.setAttribute('data-theme', themeId);
+                const metaTheme = document.querySelector('meta[name="theme-color"]');
+                if (metaTheme) metaTheme.setAttribute('content', theme.metaColor);
+
+                // Cập nhật trạng thái nút chọn Theme ở cả Header Mobile & Drawer Cài đặt
+                document.querySelectorAll('[data-theme-id]').forEach(btn => {
+                    btn.classList.toggle('selected', btn.dataset.themeId === themeId);
+                });
+
+                const nameBadge = document.getElementById('activeThemeName');
+                if (nameBadge) nameBadge.textContent = theme.name;
+
+                try {
+                    localStorage.setItem(STORAGE_THEME_KEY, themeId);
+                } catch (_) {}
+
+                this.draw();
+                if (showNotification) {
+                    this.showToast(`Giao diện: ${theme.name}`);
+                }
+            }
+
+            tryLockPortrait() {
+                if (this.orientationLocked) return;
+                this.orientationLocked = true;
+                if (screen.orientation && typeof screen.orientation.lock === 'function') {
+                    screen.orientation.lock('portrait').catch(() => {});
+                }
+            }
+
+            bindEvents() {
+                window.addEventListener('resize', () => this.resizeCanvas());
+                window.addEventListener('orientationchange', () => {
+                    setTimeout(() => this.resizeCanvas(), 120);
+                });
+
+                document.addEventListener('pointerdown', () => {
+                    this.tryLockPortrait();
+                    this.feedback.initAudio();
+                }, { once: true });
+
+                this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+                // Phím Space để hỗ trợ kéo bàn cờ bằng chuột trái trên Desktop
+                window.addEventListener('keydown', (e) => {
+                    if (e.code === 'Space' && document.activeElement?.tagName !== 'BUTTON') {
+                        this.spacePressed = true;
+                        if (this.zoom > 1.001) {
+                            this.canvas.style.cursor = 'grab';
+                        }
+                    }
+                });
+                window.addEventListener('keyup', (e) => {
+                    if (e.code === 'Space') {
+                        this.spacePressed = false;
+                        if (!this.isPanning) {
+                            this.canvas.style.cursor = 'pointer';
+                        }
+                    }
+                });
+
+                // Điều khiển thanh Zoom HUD
+                document.getElementById('btnZoomIn').addEventListener('click', () => {
+                    this.feedback.vibrate(8);
+                    this.stepZoom(0.35);
+                });
+                document.getElementById('btnZoomOut').addEventListener('click', () => {
+                    this.feedback.vibrate(8);
+                    this.stepZoom(-0.35);
+                });
+                document.getElementById('btnZoomReset').addEventListener('click', () => {
+                    this.feedback.vibrate(10);
+                    this.animateCameraTo(1.0, 0, 0);
+                });
+                document.getElementById('btnZoomFit').addEventListener('click', () => {
+                    this.feedback.vibrate(10);
+                    this.animateCameraTo(1.0, 0, 0);
+                });
+
+                // Lăn chuột (Mouse Wheel) phóng to / thu nhỏ tại tâm con trỏ trên Desktop
+                this.canvas.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    if (this.cameraAnimFrame) cancelAnimationFrame(this.cameraAnimFrame);
+
+                    const rect = this.canvas.getBoundingClientRect();
+                    const sx = e.clientX - rect.left;
+                    const sy = e.clientY - rect.top;
+
+                    const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+                    const targetZoom = this.clampZoom(this.zoom * factor);
+                    this.setZoomAtPoint(targetZoom, sx, sy);
+                }, { passive: false });
+
+                // Gắn sự kiện đổi Theme cho tất cả các nút chọn theme
+                document.querySelectorAll('[data-theme-id]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        this.feedback.vibrate(10);
+                        this.applyTheme(btn.dataset.themeId, true);
+                    });
+                });
+
+                // Hệ thống Pointer tổng hợp: hỗ trợ Pinch 2 ngón, Pan 1 ngón/chuột phải, và Chạm giữ ngắm ô
+                this.canvas.addEventListener('pointerdown', (e) => {
+                    if (this.cameraAnimFrame) cancelAnimationFrame(this.cameraAnimFrame);
+
+                    const rect = this.canvas.getBoundingClientRect();
+                    const sx = e.clientX - rect.left;
+                    const sy = e.clientY - rect.top;
+                    const isTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
+
+                    this.activePointers.set(e.pointerId, { x: sx, y: sy, isTouch });
+                    if (this.canvas.setPointerCapture) {
+                        try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
+                    }
+
+                    // Trường hợp 2 ngón tay chạm màn hình -> Bắt đầu Pinch-to-Zoom
+                    if (this.activePointers.size === 2) {
+                        const pts = Array.from(this.activePointers.values());
+                        this.isPinching = true;
+                        this.isPanning = false;
+                        this.isTouchAiming = false;
+                        this.hoverCell = null;
+                        this.initialPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                        this.initialPinchZoom = this.zoom;
+                        this.draw();
+                        return;
+                    }
+
+                    // Chuột phải (button === 2), chuột giữa (button === 1), hoặc Space + chuột trái -> Kéo Pan trên Desktop
+                    const isDesktopPanButton = !isTouch && (e.button === 2 || e.button === 1 || (e.button === 0 && this.spacePressed));
+                    if (isDesktopPanButton) {
+                        if (this.zoom > 1.001) {
+                            this.isPanning = true;
+                            this.panMoved = true;
+                            this.panStartScreen = { x: sx, y: sy };
+                            this.panStartOffset = { x: this.panX, y: this.panY };
+                            this.hoverCell = null;
+                            this.canvas.classList.add('is-panning');
+                            this.draw();
+                        }
+                        return;
+                    }
+
+                    if (e.button !== undefined && e.button !== 0) return;
+
+                    // 1 ngón tay trên màn hình cảm ứng hoặc chuột trái
+                    this.activePointerId = e.pointerId;
+                    this.panStartScreen = { x: sx, y: sy };
+                    this.panStartOffset = { x: this.panX, y: this.panY };
+                    this.panMoved = false;
+                    this.isPanning = false;
+
+                    if (this.gameOver || this.aiThinking) return;
+                    if (this.gameMode === 'ai' && this.currentPlayer !== this.humanSide) return;
+
+                    this.isTouchAiming = isTouch;
+                    const cell = this.getCellFromScreen(sx, sy, isTouch);
+                    if (cell && this.board[cell.r][cell.c] === EMPTY) {
+                        this.hoverCell = cell;
+                        if (isTouch) this.feedback.playAimTick();
+                    } else {
+                        this.hoverCell = null;
+                    }
+                    this.draw();
+                });
+
+                this.canvas.addEventListener('pointermove', (e) => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    const sx = e.clientX - rect.left;
+                    const sy = e.clientY - rect.top;
+                    const isTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
+
+                    if (this.activePointers.has(e.pointerId)) {
+                        this.activePointers.set(e.pointerId, { x: sx, y: sy, isTouch });
+                    }
+
+                    // 1. Đang chụm/mở 2 ngón tay (Pinch-to-Zoom)
+                    if (this.isPinching && this.activePointers.size >= 2) {
+                        const pts = Array.from(this.activePointers.values());
+                        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                        const midX = (pts[0].x + pts[1].x) * 0.5;
+                        const midY = (pts[0].y + pts[1].y) * 0.5;
+
+                        if (this.initialPinchDist > 10) {
+                            const targetZoom = this.clampZoom(this.initialPinchZoom * (dist / this.initialPinchDist));
+                            this.setZoomAtPoint(targetZoom, midX, midY);
+                        }
+                        return;
+                    }
+
+                    // 2. Đang kéo chuột Pan trên Desktop
+                    if (this.isPanning && !isTouch) {
+                        const dx = sx - this.panStartScreen.x;
+                        const dy = sy - this.panStartScreen.y;
+                        this.panX = this.panStartOffset.x + dx;
+                        this.panY = this.panStartOffset.y + dy;
+                        this.clampPan();
+                        this.draw();
+                        return;
+                    }
+
+                    // 3. Kéo 1 ngón tay khi đang phóng to (zoom > 1.0x): tự động chuyển sang Pan nếu di chuyển > 8px
+                    if (isTouch && this.activePointerId === e.pointerId && this.zoom > 1.001) {
+                        const dx = sx - this.panStartScreen.x;
+                        const dy = sy - this.panStartScreen.y;
+                        if (!this.panMoved && Math.hypot(dx, dy) > 8) {
+                            this.panMoved = true;
+                            this.isPanning = true;
+                            this.isTouchAiming = false;
+                            this.hoverCell = null;
+                        }
+                        if (this.isPanning) {
+                            this.panX = this.panStartOffset.x + dx;
+                            this.panY = this.panStartOffset.y + dy;
+                            this.clampPan();
+                            this.draw();
+                            return;
+                        }
+                    }
+
+                    // 4. Ngắm ô cờ bình thường
+                    if (this.gameOver || this.aiThinking) {
+                        if (this.hoverCell) {
+                            this.hoverCell = null;
+                            this.draw();
+                        }
+                        return;
+                    }
+
+                    if (isTouch && this.activePointerId !== e.pointerId) return;
+
+                    const cell = this.getCellFromScreen(sx, sy, isTouch);
+                    if (cell && this.board[cell.r][cell.c] === EMPTY) {
+                        if (!this.hoverCell || this.hoverCell.r !== cell.r || this.hoverCell.c !== cell.c) {
+                            this.hoverCell = cell;
+                            if (isTouch && this.isTouchAiming) {
+                                this.feedback.playAimTick();
+                            }
+                            this.draw();
+                        }
+                    } else if (this.hoverCell) {
+                        this.hoverCell = null;
+                        this.draw();
+                    }
+                });
+
+                const finishPointer = (e) => {
+                    this.activePointers.delete(e.pointerId);
+
+                    if (this.isPinching) {
+                        if (this.activePointers.size < 2) {
+                            this.isPinching = false;
+                            this.activePointerId = null;
+                            this.hoverCell = null;
+                            this.draw();
+                        }
+                        return;
+                    }
+
+                    if (this.isPanning) {
+                        this.isPanning = false;
+                        this.panMoved = false;
+                        this.activePointerId = null;
+                        this.canvas.classList.remove('is-panning');
+                        this.canvas.style.cursor = this.spacePressed && this.zoom > 1.001 ? 'grab' : 'pointer';
+                        this.draw();
+                        return;
+                    }
+
+                    if (this.activePointerId !== null && e.pointerId !== this.activePointerId) return;
+                    
+                    const targetCell = this.hoverCell;
+                    const wasTouch = this.isTouchAiming;
+                    const wasPanMoved = this.panMoved;
+
+                    this.activePointerId = null;
+                    this.isTouchAiming = false;
+                    this.panMoved = false;
+                    if (wasTouch) {
+                        this.hoverCell = null;
+                    }
+
+                    if (!wasPanMoved && !this.gameOver && !this.aiThinking && targetCell) {
+                        if (!(this.gameMode === 'ai' && this.currentPlayer !== this.humanSide)) {
+                            if (this.board[targetCell.r][targetCell.c] === EMPTY) {
+                                this.makeMove(targetCell.r, targetCell.c);
+                                return;
+                            }
+                        }
+                    }
+                    this.draw();
+                };
+
+                this.canvas.addEventListener('pointerup', finishPointer);
+                this.canvas.addEventListener('pointercancel', (e) => {
+                    this.activePointers.delete(e.pointerId);
+                    this.isPinching = false;
+                    this.isPanning = false;
+                    this.panMoved = false;
+                    this.activePointerId = null;
+                    this.isTouchAiming = false;
+                    this.hoverCell = null;
+                    this.canvas.classList.remove('is-panning');
+                    this.draw();
+                });
+                this.canvas.addEventListener('pointerleave', (e) => {
+                    if (e.pointerType === 'mouse' && !this.isPanning) {
+                        this.hoverCell = null;
+                        this.draw();
+                    }
+                });
+
+                // Điều khiển Âm thanh & Rung
+                const toggleSound = () => {
+                    this.feedback.soundEnabled = !this.feedback.soundEnabled;
+                    this.syncFeedbackIcons();
+                    if (this.feedback.soundEnabled) this.feedback.playHint();
+                };
+                document.getElementById('btnSound').addEventListener('click', toggleSound);
+                document.getElementById('btnMobileSound').addEventListener('click', toggleSound);
+
+                const toggleVibrate = () => {
+                    this.feedback.vibrateEnabled = !this.feedback.vibrateEnabled;
+                    this.syncFeedbackIcons();
+                    if (this.feedback.vibrateEnabled) {
+                        this.feedback.vibrate(25);
+                        this.showToast('Đã bật rung phản hồi');
+                    } else {
+                        this.showToast('Đã tắt rung phản hồi');
+                    }
+                };
+                document.getElementById('btnVibrate').addEventListener('click', toggleVibrate);
+                document.getElementById('btnMobileVibrate').addEventListener('click', toggleVibrate);
+
+                // Drawer Cài đặt trên Mobile
+                const openDrawer = () => {
+                    document.getElementById('settingsBackdrop').classList.remove('hidden');
+                    const drawer = document.getElementById('settingsDrawer');
+                    drawer.classList.remove('hidden');
+                    drawer.classList.add('flex', 'modal-animate');
+                };
+                const closeDrawer = () => {
+                    document.getElementById('settingsBackdrop').classList.add('hidden');
+                    const drawer = document.getElementById('settingsDrawer');
+                    drawer.classList.add('hidden');
+                    drawer.classList.remove('flex', 'modal-animate');
+                };
+                document.getElementById('btnMobileSettings').addEventListener('click', openDrawer);
+                document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+                document.getElementById('settingsBackdrop').addEventListener('click', closeDrawer);
+
+                // Chế độ chơi
+                document.getElementById('modeAI').addEventListener('click', () => this.setGameMode('ai'));
+                document.getElementById('modePvP').addEventListener('click', () => this.setGameMode('pvp'));
+
+                // Độ khó AI
+                document.querySelectorAll('.diff-btn').forEach(btn => {
+                    btn.addEventListener('click', () => this.setDifficulty(btn.dataset.diff, true));
+                });
+
+                // Chọn phe X / O
+                document.getElementById('pickSideX').addEventListener('click', () => this.setHumanSide(PLAYER_X));
+                document.getElementById('pickSideO').addEventListener('click', () => this.setHumanSide(PLAYER_O));
+
+                // Chọn luật chơi
+                document.getElementById('ruleFree').addEventListener('click', () => this.setRuleType('free'));
+                document.getElementById('ruleBlocked').addEventListener('click', () => this.setRuleType('blocked'));
+
+                // Nút chức năng
+                document.getElementById('btnUndo').addEventListener('click', () => this.undoMove());
+                document.getElementById('btnMobileUndo').addEventListener('click', () => this.undoMove());
+
+                document.getElementById('btnHint').addEventListener('click', () => this.showHint());
+                document.getElementById('btnMobileHint').addEventListener('click', () => this.showHint());
+
+                document.getElementById('btnNewGame').addEventListener('click', () => {
+                    closeDrawer();
+                    this.resetGame();
+                });
+                document.getElementById('btnMobileNewGame').addEventListener('click', () => this.resetGame());
+
+                document.getElementById('btnResetScore').addEventListener('click', () => {
+                    this.scores = { [PLAYER_X]: 0, [PLAYER_O]: 0, draw: 0 };
+                    this.updateUI();
+                    this.showToast('Đã đặt lại tỷ số về 0 - 0');
+                });
+
+                // Modal kết thúc
+                document.getElementById('btnModalViewBoard').addEventListener('click', () => {
+                    document.getElementById('gameOverModal').classList.add('hidden');
+                });
+                document.getElementById('btnModalNewGame').addEventListener('click', () => {
+                    this.resetGame();
+                });
+            }
+
+            syncFeedbackIcons() {
+                const sOn = this.feedback.soundEnabled;
+                document.getElementById('iconSoundOn').classList.toggle('hidden', !sOn);
+                document.getElementById('iconSoundOff').classList.toggle('hidden', sOn);
+                document.getElementById('iconSoundOnMobile').classList.toggle('hidden', !sOn);
+                document.getElementById('iconSoundOffMobile').classList.toggle('hidden', sOn);
+
+                const vOn = this.feedback.vibrateEnabled;
+                document.getElementById('iconVibOn').classList.toggle('hidden', !vOn);
+                document.getElementById('iconVibOff').classList.toggle('hidden', vOn);
+                document.getElementById('iconVibOnMobile').classList.toggle('hidden', !vOn);
+                document.getElementById('iconVibOffMobile').classList.toggle('hidden', vOn);
+            }
+
+            resizeCanvas() {
+                const wrapper = this.canvas.parentElement;
+                const mainArea = wrapper.parentElement;
+
+                const availW = mainArea.clientWidth;
+                const availH = mainArea.clientHeight;
+                const isDesktop = window.innerWidth >= 1024;
+
+                const targetOuterSize = isDesktop 
+                    ? Math.min(availW, availH, 680) 
+                    : Math.min(availW, availH);
+
+                const finalOuter = Math.max(240, Math.floor(targetOuterSize));
+                wrapper.style.width = `${finalOuter}px`;
+                wrapper.style.height = `${finalOuter}px`;
+
+                const style = getComputedStyle(wrapper);
+                const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+                const innerSize = Math.max(220, finalOuter - padX);
+                this.logicalSize = innerSize;
+
+                const dpr = window.devicePixelRatio || 1;
+                this.canvas.width = innerSize * dpr;
+                this.canvas.height = innerSize * dpr;
+
+                this.padding = Math.floor(innerSize * 0.02);
+                this.cellSize = (innerSize - this.padding * 2) / BOARD_SIZE;
+
+                this.clampPan();
+                this.draw();
+            }
+
+            /**
+             * HỆ THỐNG CAMERA ZOOM & PAN
+             */
+            clampZoom(z) {
+                const clamped = Math.min(this.maxZoom, Math.max(this.minZoom, z));
+                return Math.abs(clamped - 1.0) < 0.03 ? 1.0 : clamped;
+            }
+
+            clampPan() {
+                if (this.zoom <= 1.001 || !this.logicalSize) {
+                    this.zoom = 1.0;
+                    this.panX = 0;
+                    this.panY = 0;
+                    return;
+                }
+                const minPan = this.logicalSize * (1 - this.zoom);
+                this.panX = Math.min(0, Math.max(minPan, this.panX));
+                this.panY = Math.min(0, Math.max(minPan, this.panY));
+            }
+
+            setZoomAtPoint(newZoom, screenX, screenY) {
+                const z = this.clampZoom(newZoom);
+                if (z === 1.0) {
+                    this.zoom = 1.0;
+                    this.panX = 0;
+                    this.panY = 0;
+                } else {
+                    const worldX = (screenX - this.panX) / this.zoom;
+                    const worldY = (screenY - this.panY) / this.zoom;
+                    this.zoom = z;
+                    this.panX = screenX - worldX * this.zoom;
+                    this.panY = screenY - worldY * this.zoom;
+                    this.clampPan();
+                }
+                this.updateZoomHUD();
+                this.draw();
+            }
+
+            stepZoom(delta) {
+                const center = this.logicalSize * 0.5;
+                const targetZoom = this.clampZoom(this.zoom + delta);
+                if (targetZoom === 1.0) {
+                    this.animateCameraTo(1.0, 0, 0);
+                    return;
+                }
+                const worldX = (center - this.panX) / this.zoom;
+                const worldY = (center - this.panY) / this.zoom;
+                let nextPanX = center - worldX * targetZoom;
+                let nextPanY = center - worldY * targetZoom;
+
+                const minPan = this.logicalSize * (1 - targetZoom);
+                nextPanX = Math.min(0, Math.max(minPan, nextPanX));
+                nextPanY = Math.min(0, Math.max(minPan, nextPanY));
+
+                this.animateCameraTo(targetZoom, nextPanX, nextPanY);
+            }
+
+            animateCameraTo(targetZoom, targetPanX, targetPanY, duration = 200) {
+                if (this.cameraAnimFrame) cancelAnimationFrame(this.cameraAnimFrame);
+
+                const startZoom = this.zoom;
+                const startPanX = this.panX;
+                const startPanY = this.panY;
+                const startTime = performance.now();
+
+                const tick = (now) => {
+                    const t = Math.min(1, (now - startTime) / duration);
+                    const ease = 1 - Math.pow(1 - t, 3);
+
+                    this.zoom = startZoom + (targetZoom - startZoom) * ease;
+                    this.panX = startPanX + (targetPanX - startPanX) * ease;
+                    this.panY = startPanY + (targetPanY - startPanY) * ease;
+                    this.clampPan();
+                    this.updateZoomHUD();
+                    this.draw();
+
+                    if (t < 1) {
+                        this.cameraAnimFrame = requestAnimationFrame(tick);
+                    } else {
+                        this.cameraAnimFrame = null;
+                    }
+                };
+                this.cameraAnimFrame = requestAnimationFrame(tick);
+            }
+
+            focusCellIfOffscreen(r, c) {
+                if (this.zoom <= 1.05 || !this.logicalSize) return;
+
+                const cellWorldX = this.padding + (c + 0.5) * this.cellSize;
+                const cellWorldY = this.padding + (r + 0.5) * this.cellSize;
+                const screenX = cellWorldX * this.zoom + this.panX;
+                const screenY = cellWorldY * this.zoom + this.panY;
+                const margin = this.logicalSize * 0.16;
+
+                if (
+                    screenX < margin ||
+                    screenX > this.logicalSize - margin ||
+                    screenY < margin ||
+                    screenY > this.logicalSize - margin
+                ) {
+                    const center = this.logicalSize * 0.5;
+                    const minPan = this.logicalSize * (1 - this.zoom);
+                    const targetPanX = Math.min(0, Math.max(minPan, center - cellWorldX * this.zoom));
+                    const targetPanY = Math.min(0, Math.max(minPan, center - cellWorldY * this.zoom));
+                    this.animateCameraTo(this.zoom, targetPanX, targetPanY, 240);
+                }
+            }
+
+            updateZoomHUD() {
+                const pct = Math.round(this.zoom * 100);
+                const label = document.getElementById('zoomLevelText');
+                if (label) label.textContent = `${pct}%`;
+
+                const btnOut = document.getElementById('btnZoomOut');
+                const btnIn = document.getElementById('btnZoomIn');
+                const btnFit = document.getElementById('btnZoomFit');
+
+                if (btnOut) btnOut.disabled = this.zoom <= this.minZoom + 0.01;
+                if (btnIn) btnIn.disabled = this.zoom >= this.maxZoom - 0.01;
+                if (btnFit) btnFit.classList.toggle('hidden', this.zoom <= 1.01);
+            }
+
+            getCellFromScreen(screenX, screenY, isTouch = false) {
+                const touchOffsetY = isTouch ? Math.min(16, this.cellSize * this.zoom * 0.35) : 0;
+                const worldX = (screenX - this.panX) / this.zoom;
+                const worldY = ((screenY - touchOffsetY) - this.panY) / this.zoom;
+
+                const c = Math.floor((worldX - this.padding) / this.cellSize);
+                const r = Math.floor((worldY - this.padding) / this.cellSize);
+
+                if (r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE) {
+                    return { r, c };
+                }
+                return null;
+            }
+
+            setGameMode(mode) {
+                if (this.gameMode === mode) return;
+                this.gameMode = mode;
+
+                const btnAI = document.getElementById('modeAI');
+                const btnPvP = document.getElementById('modePvP');
+                const aiGroup = document.getElementById('aiOptionsGroup');
+
+                if (mode === 'ai') {
+                    btnAI.className = 'btn-game py-2 px-2.5 rounded-lg text-xs font-bold theme-pill-active';
+                    btnPvP.className = 'btn-game py-2 px-2.5 rounded-lg text-xs font-semibold theme-text-muted';
+                    aiGroup.classList.remove('hidden');
+                } else {
+                    btnPvP.className = 'btn-game py-2 px-2.5 rounded-lg text-xs font-bold theme-pill-active';
+                    btnAI.className = 'btn-game py-2 px-2.5 rounded-lg text-xs font-semibold theme-text-muted';
+                    aiGroup.classList.add('hidden');
+                }
+
+                this.resetGame();
+            }
+
+            setDifficulty(diff, showNotification = true) {
+                this.aiDifficulty = diff;
+                const descMap = {
+                    easy: 'Phù hợp làm quen',
+                    medium: 'Cân bằng công thủ',
+                    hard: 'Tính toán sâu, chặn gắt'
+                };
+                document.getElementById('aiDiffDesc').textContent = descMap[diff];
+
+                document.querySelectorAll('.diff-btn').forEach(btn => {
+                    if (btn.dataset.diff === diff) {
+                        btn.className = 'diff-btn theme-btn btn-game py-2 px-2 rounded-xl text-xs font-bold border-2';
+                        btn.style.borderColor = 'var(--accent-primary)';
+                    } else {
+                        btn.className = 'diff-btn theme-btn btn-game py-2 px-2 rounded-xl text-xs font-semibold border opacity-80';
+                        btn.style.borderColor = 'var(--btn-border)';
+                    }
+                });
+
+                this.updateUI();
+                if (showNotification) {
+                    this.showToast(`Độ khó: ${diff === 'easy' ? 'Dễ' : diff === 'medium' ? 'Trung bình' : 'Khó'}`);
+                }
+            }
+
+            setHumanSide(side) {
+                if (this.humanSide === side) return;
+                this.humanSide = side;
+
+                const btnX = document.getElementById('pickSideX');
+                const btnO = document.getElementById('pickSideO');
+
+                if (side === PLAYER_X) {
+                    btnX.className = 'btn-game flex-1 px-2 py-1.5 rounded-lg text-xs font-bold theme-pill-active';
+                    btnO.className = 'btn-game flex-1 px-2 py-1.5 rounded-lg text-xs font-semibold theme-text-muted';
+                } else {
+                    btnO.className = 'btn-game flex-1 px-2 py-1.5 rounded-lg text-xs font-bold theme-pill-active';
+                    btnX.className = 'btn-game flex-1 px-2 py-1.5 rounded-lg text-xs font-semibold theme-text-muted';
+                }
+
+                this.resetGame();
+            }
+
+            setRuleType(rule) {
+                if (this.ruleType === rule) return;
+                this.ruleType = rule;
+
+                const btnFree = document.getElementById('ruleFree');
+                const btnBlocked = document.getElementById('ruleBlocked');
+                const tooltip = document.getElementById('ruleTooltip');
+                const mobileBadge = document.getElementById('mobileRuleBadge');
+
+                if (rule === 'free') {
+                    btnFree.className = 'btn-game py-2 px-2 rounded-lg text-xs font-bold theme-pill-active';
+                    btnBlocked.className = 'btn-game py-2 px-2 rounded-lg text-xs font-semibold theme-text-muted';
+                    tooltip.textContent = '5 quân liên tiếp';
+                    mobileBadge.textContent = 'Tự do';
+                } else {
+                    btnBlocked.className = 'btn-game py-2 px-2 rounded-lg text-xs font-bold theme-pill-active';
+                    btnFree.className = 'btn-game py-2 px-2 rounded-lg text-xs font-semibold theme-text-muted';
+                    tooltip.textContent = 'Bị chặn 2 đầu chưa thắng';
+                    mobileBadge.textContent = 'Chặn 2 đầu';
+                }
+
+                if (!this.gameOver && this.history.length > 0) {
+                    const last = this.history[this.history.length - 1];
+                    const winLine = this.checkWin(last.r, last.c, last.player);
+                    if (winLine) {
+                        this.handleWin(last.player, winLine);
+                    }
+                }
+                this.showToast(`Luật chơi: ${rule === 'free' ? 'Tự do (5 quân thắng)' : 'Chặn 2 đầu'}`);
+            }
+
+            resetGame() {
+                if (this.aiTimeout) clearTimeout(this.aiTimeout);
+                this.board = Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(EMPTY));
+                this.history = [];
+                this.currentPlayer = PLAYER_X;
+                this.gameOver = false;
+                this.winningLine = null;
+                this.hintCell = null;
+                this.hoverCell = null;
+                this.isTouchAiming = false;
+                this.aiThinking = false;
+                this.zoom = 1.0;
+                this.panX = 0;
+                this.panY = 0;
+                this.updateZoomHUD();
+
+                document.getElementById('gameOverModal').classList.add('hidden');
+                this.updateUI();
+                this.draw();
+
+                if (this.gameMode === 'ai' && this.humanSide === PLAYER_O) {
+                    this.triggerAIMove();
+                }
+            }
+
+            makeMove(r, c) {
+                if (this.gameOver || this.board[r][c] !== EMPTY) return;
+
+                this.board[r][c] = this.currentPlayer;
+                this.history.push({ r, c, player: this.currentPlayer });
+                this.hintCell = null;
+                this.hoverCell = null;
+
+                this.feedback.playPlace(this.currentPlayer);
+
+                const winLine = this.checkWin(r, c, this.currentPlayer);
+                if (winLine) {
+                    this.handleWin(this.currentPlayer, winLine);
+                    return;
+                }
+
+                if (this.history.length === BOARD_SIZE * BOARD_SIZE) {
+                    this.handleDraw();
+                    return;
+                }
+
+                this.currentPlayer = this.currentPlayer === PLAYER_X ? PLAYER_O : PLAYER_X;
+                this.updateUI();
+                this.draw();
+                this.focusCellIfOffscreen(r, c);
+
+                if (this.gameMode === 'ai' && this.currentPlayer !== this.humanSide) {
+                    this.triggerAIMove();
+                }
+            }
+
+            triggerAIMove() {
+                this.aiThinking = true;
+                this.updateUI();
+
+                this.aiTimeout = setTimeout(() => {
+                    if (this.gameOver) return;
+                    const aiSide = this.humanSide === PLAYER_X ? PLAYER_O : PLAYER_X;
+                    const move = this.findBestMove(aiSide, this.aiDifficulty);
+                    this.aiThinking = false;
+                    if (move) {
+                        this.makeMove(move.r, move.c);
+                    }
+                }, 280);
+            }
+
+            undoMove() {
+                if (this.aiThinking || this.history.length === 0) return;
+
+                if (this.gameOver) {
+                    if (this.winningLine) {
+                        const lastWinner = this.history[this.history.length - 1].player;
+                        this.scores[lastWinner] = Math.max(0, this.scores[lastWinner] - 1);
+                    } else if (this.history.length === BOARD_SIZE * BOARD_SIZE) {
+                        this.scores.draw = Math.max(0, this.scores.draw - 1);
+                    }
+                    this.gameOver = false;
+                    this.winningLine = null;
+                    document.getElementById('gameOverModal').classList.add('hidden');
+                }
+
+                if (this.gameMode === 'ai') {
+                    if (this.humanSide === PLAYER_O && this.history.length <= 1) return;
+
+                    const last = this.history.pop();
+                    this.board[last.r][last.c] = EMPTY;
+
+                    if (last.player !== this.humanSide && this.history.length > 0) {
+                        const prev = this.history.pop();
+                        this.board[prev.r][prev.c] = EMPTY;
+                    }
+                    this.currentPlayer = this.humanSide;
+                } else {
+                    const last = this.history.pop();
+                    this.board[last.r][last.c] = EMPTY;
+                    this.currentPlayer = last.player;
+                }
+
+                this.hintCell = null;
+                this.feedback.playUndo();
+                this.updateUI();
+                this.draw();
+            }
+
+            showHint() {
+                if (this.gameOver || this.aiThinking) return;
+                if (this.gameMode === 'ai' && this.currentPlayer !== this.humanSide) return;
+
+                const best = this.findBestMove(this.currentPlayer, 'hard');
+                if (best) {
+                    this.hintCell = best;
+                    this.feedback.playHint();
+                    this.draw();
+                    this.focusCellIfOffscreen(best.r, best.c);
+                    this.showToast(`Gợi ý tại hàng ${best.r + 1}, cột ${best.c + 1}`);
+                }
+            }
+
+            checkWin(r, c, player) {
+                const opponent = player === PLAYER_X ? PLAYER_O : PLAYER_X;
+
+                for (const [dr, dc] of DIRECTIONS) {
+                    const line = [{ r, c }];
+
+                    let nr = r + dr;
+                    let nc = c + dc;
+                    while (this.isValid(nr, nc) && this.board[nr][nc] === player) {
+                        line.push({ r: nr, c: nc });
+                        nr += dr;
+                        nc += dc;
+                    }
+                    const end1Opponent = this.isValid(nr, nc) && this.board[nr][nc] === opponent;
+
+                    nr = r - dr;
+                    nc = c - dc;
+                    while (this.isValid(nr, nc) && this.board[nr][nc] === player) {
+                        line.unshift({ r: nr, c: nc });
+                        nr -= dr;
+                        nc -= dc;
+                    }
+                    const end2Opponent = this.isValid(nr, nc) && this.board[nr][nc] === opponent;
+
+                    if (line.length >= 5) {
+                        if (this.ruleType === 'free') {
+                            return line;
+                        } else {
+                            if (line.length > 5 || !(end1Opponent && end2Opponent)) {
+                                return line;
+                            }
+                        }
+                    }
+                }
+                return null;
+            }
+
+            handleWin(winner, line) {
+                this.gameOver = true;
+                this.winningLine = line;
+                this.scores[winner]++;
+                this.updateUI();
+                this.draw();
+
+                const midCell = line[Math.floor(line.length / 2)];
+                if (midCell) this.focusCellIfOffscreen(midCell.r, midCell.c);
+
+                const isHumanWin = this.gameMode === 'pvp' || winner === this.humanSide;
+                this.feedback.playWin(isHumanWin);
+
+                const modal = document.getElementById('gameOverModal');
+                const icon = document.getElementById('winnerIcon');
+                const title = document.getElementById('winnerTitle');
+                const subtitle = document.getElementById('winnerSubtitle');
+
+                const symbol = winner === PLAYER_X ? 'X' : 'O';
+                if (this.gameMode === 'ai') {
+                    if (winner === this.humanSide) {
+                        icon.textContent = '🏆';
+                        title.textContent = 'Bạn Đã Chiến Thắng!';
+                        subtitle.textContent = `Tuyệt vời! Quân ${symbol} đã hạ gục Máy (${this.aiDifficulty === 'easy' ? 'Dễ' : this.aiDifficulty === 'medium' ? 'Trung bình' : 'Khó'}).`;
+                    } else {
+                        icon.textContent = '🤖';
+                        title.textContent = 'Máy Đã Chiến Thắng!';
+                        subtitle.textContent = `Quân ${symbol} của Máy đã tạo được thế cờ thắng. Thử lại ván mới nhé!`;
+                    }
+                } else {
+                    icon.textContent = '🎉';
+                    title.textContent = `Người Chơi ${symbol} Thắng!`;
+                    subtitle.textContent = `Chúc mừng quân ${symbol} đã hoàn thành chuỗi ${line.length} quân chiến thắng.`;
+                }
+
+                setTimeout(() => {
+                    modal.classList.remove('hidden');
+                }, 400);
+            }
+
+            handleDraw() {
+                this.gameOver = true;
+                this.scores.draw++;
+                this.updateUI();
+                this.draw();
+
+                const modal = document.getElementById('gameOverModal');
+                document.getElementById('winnerIcon').textContent = '🤝';
+                document.getElementById('winnerTitle').textContent = 'Ván Cờ Hòa!';
+                document.getElementById('winnerSubtitle').textContent = 'Cả bàn cờ đã kín chỗ mà chưa phân thắng bại.';
+                modal.classList.remove('hidden');
+            }
+
+            isValid(r, c) {
+                return r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE;
+            }
+
+            /**
+             * TRÍ TUỆ NHÂN TẠO (AI)
+             */
+            findBestMove(aiPlayer, difficulty) {
+                if (this.history.length === 0) {
+                    return { r: 7, c: 7 };
+                }
+
+                if (this.history.length === 1) {
+                    const first = this.history[0];
+                    const offsets = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+                    const validNeighbors = offsets
+                        .map(([dr, dc]) => ({ r: first.r + dr, c: first.c + dc }))
+                        .filter(p => this.isValid(p.r, p.c) && this.board[p.r][p.c] === EMPTY);
+                    if (validNeighbors.length > 0) {
+                        return validNeighbors[Math.floor(Math.random() * validNeighbors.length)];
+                    }
+                }
+
+                const opponent = aiPlayer === PLAYER_X ? PLAYER_O : PLAYER_X;
+                const candidates = this.getCandidateCells();
+                if (candidates.length === 0) return null;
+
+                let scoredMoves = [];
+
+                for (const { r, c } of candidates) {
+                    this.board[r][c] = aiPlayer;
+                    const aiWinsNow = this.checkWin(r, c, aiPlayer) !== null;
+                    this.board[r][c] = EMPTY;
+
+                    if (aiWinsNow && difficulty !== 'easy') {
+                        return { r, c };
+                    }
+
+                    const attackScore = this.evaluatePosition(r, c, aiPlayer);
+                    const defenseScore = this.evaluatePosition(r, c, opponent);
+
+                    let totalScore = 0;
+                    if (difficulty === 'easy') {
+                        totalScore = attackScore * 0.9 + defenseScore * 0.65 + Math.random() * 180;
+                    } else if (difficulty === 'medium') {
+                        totalScore = attackScore * 1.05 + defenseScore * 0.95 + Math.random() * 25;
+                    } else {
+                        totalScore = attackScore * 1.12 + defenseScore * 1.05 + Math.random() * 5;
+                    }
+
+                    const centerDist = Math.abs(r - 7) + Math.abs(c - 7);
+                    totalScore += (14 - centerDist) * 2;
+
+                    scoredMoves.push({ r, c, score: totalScore });
+                }
+
+                scoredMoves.sort((a, b) => b.score - a.score);
+
+                if (difficulty === 'easy' && scoredMoves.length >= 3) {
+                    const topIdx = Math.floor(Math.random() * 3);
+                    return scoredMoves[topIdx];
+                }
+
+                return scoredMoves[0];
+            }
+
+            getCandidateCells() {
+                const visited = Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(false));
+                const list = [];
+
+                for (const move of this.history) {
+                    for (let dr = -2; dr <= 2; dr++) {
+                        for (let dc = -2; dc <= 2; dc++) {
+                            const nr = move.r + dr;
+                            const nc = move.c + dc;
+                            if (this.isValid(nr, nc) && !visited[nr][nc] && this.board[nr][nc] === EMPTY) {
+                                visited[nr][nc] = true;
+                                list.push({ r: nr, c: nc });
+                            }
+                        }
+                    }
+                }
+                return list;
+            }
+
+            evaluatePosition(r, c, player) {
+                let total = 0;
+                const opponent = player === PLAYER_X ? PLAYER_O : PLAYER_X;
+                let openThreeCount = 0;
+                let fourCount = 0;
+
+                for (const [dr, dc] of DIRECTIONS) {
+                    let count = 1;
+                    let openEnds = 0;
+                    let opponentBlocks = 0;
+
+                    let nr = r + dr;
+                    let nc = c + dc;
+                    while (this.isValid(nr, nc) && this.board[nr][nc] === player) {
+                        count++;
+                        nr += dr;
+                        nc += dc;
+                    }
+                    if (this.isValid(nr, nc)) {
+                        if (this.board[nr][nc] === EMPTY) openEnds++;
+                        else if (this.board[nr][nc] === opponent) opponentBlocks++;
+                    }
+
+                    nr = r - dr;
+                    nc = c - dc;
+                    while (this.isValid(nr, nc) && this.board[nr][nc] === player) {
+                        count++;
+                        nr -= dr;
+                        nc -= dc;
+                    }
+                    if (this.isValid(nr, nc)) {
+                        if (this.board[nr][nc] === EMPTY) openEnds++;
+                        else if (this.board[nr][nc] === opponent) opponentBlocks++;
+                    }
+
+                    if (count >= 5) {
+                        if (this.ruleType === 'blocked' && count === 5 && opponentBlocks === 2) {
+                            total += 50;
+                        } else {
+                            total += 100000;
+                        }
+                    } else if (count === 4) {
+                        if (openEnds === 2) {
+                            total += 15000;
+                            fourCount++;
+                        } else if (openEnds === 1) {
+                            total += 2500;
+                            fourCount++;
+                        }
+                    } else if (count === 3) {
+                        if (openEnds === 2) {
+                            total += 2000;
+                            openThreeCount++;
+                        } else if (openEnds === 1) {
+                            total += 300;
+                        }
+                    } else if (count === 2) {
+                        if (openEnds === 2) total += 180;
+                        else if (openEnds === 1) total += 40;
+                    } else if (count === 1) {
+                        if (openEnds === 2) total += 15;
+                    }
+                }
+
+                if (openThreeCount >= 2) total += 8000;
+                if (fourCount >= 1 && openThreeCount >= 1) total += 12000;
+
+                return total;
+            }
+
+            /**
+             * VẼ BÀN CỜ & QUÂN CỜ THEO THEME ĐANG CHỌN & MA TRẬN ZOOM/PAN
+             */
+            draw() {
+                const ctx = this.ctx;
+                const dpr = window.devicePixelRatio || 1;
+                const width = this.logicalSize || (this.canvas.width / dpr);
+                const height = width;
+                const theme = THEMES[this.currentThemeId] || THEMES.wood;
+
+                ctx.save();
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, width, height);
+
+                // Áp dụng ma trận Zoom & Pan để mọi nét vẽ luôn giữ nguyên độ phân giải sắc nét
+                ctx.translate(this.panX, this.panY);
+                ctx.scale(this.zoom, this.zoom);
+
+                const pad = this.padding;
+                const cs = this.cellSize;
+
+                // 1. Nền bàn cờ theo Theme
+                ctx.fillStyle = theme.boardBg;
+                ctx.fillRect(0, 0, width, height);
+
+                // Hiệu ứng vân gỗ nhẹ nếu là Theme Gỗ Truyền Thống
+                if (theme.woodGrain) {
+                    ctx.fillStyle = theme.woodGrain;
+                    for (let y = 0; y < height; y += 14) {
+                        ctx.fillRect(0, y, width, 4);
+                    }
+                }
+
+                // Đường lề đỏ đặc trưng nếu là Theme Giấy Ô Ly Học Trò
+                if (theme.notebookMargin) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(239, 68, 68, 0.45)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(pad + cs * 0.12, 0);
+                    ctx.lineTo(pad + cs * 0.12, height);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // 2. Tô màu ô đi cuối cùng
+                const lastMove = this.history.length > 0 ? this.history[this.history.length - 1] : null;
+                if (lastMove) {
+                    ctx.fillStyle = lastMove.player === PLAYER_X ? theme.lastMoveX : theme.lastMoveO;
+                    ctx.fillRect(pad + lastMove.c * cs, pad + lastMove.r * cs, cs, cs);
+                }
+
+                // 3. Tô màu chuỗi 5 quân thắng
+                if (this.winningLine) {
+                    ctx.fillStyle = theme.winHighlight;
+                    for (const cell of this.winningLine) {
+                        ctx.fillRect(pad + cell.c * cs, pad + cell.r * cs, cs, cs);
+                    }
+                }
+
+                // 4. Lưới 15x15
+                ctx.strokeStyle = theme.gridLine;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                for (let i = 0; i <= BOARD_SIZE; i++) {
+                    const pos = pad + i * cs;
+                    ctx.moveTo(pad, pos);
+                    ctx.lineTo(pad + BOARD_SIZE * cs, pos);
+                    ctx.moveTo(pos, pad);
+                    ctx.lineTo(pos, pad + BOARD_SIZE * cs);
+                }
+                ctx.stroke();
+
+                // Viền ngoài bàn cờ
+                ctx.save();
+                ctx.strokeStyle = theme.borderLine;
+                ctx.lineWidth = 1.8;
+                if (this.currentThemeId === 'neon') {
+                    ctx.shadowColor = theme.borderLine;
+                    ctx.shadowBlur = 8;
+                }
+                ctx.strokeRect(pad, pad, BOARD_SIZE * cs, BOARD_SIZE * cs);
+                ctx.restore();
+
+                // 5. 5 điểm sao chuẩn
+                ctx.fillStyle = theme.starColor;
+                for (const [sr, sc] of STAR_POINTS) {
+                    const cx = pad + (sc + 0.5) * cs;
+                    const cy = pad + (sr + 0.5) * cs;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, Math.max(2.3, cs * 0.09), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // 6. Ô Gợi ý (Hint)
+                if (this.hintCell && this.board[this.hintCell.r][this.hintCell.c] === EMPTY) {
+                    const hx = pad + this.hintCell.c * cs;
+                    const hy = pad + this.hintCell.r * cs;
+
+                    ctx.fillStyle = theme.hintBg;
+                    ctx.fillRect(hx + 1, hy + 1, cs - 2, cs - 2);
+
+                    ctx.strokeStyle = theme.hintBorder;
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([4, 3]);
+                    ctx.strokeRect(hx + 2, hy + 2, cs - 4, cs - 4);
+                    ctx.setLineDash([]);
+                }
+
+                // 7. Vòng ngắm thông minh (khi rê chuột hoặc chạm-giữ ngón tay)
+                if (this.hoverCell && !this.gameOver && !this.aiThinking) {
+                    const { r, c } = this.hoverCell;
+                    if (this.board[r][c] === EMPTY) {
+                        const hx = pad + c * cs;
+                        const hy = pad + r * cs;
+                        const isX = this.currentPlayer === PLAYER_X;
+                        const aimColor = isX ? theme.xColors[0] : theme.oColors[0];
+
+                        if (this.isTouchAiming) {
+                            ctx.save();
+                            ctx.globalAlpha = 0.09;
+                            ctx.fillStyle = aimColor;
+                            ctx.fillRect(pad, hy, BOARD_SIZE * cs, cs);
+                            ctx.fillRect(hx, pad, cs, BOARD_SIZE * cs);
+                            ctx.restore();
+
+                            ctx.strokeStyle = aimColor;
+                            ctx.lineWidth = 2;
+                            ctx.strokeRect(hx + 1, hy + 1, cs - 2, cs - 2);
+                        } else {
+                            ctx.save();
+                            ctx.globalAlpha = 0.1;
+                            ctx.fillStyle = aimColor;
+                            ctx.fillRect(hx + 1, hy + 1, cs - 2, cs - 2);
+                            ctx.restore();
+                        }
+
+                        // Bóng mờ quân cờ sắp đặt
+                        ctx.save();
+                        ctx.globalAlpha = this.isTouchAiming ? 0.58 : 0.38;
+                        this.drawPiece(r, c, this.currentPlayer, false);
+                        ctx.restore();
+                    }
+                }
+
+                // 8. Toàn bộ quân cờ X / O
+                for (let r = 0; r < BOARD_SIZE; r++) {
+                    for (let c = 0; c < BOARD_SIZE; c++) {
+                        const val = this.board[r][c];
+                        if (val !== EMPTY) {
+                            const isLast = lastMove && lastMove.r === r && lastMove.c === c;
+                            this.drawPiece(r, c, val, isLast);
+                        }
+                    }
+                }
+
+                // 9. Đường gạch nối chiến thắng
+                if (this.winningLine && this.winningLine.length >= 2) {
+                    const first = this.winningLine[0];
+                    const last = this.winningLine[this.winningLine.length - 1];
+
+                    const x1 = pad + (first.c + 0.5) * cs;
+                    const y1 = pad + (first.r + 0.5) * cs;
+                    const x2 = pad + (last.c + 0.5) * cs;
+                    const y2 = pad + (last.r + 0.5) * cs;
+
+                    ctx.save();
+                    ctx.strokeStyle = theme.winLine;
+                    ctx.lineWidth = Math.max(4, cs * 0.14);
+                    ctx.lineCap = 'round';
+                    ctx.shadowColor = theme.winLineGlow;
+                    ctx.shadowBlur = 12;
+
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                ctx.restore();
+            }
+
+            drawPiece(r, c, player, isLastMove) {
+                const ctx = this.ctx;
+                const cs = this.cellSize;
+                const cx = this.padding + (c + 0.5) * cs;
+                const cy = this.padding + (r + 0.5) * cs;
+                const radius = cs * 0.33;
+                const theme = THEMES[this.currentThemeId] || THEMES.wood;
+
+                ctx.save();
+                ctx.lineCap = 'round';
+
+                if (player === PLAYER_X) {
+                    const grad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+                    grad.addColorStop(0, theme.xColors[0]);
+                    grad.addColorStop(1, theme.xColors[1]);
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = Math.max(2.4, cs * 0.118);
+                    if (theme.xGlow) {
+                        ctx.shadowColor = theme.xGlow;
+                        ctx.shadowBlur = 10;
+                    }
+
+                    ctx.beginPath();
+                    ctx.moveTo(cx - radius, cy - radius);
+                    ctx.lineTo(cx + radius, cy + radius);
+                    ctx.moveTo(cx + radius, cy - radius);
+                    ctx.lineTo(cx - radius, cy + radius);
+                    ctx.stroke();
+                } else {
+                    const grad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+                    grad.addColorStop(0, theme.oColors[0]);
+                    grad.addColorStop(1, theme.oColors[1]);
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = Math.max(2.4, cs * 0.118);
+                    if (theme.oGlow) {
+                        ctx.shadowColor = theme.oGlow;
+                        ctx.shadowBlur = 10;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                if (isLastMove) {
+                    ctx.shadowBlur = 0;
+                    ctx.fillStyle = player === PLAYER_X ? theme.lastDotX : theme.lastDotO;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, Math.max(2, cs * 0.075), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+
+            updateUI() {
+                const nameX = this.gameMode === 'ai' ? (this.humanSide === PLAYER_X ? 'Bạn (X)' : 'Máy (X)') : 'Người chơi 1';
+                const nameO = this.gameMode === 'ai' ? (this.humanSide === PLAYER_O ? 'Bạn (O)' : 'Máy (O)') : 'Người chơi 2';
+
+                document.getElementById('labelPlayerX').textContent = nameX;
+                document.getElementById('labelPlayerO').textContent = nameO;
+                document.getElementById('mobileLabelX').textContent = nameX;
+                document.getElementById('mobileLabelO').textContent = nameO;
+
+                document.getElementById('scoreX').textContent = this.scores[PLAYER_X];
+                document.getElementById('scoreO').textContent = this.scores[PLAYER_O];
+                document.getElementById('scoreDraw').textContent = this.scores.draw;
+
+                document.getElementById('mobileScoreX').textContent = this.scores[PLAYER_X];
+                document.getElementById('mobileScoreO').textContent = this.scores[PLAYER_O];
+                document.getElementById('mobileScoreDraw').textContent = this.scores.draw;
+
+                const modeBadge = document.getElementById('mobileModeBadge');
+                if (this.gameMode === 'ai') {
+                    const shortDiff = this.aiDifficulty === 'easy' ? 'Dễ' : this.aiDifficulty === 'medium' ? 'TB' : 'Khó';
+                    modeBadge.textContent = `Máy (${shortDiff})`;
+                } else {
+                    modeBadge.textContent = '2 Người';
+                }
+
+                const cardX = document.getElementById('cardPlayerX');
+                const cardO = document.getElementById('cardPlayerO');
+                const statusX = document.getElementById('statusPlayerX');
+                const statusO = document.getElementById('statusPlayerO');
+
+                const mCardX = document.getElementById('mobileCardX');
+                const mCardO = document.getElementById('mobileCardO');
+                const mStatusX = document.getElementById('mobileStatusX');
+                const mStatusO = document.getElementById('mobileStatusO');
+
+                if (this.gameOver) {
+                    cardX.className = 'card-idle border-2 rounded-xl p-2.5 flex items-center justify-between';
+                    cardO.className = 'card-idle border-2 rounded-xl p-2.5 flex items-center justify-between';
+                    mCardX.className = 'card-idle border-2 rounded-xl px-2 py-1 flex items-center justify-between';
+                    mCardO.className = 'card-idle border-2 rounded-xl px-2 py-1 flex items-center justify-between';
+
+                    statusX.textContent = mStatusX.textContent = 'Kết thúc';
+                    statusO.textContent = mStatusO.textContent = 'Kết thúc';
+                    statusX.className = 'text-[11px] font-medium theme-text-muted';
+                    statusO.className = 'text-[11px] font-medium theme-text-muted';
+                    mStatusX.className = 'text-[10px] font-medium theme-text-muted truncate';
+                    mStatusO.className = 'text-[10px] font-medium theme-text-muted truncate';
+                } else if (this.currentPlayer === PLAYER_X) {
+                    cardX.className = 'active-turn-x border-2 rounded-xl p-2.5 flex items-center justify-between';
+                    cardO.className = 'card-idle border-2 rounded-xl p-2.5 flex items-center justify-between';
+                    mCardX.className = 'active-turn-x border-2 rounded-xl px-2 py-1 flex items-center justify-between';
+                    mCardO.className = 'card-idle border-2 rounded-xl px-2 py-1 flex items-center justify-between';
+
+                    const text = this.aiThinking ? 'Đang tính...' : 'Đang đi...';
+                    statusX.textContent = mStatusX.textContent = text;
+                    statusX.className = 'text-[11px] font-bold text-rose-500';
+                    mStatusX.className = 'text-[10px] font-bold text-rose-500 truncate';
+
+                    statusO.textContent = mStatusO.textContent = 'Chờ lượt';
+                    statusO.className = 'text-[11px] font-medium theme-text-muted';
+                    mStatusO.className = 'text-[10px] font-medium theme-text-muted truncate';
+                } else {
+                    cardO.className = 'active-turn-o border-2 rounded-xl p-2.5 flex items-center justify-between';
+                    cardX.className = 'card-idle border-2 rounded-xl p-2.5 flex items-center justify-between';
+                    mCardO.className = 'active-turn-o border-2 rounded-xl px-2 py-1 flex items-center justify-between';
+                    mCardX.className = 'card-idle border-2 rounded-xl px-2 py-1 flex items-center justify-between';
+
+                    const text = this.aiThinking ? 'Đang tính...' : 'Đang đi...';
+                    statusO.textContent = mStatusO.textContent = text;
+                    statusO.className = 'text-[11px] font-bold text-sky-500';
+                    mStatusO.className = 'text-[10px] font-bold text-sky-500 truncate';
+
+                    statusX.textContent = mStatusX.textContent = 'Chờ lượt';
+                    statusX.className = 'text-[11px] font-medium theme-text-muted';
+                    mStatusX.className = 'text-[10px] font-medium theme-text-muted truncate';
+                }
+
+                const canUndo = !this.aiThinking && (
+                    this.gameMode === 'pvp' 
+                        ? this.history.length > 0 
+                        : (this.humanSide === PLAYER_X ? this.history.length >= 1 : this.history.length >= 2)
+                );
+                document.getElementById('btnUndo').disabled = !canUndo;
+                document.getElementById('btnMobileUndo').disabled = !canUndo;
+
+                const canHint = !this.gameOver && !this.aiThinking && (this.gameMode === 'pvp' || this.currentPlayer === this.humanSide);
+                document.getElementById('btnHint').disabled = !canHint;
+                document.getElementById('btnMobileHint').disabled = !canHint;
+            }
+
+            showToast(msg) {
+                const toast = document.getElementById('toastMessage');
+                toast.textContent = msg;
+                toast.classList.remove('opacity-0');
+                
+                if (this.toastTimer) clearTimeout(this.toastTimer);
+                this.toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0');
+                }, 2000);
+            }
+        }
+
+        window.onload = function () {
+            window.caroGame = new CaroGame();
+        };
+    </script>
+</body>
+</html>

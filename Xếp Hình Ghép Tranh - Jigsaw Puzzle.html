@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="wood">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f5ebe0">
+    <title>Xếp Hình Ghép Tranh - Jigsaw Puzzle</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Be Vietnam Pro sắc nét cho tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           HỆ THỐNG 4 GIAO DIỆN (THEMES) ĐỒNG BỘ TOÀN TRANG & BÀN CHƠI
+           ========================================================= */
+        :root, [data-theme="wood"] {
+            --bg-gradient: radial-gradient(circle at top, #f7ede2, #e6ccb2);
+            --panel-bg: #fffaf3;
+            --panel-sub-bg: #f5ebe0;
+            --panel-border: rgba(156, 102, 68, 0.25);
+            --text-primary: #3d2516;
+            --text-secondary: #7f5539;
+            --text-muted: #9c6644;
+            --btn-bg: #f5ebe0;
+            --btn-hover: #eddcd2;
+            --btn-border: rgba(156, 102, 68, 0.3);
+            --btn-text: #432818;
+            --pill-bg: rgba(176, 137, 104, 0.22);
+            --pill-active-bg: #fffdf9;
+            --pill-active-text: #9a3412;
+            --accent-primary: #b45309;
+            --accent-gradient: linear-gradient(135deg, #c2410c, #9a3412);
+            --board-bg: #e3c5a8;
+            --board-grid: rgba(120, 72, 32, 0.14);
+            --slot-bg: rgba(255, 250, 243, 0.45);
+            --slot-border: rgba(120, 72, 32, 0.42);
+            --badge-bg: rgba(156, 102, 68, 0.16);
+            --badge-text: #582f0e;
+        }
+
+        [data-theme="dark"] {
+            --bg-gradient: radial-gradient(circle at top, #1e293b, #090d16);
+            --panel-bg: #131c2e;
+            --panel-sub-bg: #0f172a;
+            --panel-border: rgba(148, 163, 184, 0.18);
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --btn-bg: #1e293b;
+            --btn-hover: #273549;
+            --btn-border: rgba(148, 163, 184, 0.22);
+            --btn-text: #e2e8f0;
+            --pill-bg: #090d16;
+            --pill-active-bg: #1e293b;
+            --pill-active-text: #38bdf8;
+            --accent-primary: #38bdf8;
+            --accent-gradient: linear-gradient(135deg, #0284c7, #38bdf8);
+            --board-bg: #0f172a;
+            --board-grid: rgba(148, 163, 184, 0.08);
+            --slot-bg: rgba(30, 41, 59, 0.65);
+            --slot-border: rgba(56, 189, 248, 0.35);
+            --badge-bg: rgba(56, 189, 248, 0.15);
+            --badge-text: #7dd3fc;
+        }
+
+        [data-theme="paper"] {
+            --bg-gradient: radial-gradient(circle at top, #f8fafc, #e2e8f0);
+            --panel-bg: #ffffff;
+            --panel-sub-bg: #f1f5f9;
+            --panel-border: rgba(59, 130, 246, 0.22);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --btn-bg: #eff6ff;
+            --btn-hover: #dbeafe;
+            --btn-border: rgba(59, 130, 246, 0.25);
+            --btn-text: #1e40af;
+            --pill-bg: #e2e8f0;
+            --pill-active-bg: #ffffff;
+            --pill-active-text: #1d4ed8;
+            --accent-primary: #2563eb;
+            --accent-gradient: linear-gradient(135deg, #2563eb, #1d4ed8);
+            --board-bg: #f1f5f9;
+            --board-grid: rgba(37, 99, 235, 0.1);
+            --slot-bg: rgba(255, 255, 255, 0.85);
+            --slot-border: rgba(37, 99, 235, 0.35);
+            --badge-bg: #dbeafe;
+            --badge-text: #1e40af;
+        }
+
+        [data-theme="neon"] {
+            --bg-gradient: radial-gradient(circle at top, #170a33, #06030d);
+            --panel-bg: #0f0722;
+            --panel-sub-bg: #090416;
+            --panel-border: rgba(255, 42, 133, 0.34);
+            --text-primary: #f8fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #a78bfa;
+            --btn-bg: #1a0d36;
+            --btn-hover: #25134d;
+            --btn-border: rgba(0, 240, 255, 0.32);
+            --btn-text: #e0f2fe;
+            --pill-bg: #070312;
+            --pill-active-bg: #1e1040;
+            --pill-active-text: #00f0ff;
+            --accent-primary: #ff2a85;
+            --accent-gradient: linear-gradient(135deg, #ff2a85, #00f0ff);
+            --board-bg: #080314;
+            --board-grid: rgba(0, 240, 255, 0.09);
+            --slot-bg: rgba(26, 13, 54, 0.55);
+            --slot-border: rgba(0, 240, 255, 0.45);
+            --badge-bg: rgba(255, 42, 133, 0.22);
+            --badge-text: #ff7ab8;
+        }
+
+        /* =========================================================
+           CẤU TRÚC GIAO DIỆN CHUNG & CHỐNG ZOOM TRÌNH DUYỆT
+           ========================================================= */
+        html, body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            overscroll-behavior: none;
+            overflow: hidden;
+            width: 100%;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s ease, color 0.25s ease;
+        }
+
+        input, textarea {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .app-shell {
+            padding-top: max(6px, env(safe-area-inset-top));
+            padding-bottom: max(8px, env(safe-area-inset-bottom));
+            padding-left: max(8px, env(safe-area-inset-left));
+            padding-right: max(8px, env(safe-area-inset-right));
+            height: 100dvh;
+            width: 100%;
+        }
+
+        .theme-panel {
+            background-color: var(--panel-bg);
+            border-color: var(--panel-border);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .theme-sub-panel {
+            background-color: var(--panel-sub-bg);
+            border-color: var(--panel-border);
+        }
+
+        .theme-text-primary { color: var(--text-primary); }
+        .theme-text-secondary { color: var(--text-secondary); }
+        .theme-text-muted { color: var(--text-muted); }
+
+        .theme-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+        }
+
+        .theme-pill-group {
+            background-color: var(--pill-bg);
+        }
+
+        .theme-pill-active {
+            background-color: var(--pill-active-bg);
+            color: var(--pill-active-text);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+        }
+
+        .theme-btn {
+            background-color: var(--btn-bg);
+            border-color: var(--btn-border);
+            color: var(--btn-text);
+        }
+        .theme-btn:hover:not(:disabled) {
+            background-color: var(--btn-hover);
+        }
+
+        .theme-primary-cta {
+            background: var(--accent-gradient);
+            color: #ffffff;
+        }
+
+        .btn-game {
+            min-height: 44px;
+            transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease, opacity 0.15s ease;
+            touch-action: manipulation;
+        }
+        .btn-game:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+        .btn-game:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        /* Bàn chơi Canvas toàn màn hình linh hoạt */
+        .puzzle-arena {
+            background-color: var(--board-bg);
+            border-color: var(--panel-border);
+            box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        canvas#puzzleCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+            touch-action: none;
+        }
+        canvas#puzzleCanvas.is-dragging {
+            cursor: grabbing !important;
+        }
+
+        /* Chip chọn Theme */
+        .theme-chip {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .theme-chip.selected {
+            box-shadow: 0 0 0 2.5px var(--accent-primary);
+            transform: scale(1.08);
+        }
+
+        .drop-active {
+            outline: 3px dashed var(--accent-primary);
+            outline-offset: -4px;
+        }
+
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes bubbleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+        .comment-pop {
+            animation: bubbleBounce 0.35s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INPUT FILE ẨN CHO ẢNH & NHẠC TỪ MÁY -->
+    <input type="file" id="imageFileInput" accept="image/*" class="hidden">
+    <input type="file" id="audioFileInput" accept="audio/*" class="hidden">
+
+    <div id="appRoot" class="app-shell flex flex-col justify-between max-w-7xl mx-auto gap-1.5 sm:gap-2">
+
+        <!-- =========================================================
+             PHẦN 1: THANH CÔNG CỤ TRÊN CÙNG (CHỌN ẢNH, CẤP ĐỘ, TIẾN ĐỘ, THEME, NHẠC)
+             ========================================================= -->
+        <header class="theme-panel border rounded-2xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-sm flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 shrink-0">
+            
+            <!-- Nhóm trái: Logo + Chọn ảnh từ máy + Tranh mẫu -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+                <div class="flex items-center gap-1.5 pr-1">
+                    <span class="w-8 h-8 rounded-xl theme-primary-cta flex items-center justify-center font-black text-base shadow-sm">🧩</span>
+                    <div class="leading-tight hidden sm:block">
+                        <h1 class="font-extrabold text-sm md:text-base tracking-tight theme-text-primary">GHÉP TRANH JIGSAW</h1>
+                        <p id="sourceTitleText" class="text-[11px] theme-text-muted truncate max-w-[160px]">Mẫu: Phong Cảnh Hoàng Hôn</p>
+                    </div>
+                </div>
+
+                <!-- Nút Chọn ảnh từ máy -->
+                <button id="btnSelectImage" class="btn-game theme-primary-cta px-2.5 sm:px-3.5 rounded-xl font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span>Chọn ảnh</span>
+                </button>
+
+                <!-- Nút Tranh mẫu -->
+                <button id="btnOpenSamples" class="btn-game theme-btn px-2.5 rounded-xl font-bold text-xs border flex items-center gap-1">
+                    <span>🖼️</span>
+                    <span class="hidden md:inline">Tranh mẫu</span>
+                </button>
+            </div>
+
+            <!-- Nhóm giữa: Chọn cấp độ chia mảnh + Tiến độ + Đồng hồ -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Chọn Cấp độ khó (3x3 -> 10x10) -->
+                <div class="flex items-center theme-sub-panel border rounded-xl px-2 py-1 gap-1.5">
+                    <label for="levelSelect" class="text-[11px] font-bold theme-text-muted hidden sm:inline">Cấp độ:</label>
+                    <select id="levelSelect" class="bg-transparent text-xs sm:text-sm font-extrabold theme-text-primary outline-none cursor-pointer pr-1">
+                        <option value="3" class="text-slate-900">Dễ (3×3 - 9 mảnh)</option>
+                        <option value="4" selected class="text-slate-900">Vừa (4×4 - 16 mảnh)</option>
+                        <option value="6" class="text-slate-900">Khó (6×6 - 36 mảnh)</option>
+                        <option value="8" class="text-slate-900">Siêu khó (8×8 - 64 mảnh)</option>
+                        <option value="10" class="text-slate-900">Bậc thầy (10×10 - 100 mảnh)</option>
+                    </select>
+                </div>
+
+                <!-- Tiến độ khớp mảnh & Thời gian -->
+                <div class="theme-sub-panel border rounded-xl px-2.5 py-1 flex items-center gap-2">
+                    <div class="text-center">
+                        <div class="text-[9px] font-bold uppercase tracking-wider theme-text-muted">Đã khớp</div>
+                        <div class="text-xs sm:text-sm font-black theme-text-primary leading-tight tabular-nums">
+                            <span id="placedCountText" class="text-emerald-500">0</span><span class="opacity-45">/</span><span id="totalPiecesText">16</span>
+                        </div>
+                    </div>
+                    <div class="h-5 w-px bg-current opacity-15"></div>
+                    <div class="text-center">
+                        <div class="text-[9px] font-bold uppercase tracking-wider theme-text-muted">Thời gian</div>
+                        <div id="timerText" class="text-xs sm:text-sm font-extrabold tabular-nums theme-text-primary leading-tight">00:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nhóm phải: 4 Theme + Trình phát Nhạc & Âm thanh -->
+            <div class="flex items-center gap-1.5">
+                <!-- Chọn nhanh 4 Theme -->
+                <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl theme-sub-panel border" title="Đổi giao diện (Theme)">
+                    <button data-theme-id="wood" title="Gỗ Ấm Cổ Điển" class="theme-chip selected w-5 h-5 rounded-full border border-amber-900/40" style="background: linear-gradient(135deg, #eab676, #a46835);"></button>
+                    <button data-theme-id="dark" title="Ban Đêm Hiện Đại" class="theme-chip w-5 h-5 rounded-full border border-slate-500/50" style="background: linear-gradient(135deg, #1e293b, #38bdf8);"></button>
+                    <button data-theme-id="paper" title="Giấy Sáng Tinh Tế" class="theme-chip w-5 h-5 rounded-full border border-blue-400/60" style="background: linear-gradient(135deg, #ffffff 55%, #2563eb 100%);"></button>
+                    <button data-theme-id="neon" title="Cyberpunk Neon" class="theme-chip w-5 h-5 rounded-full border border-pink-500/60" style="background: linear-gradient(135deg, #ff2a85, #00f0ff);"></button>
+                </div>
+
+                <!-- Nút mở Bảng Nhạc & Âm Thanh -->
+                <button id="btnAudioPanel" title="Âm thanh & Chọn nhạc từ máy" class="btn-game theme-btn px-2.5 rounded-xl border font-bold text-xs flex items-center gap-1">
+                    <span id="musicStatusIcon">🎵</span>
+                    <span class="hidden lg:inline">Nhạc & Âm</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             PHẦN 2: BÀN GHÉP TRANH JIGSAW TRUNG TÂM & TRỢ LÝ BÌNH LUẬN
+             ========================================================= -->
+        <main id="puzzleArena" class="puzzle-arena flex-1 min-h-0 w-full rounded-2xl border">
+            <canvas id="puzzleCanvas"></canvas>
+
+            <!-- Hộp Bong bóng Bình luận trực tiếp (Góc trên bên trái bàn chơi) -->
+            <div id="commentatorBox" class="pointer-events-auto max-w-[270px] sm:max-w-xs absolute top-2.5 left-2.5 z-20 theme-panel/95 backdrop-blur-md border rounded-2xl p-2 sm:p-2.5 shadow-lg flex items-start gap-2 transition-all">
+                <div id="commentAvatar" class="w-8 h-8 shrink-0 rounded-xl theme-primary-cta flex items-center justify-center text-base shadow-xs">
+                    😄
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider theme-text-muted">Bình luận viên</span>
+                        <button id="btnOpenNoteModal" title="Viết bình luận / kỷ niệm lên tranh" class="text-[10px] font-bold underline" style="color: var(--accent-primary);">
+                            ✍️ Ghi chú
+                        </button>
+                    </div>
+                    <p id="commentText" class="text-xs font-medium theme-text-primary leading-snug mt-0.5">
+                        Kéo các mảnh ghép vào khung giữa nhé! Mảnh nào gần đúng chỗ sẽ tự hút khớp "tách" cực đã!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Thanh Zoom nổi gọn gàng góc trên bên phải bàn chơi -->
+            <div class="absolute top-2.5 right-2.5 z-20 theme-panel/95 backdrop-blur-md border rounded-xl p-1 shadow-lg flex items-center gap-0.5">
+                <button id="btnZoomOut" title="Thu nhỏ (-)" class="btn-game theme-btn px-2.5 rounded-lg font-black text-sm border border-transparent">−</button>
+                <button id="btnZoomReset" title="Đặt lại góc nhìn 100%" class="btn-game px-2 rounded-lg text-xs font-extrabold tabular-nums theme-text-primary">
+                    <span id="zoomPercentText">100%</span>
+                </button>
+                <button id="btnZoomIn" title="Phóng to (+)" class="btn-game theme-btn px-2.5 rounded-lg font-black text-sm border border-transparent">+</button>
+            </div>
+
+            <!-- Thông báo nổi (Toast) -->
+            <div id="toastMessage" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-3 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-lg whitespace-nowrap z-30 border border-white/15">
+                Thông báo
+            </div>
+
+            <!-- =========================================================
+                 POPUP BẢNG ĐIỀU KHIỂN NHẠC & ÂM THANH TỪ MÁY
+                 ========================================================= -->
+            <div id="audioPopover" class="hidden absolute top-14 right-2.5 z-30 theme-panel border rounded-2xl p-4 w-72 sm:w-80 shadow-2xl modal-animate">
+                <div class="flex items-center justify-between pb-2.5 mb-3 border-b" style="border-color: var(--panel-border);">
+                    <h3 class="text-sm font-extrabold theme-text-primary flex items-center gap-1.5">
+                        <span>🎧</span>
+                        <span>Âm Thanh & Nhạc Từ Máy</span>
+                    </h3>
+                    <button id="btnCloseAudioPopover" class="p-1 rounded-lg theme-btn border text-xs font-bold">✕</button>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Bật/Tắt Hiệu ứng âm thanh ghép mảnh -->
+                    <div class="flex items-center justify-between theme-sub-panel p-2.5 rounded-xl border">
+                        <div>
+                            <div class="text-xs font-bold theme-text-primary">Hiệu ứng ghép mảnh</div>
+                            <div class="text-[10px] theme-text-muted">Tiếng nhấc, đặt & khớp mảnh</div>
+                        </div>
+                        <button id="btnToggleSfx" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-primary-cta">
+                            Đang Bật
+                        </button>
+                    </div>
+
+                    <!-- Trình phát nhạc nền / Nhạc từ máy -->
+                    <div class="theme-sub-panel p-3 rounded-xl border space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold theme-text-primary">Nhạc nền thư giãn</span>
+                            <button id="btnToggleMusic" class="px-2.5 py-1 rounded-lg text-xs font-bold theme-btn border">
+                                ▶️ Phát nhạc
+                            </button>
+                        </div>
+
+                        <div id="currentTrackName" class="text-[11px] font-medium theme-text-muted truncate bg-black/5 px-2 py-1 rounded-md">
+                            🎼 Giai điệu Piano nhẹ (Có sẵn)
+                        </div>
+
+                        <!-- Thanh chỉnh âm lượng nhạc -->
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs">🔉</span>
+                            <input id="musicVolumeSlider" type="range" min="0" max="1" step="0.05" value="0.45" class="flex-1 accent-amber-600 cursor-pointer">
+                            <span class="text-xs">🔊</span>
+                        </div>
+
+                        <!-- Nút tải file nhạc MP3/WAV từ máy -->
+                        <button id="btnUploadMusic" class="btn-game theme-primary-cta w-full py-2 px-3 rounded-xl font-bold text-xs shadow-sm flex items-center justify-center gap-1.5">
+                            <span>📂 Chọn nhạc từ máy (MP3/WAV)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 MODAL HOÀN THÀNH GHÉP TRANH + BÌNH LUẬN + LƯU ẢNH THÀNH QUẢ
+                 ========================================================= -->
+            <div id="victoryModal" class="hidden absolute inset-0 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-40">
+                <div class="modal-animate theme-panel rounded-2xl p-4 sm:p-6 max-w-md w-full shadow-2xl border text-center max-h-[92dvh] overflow-y-auto">
+                    <div class="w-14 h-14 mx-auto mb-2 rounded-2xl bg-emerald-500/15 text-3xl flex items-center justify-center shadow-inner">
+                        🏆
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold theme-text-primary">Hoàn Thành Bức Tranh!</h2>
+                    <p id="victoryCommentPraise" class="text-xs sm:text-sm theme-text-secondary mt-1 mb-3">
+                        Tuyệt đỉnh! Bàn tay vàng trong làng ghép tranh đây rồi!
+                    </p>
+
+                    <!-- Thống kê ván chơi -->
+                    <div class="grid grid-cols-3 gap-2 theme-sub-panel p-2.5 rounded-xl border mb-3">
+                        <div>
+                            <div class="text-[10px] font-bold uppercase theme-text-muted">Cấp độ</div>
+                            <div id="winLevelStat" class="text-sm font-black theme-text-primary">4×4 (16)</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase theme-text-muted">Thời gian</div>
+                            <div id="winTimeStat" class="text-sm font-black text-emerald-500">00:42</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase theme-text-muted">Gợi ý dùng</div>
+                            <div id="winHintStat" class="text-sm font-black text-amber-500">0 lần</div>
+                        </div>
+                    </div>
+
+                    <!-- Ô nhập Bình luận / Lời chúc kỷ niệm in lên ảnh khi Lưu -->
+                    <div class="text-left mb-3.5">
+                        <label for="playerCommentInput" class="block text-xs font-bold theme-text-secondary mb-1">
+                            ✍️ Viết bình luận / lời kỷ niệm (sẽ in lên ảnh khi lưu):
+                        </label>
+                        <input id="playerCommentInput" type="text" maxlength="90" placeholder="Ví dụ: Ghép xong bức ảnh kỷ niệm cực chill! ❤️" class="w-full px-3 py-2 rounded-xl theme-sub-panel border text-xs sm:text-sm theme-text-primary outline-none focus:ring-2" style="--tw-ring-color: var(--accent-primary);">
+                    </div>
+
+                    <!-- Nút Lưu Ảnh Thành Quả nổi bật -->
+                    <div class="flex flex-col gap-2">
+                        <button id="btnSaveResultImage" class="btn-game theme-primary-cta w-full py-2.5 px-4 rounded-xl font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Lưu ảnh thành quả & bình luận (.PNG)</span>
+                        </button>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <button id="btnVictoryNextLevel" class="btn-game theme-btn py-2 px-2 rounded-xl font-bold text-xs border">
+                                ⬆️ Tăng độ khó
+                            </button>
+                            <button id="btnVictoryReplay" class="btn-game theme-btn py-2 px-2 rounded-xl font-bold text-xs border">
+                                🔄 Xếp lại
+                            </button>
+                            <button id="btnVictoryClose" class="btn-game theme-btn py-2 px-2 rounded-xl font-bold text-xs border">
+                                🖼️ Ngắm tranh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 MODAL CHỌN TRANH MẪU CÓ SẴN
+                 ========================================================= -->
+            <div id="sampleModal" class="hidden absolute inset-0 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 z-40">
+                <div class="modal-animate theme-panel rounded-2xl p-5 max-w-md w-full shadow-2xl border">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base sm:text-lg font-extrabold theme-text-primary">Chọn Tranh Mẫu Hoặc Ảnh Của Bạn</h3>
+                        <button id="btnCloseSampleModal" class="p-1.5 rounded-lg theme-btn border text-xs font-bold">✕</button>
+                    </div>
+                    <p class="text-xs theme-text-muted mb-3">Chọn một bức tranh nghệ thuật bên dưới hoặc tải ảnh bất kỳ từ máy:</p>
+
+                    <div class="grid grid-cols-3 gap-2.5 mb-4">
+                        <button data-sample="sunset" class="sample-item theme-sub-panel hover:opacity-90 border rounded-xl p-2 text-center flex flex-col items-center gap-1.5">
+                            <canvas id="thumbSunset" width="140" height="105" class="w-full rounded-lg shadow-xs"></canvas>
+                            <span class="text-xs font-bold theme-text-primary">Hoàng Hôn Núi</span>
+                        </button>
+                        <button data-sample="lantern" class="sample-item theme-sub-panel hover:opacity-90 border rounded-xl p-2 text-center flex flex-col items-center gap-1.5">
+                            <canvas id="thumbLantern" width="140" height="105" class="w-full rounded-lg shadow-xs"></canvas>
+                            <span class="text-xs font-bold theme-text-primary">Đêm Đèn Lồng</span>
+                        </button>
+                        <button data-sample="garden" class="sample-item theme-sub-panel hover:opacity-90 border rounded-xl p-2 text-center flex flex-col items-center gap-1.5">
+                            <canvas id="thumbGarden" width="140" height="105" class="w-full rounded-lg shadow-xs"></canvas>
+                            <span class="text-xs font-bold theme-text-primary">Vườn Hoa Xuân</span>
+                        </button>
+                    </div>
+
+                    <button id="btnSampleModalUpload" class="btn-game theme-primary-cta w-full py-2.5 px-4 rounded-xl font-bold text-sm shadow-md flex items-center justify-center gap-2">
+                        <span>📁 Chọn hình từ điện thoại / máy tính</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 MODAL VIẾT GHI CHÚ / BÌNH LUẬN BẤT KỲ LÚC NÀO
+                 ========================================================= -->
+            <div id="noteModal" class="hidden absolute inset-0 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 z-40">
+                <div class="modal-animate theme-panel rounded-2xl p-5 max-w-sm w-full shadow-2xl border">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-base font-extrabold theme-text-primary">✍️ Bình Luận & Ghi Chú Tranh</h3>
+                        <button id="btnCloseNoteModal" class="p-1.5 rounded-lg theme-btn border text-xs font-bold">✕</button>
+                    </div>
+                    <p class="text-xs theme-text-muted mb-3">Nhập lời bình luận hoặc kỷ niệm cho bức tranh này. Nội dung sẽ được in đẹp mắt khi bạn bấm <strong>Lưu ảnh</strong>.</p>
+                    <textarea id="noteTextarea" rows="3" maxlength="100" placeholder="Nhập cảm nghĩ của bạn về bức hình này..." class="w-full p-2.5 rounded-xl theme-sub-panel border text-xs sm:text-sm theme-text-primary outline-none mb-3"></textarea>
+                    <div class="flex gap-2">
+                        <button id="btnSaveNoteOnly" class="btn-game theme-btn flex-1 py-2 rounded-xl font-bold text-xs border">Lưu ghi chú</button>
+                        <button id="btnSaveNoteAndDownload" class="btn-game theme-primary-cta flex-1 py-2 rounded-xl font-bold text-xs shadow-sm">💾 Lưu & Tải ảnh</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =========================================================
+             PHẦN 3: THANH CÔNG CỤ HỖ TRỢ DƯỚI ĐÁY (GỢI Ý, ẢNH MẪU, TÁCH VIỀN, LƯU ẢNH)
+             ========================================================= -->
+        <footer class="theme-panel border rounded-2xl px-2 py-1.5 sm:px-4 sm:py-2 shadow-sm grid grid-cols-5 sm:flex sm:flex-wrap items-center justify-between gap-1.5 sm:gap-2 shrink-0">
+            
+            <!-- 1. Bật/Tắt bóng mờ ảnh mẫu trên khung -->
+            <button id="btnToggleGhost" title="Hiện/Ẩn bóng mờ ảnh gốc trên khung ghép" class="btn-game theme-btn px-2 sm:px-3.5 rounded-xl font-bold text-[11px] sm:text-xs border flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+                <span>👁️</span>
+                <span>Ảnh mẫu</span>
+            </button>
+
+            <!-- 2. Gợi ý tự động khớp 1 mảnh -->
+            <button id="btnHintPiece" title="Tự động khớp 1 mảnh ngẫu nhiên vào đúng vị trí" class="btn-game theme-btn px-2 sm:px-3.5 rounded-xl font-bold text-[11px] sm:text-xs border flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+                <span>💡</span>
+                <span>Gợi ý</span>
+            </button>
+
+            <!-- 3. Tách riêng các mảnh cạnh viền -->
+            <button id="btnSortEdges" title="Gom các mảnh cạnh viền ra phía trên để xếp khung trước" class="btn-game theme-btn px-2 sm:px-3.5 rounded-xl font-bold text-[11px] sm:text-xs border flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+                <span>📐</span>
+                <span>Tách viền</span>
+            </button>
+
+            <!-- 4. Gom gọn lại tất cả mảnh chưa ghép -->
+            <button id="btnScatterReset" title="Xếp gọn lại các mảnh chưa ghép xung quanh khung" class="btn-game theme-btn px-2 sm:px-3.5 rounded-xl font-bold text-[11px] sm:text-xs border flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+                <span>🧲</span>
+                <span>Gom mảnh</span>
+            </button>
+
+            <!-- 5. Lưu ảnh thành quả bất kỳ lúc nào -->
+            <button id="btnQuickSaveImage" title="Xuất và tải về ảnh kèm khung & bình luận" class="btn-game theme-primary-cta px-2 sm:px-4 rounded-xl font-bold text-[11px] sm:text-xs shadow-sm flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+                <span>💾</span>
+                <span>Lưu ảnh</span>
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * 1. HỆ THỐNG ÂM THANH HIỆU ỨNG & TRÌNH PHÁT NHẠC NỀN / NHẠC TỪ MÁY
+         */
+        class AudioMusicManager {
+            constructor() {
+                this.sfxEnabled = true;
+                this.musicPlaying = false;
+                this.volume = 0.45;
+                this.ctx = null;
+                this.customAudio = new Audio();
+                this.customAudio.loop = true;
+                this.customAudio.volume = this.volume;
+                this.hasCustomTrack = false;
+                this.synthInterval = null;
+                this.synthStep = 0;
+            }
+
+            initContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            vibrate(pattern) {
+                if (navigator.vibrate) {
+                    try { navigator.vibrate(pattern); } catch (_) {}
+                }
+            }
+
+            playPickup() {
+                this.vibrate(8);
+                if (!this.sfxEnabled) return;
+                this.initContext();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(360, now);
+                osc.frequency.exponentialRampToValueAtTime(540, now + 0.06);
+
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.07);
+            }
+
+            playDrop() {
+                this.vibrate(5);
+                if (!this.sfxEnabled) return;
+                this.initContext();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(280, now);
+                osc.frequency.exponentialRampToValueAtTime(160, now + 0.06);
+
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.07);
+            }
+
+            playSnap(combo = 1) {
+                this.vibrate([16, 25, 22]);
+                if (!this.sfxEnabled) return;
+                this.initContext();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const pitchBoost = Math.min(1.5, 1 + (combo - 1) * 0.06);
+                const notes = [523.25 * pitchBoost, 783.99 * pitchBoost];
+
+                notes.forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    const t = now + i * 0.05;
+                    osc.frequency.setValueAtTime(freq, t);
+
+                    gain.gain.setValueAtTime(0.22, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.24);
+                });
+            }
+
+            playWin() {
+                this.vibrate([45, 50, 70, 50, 120]);
+                if (!this.sfxEnabled) return;
+                this.initContext();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const chord = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                chord.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    const t = now + idx * 0.09;
+                    osc.frequency.setValueAtTime(freq, t);
+
+                    gain.gain.setValueAtTime(0.22, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.46);
+                });
+            }
+
+            loadCustomAudioFile(file) {
+                const url = URL.createObjectURL(file);
+                this.stopMusic();
+                this.customAudio.src = url;
+                this.customAudio.volume = this.volume;
+                this.hasCustomTrack = true;
+                this.startMusic();
+            }
+
+            toggleMusic() {
+                if (this.musicPlaying) {
+                    this.stopMusic();
+                } else {
+                    this.startMusic();
+                }
+                return this.musicPlaying;
+            }
+
+            startMusic() {
+                this.musicPlaying = true;
+                if (this.hasCustomTrack) {
+                    this.customAudio.volume = this.volume;
+                    this.customAudio.play().catch(() => {});
+                    return;
+                }
+
+                // Nhạc nền Piano Pentatonic dịu nhẹ có sẵn khi chưa tải nhạc từ máy
+                this.initContext();
+                if (this.synthInterval) clearInterval(this.synthInterval);
+                const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+                const pattern = [0, 2, 4, 5, 4, 2, 1, 3, 5, 7, 5, 3];
+
+                const playNote = () => {
+                    if (!this.musicPlaying || !this.ctx) return;
+                    const freq = scale[pattern[this.synthStep % pattern.length]];
+                    this.synthStep++;
+
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    const peak = Math.max(0.01, this.volume * 0.14);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(peak, now + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 1.15);
+                };
+
+                playNote();
+                this.synthInterval = setInterval(playNote, 680);
+            }
+
+            stopMusic() {
+                this.musicPlaying = false;
+                this.customAudio.pause();
+                if (this.synthInterval) {
+                    clearInterval(this.synthInterval);
+                    this.synthInterval = null;
+                }
+            }
+
+            setVolume(val) {
+                this.volume = Math.max(0, Math.min(1, val));
+                this.customAudio.volume = this.volume;
+            }
+        }
+
+        /**
+         * 2. BỘ TẠO 3 BỨC TRANH MẪU NGHỆ THUẬT SẮC NÉT
+         */
+        class SampleGallery {
+            static createArt(type, w = 960, h = 720) {
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+
+                if (type === 'sunset') {
+                    this.drawSunsetMountains(ctx, w, h);
+                } else if (type === 'lantern') {
+                    this.drawLanternNight(ctx, w, h);
+                } else {
+                    this.drawSpringGarden(ctx, w, h);
+                }
+                return canvas;
+            }
+
+            static drawSunsetMountains(ctx, w, h) {
+                const sky = ctx.createLinearGradient(0, 0, 0, h * 0.7);
+                sky.addColorStop(0, '#1e1b4b');
+                sky.addColorStop(0.35, '#9d174d');
+                sky.addColorStop(0.7, '#f97316');
+                sky.addColorStop(1, '#fde047');
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, w, h);
+
+                // Mặt trời rực rỡ
+                ctx.fillStyle = '#fef9c3';
+                ctx.beginPath();
+                ctx.arc(w * 0.5, h * 0.44, w * 0.11, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Dãy núi lớp xa
+                ctx.fillStyle = '#4c1d95';
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.65);
+                ctx.lineTo(w * 0.22, h * 0.36);
+                ctx.lineTo(w * 0.45, h * 0.58);
+                ctx.lineTo(w * 0.72, h * 0.32);
+                ctx.lineTo(w, h * 0.56);
+                ctx.lineTo(w, h * 0.7);
+                ctx.lineTo(0, h * 0.7);
+                ctx.fill();
+
+                // Dãy núi lớp gần
+                ctx.fillStyle = '#1e1b4b';
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.7);
+                ctx.lineTo(w * 0.15, h * 0.48);
+                ctx.lineTo(w * 0.38, h * 0.68);
+                ctx.lineTo(w * 0.62, h * 0.45);
+                ctx.lineTo(w * 0.88, h * 0.66);
+                ctx.lineTo(w, h * 0.52);
+                ctx.lineTo(w, h * 0.72);
+                ctx.lineTo(0, h * 0.72);
+                ctx.fill();
+
+                // Mặt hồ phản chiếu hoàng hôn
+                const lake = ctx.createLinearGradient(0, h * 0.7, 0, h);
+                lake.addColorStop(0, '#fb923c');
+                lake.addColorStop(0.5, '#be185d');
+                lake.addColorStop(1, '#1e1b4b');
+                ctx.fillStyle = lake;
+                ctx.fillRect(0, h * 0.7, w, h * 0.3);
+
+                // Sóng vàng phản chiếu mặt trời
+                ctx.fillStyle = 'rgba(254, 240, 138, 0.55)';
+                for (let i = 0; i < 9; i++) {
+                    const rw = w * (0.18 - i * 0.015);
+                    ctx.fillRect(w * 0.5 - rw / 2, h * (0.72 + i * 0.028), rw, 5);
+                }
+
+                // Thuyền buồm nhỏ trên hồ
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.28, h * 0.79);
+                ctx.lineTo(w * 0.36, h * 0.79);
+                ctx.lineTo(w * 0.345, h * 0.815);
+                ctx.lineTo(w * 0.295, h * 0.815);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#fef3c7';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.32, h * 0.71);
+                ctx.lineTo(w * 0.355, h * 0.785);
+                ctx.lineTo(w * 0.32, h * 0.785);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            static drawLanternNight(ctx, w, h) {
+                const bg = ctx.createLinearGradient(0, 0, 0, h);
+                bg.addColorStop(0, '#090d16');
+                bg.addColorStop(0.6, '#1e1b4b');
+                bg.addColorStop(1, '#312e81');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, w, h);
+
+                // Trăng tròn sáng
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(w * 0.8, h * 0.22, w * 0.075, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Ngôi sao đêm
+                for (let i = 0; i < 60; i++) {
+                    const sx = ((i * 173) % 100) / 100 * w;
+                    const sy = ((i * 293) % 65) / 100 * h;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, (i % 2) + 1.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Dây treo đèn lồng hội an rực rỡ
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.14);
+                ctx.quadraticCurveTo(w * 0.5, h * 0.34, w, h * 0.12);
+                ctx.stroke();
+
+                const colors = ['#ef4444', '#f59e0b', '#ec4899', '#10b981', '#38bdf8', '#a855f7', '#f97316'];
+                for (let i = 1; i <= 7; i++) {
+                    const t = i / 8;
+                    const lx = w * t;
+                    const ly = (1 - t) * (1 - t) * (h * 0.14) + 2 * (1 - t) * t * (h * 0.34) + t * t * (h * 0.12);
+                    const col = colors[i % colors.length];
+
+                    // Dây treo
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(lx, ly);
+                    ctx.lineTo(lx, ly + 22);
+                    ctx.stroke();
+
+                    // Quầng sáng đèn
+                    const glow = ctx.createRadialGradient(lx, ly + 52, 5, lx, ly + 52, 65);
+                    glow.addColorStop(0, col);
+                    glow.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath();
+                    ctx.arc(lx, ly + 52, 65, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Thân đèn lồng
+                    ctx.fillStyle = col;
+                    ctx.beginPath();
+                    ctx.ellipse(lx, ly + 52, 24, 32, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#fde047';
+                    ctx.fillRect(lx - 12, ly + 19, 24, 5);
+                    ctx.fillRect(lx - 12, ly + 82, 24, 5);
+                }
+
+                // Cầu cong bắc qua sông
+                ctx.fillStyle = '#7c2d12';
+                ctx.beginPath();
+                ctx.arc(w * 0.5, h * 0.96, w * 0.36, Math.PI, 0);
+                ctx.lineWidth = 24;
+                ctx.strokeStyle = '#9a3412';
+                ctx.stroke();
+
+                // Dòng sông dưới đáy
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, h * 0.86, w, h * 0.14);
+            }
+
+            static drawSpringGarden(ctx, w, h) {
+                // Bầu trời xanh ngắt
+                const sky = ctx.createLinearGradient(0, 0, 0, h * 0.65);
+                sky.addColorStop(0, '#0284c7');
+                sky.addColorStop(1, '#bae6fd');
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, w, h);
+
+                // Cánh đồng cỏ xanh mướt
+                ctx.fillStyle = '#22c55e';
+                ctx.fillRect(0, h * 0.58, w, h * 0.42);
+
+                // Ngôi nhà gỗ mái đỏ xinh xắn
+                ctx.fillStyle = '#fef3c7';
+                ctx.fillRect(w * 0.58, h * 0.42, w * 0.24, h * 0.22);
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.55, h * 0.42);
+                ctx.lineTo(w * 0.7, h * 0.26);
+                ctx.lineTo(w * 0.85, h * 0.42);
+                ctx.closePath();
+                ctx.fill();
+
+                // Cửa chính & cửa sổ
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(w * 0.67, h * 0.51, w * 0.06, h * 0.13);
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillRect(w * 0.61, h * 0.48, w * 0.04, w * 0.04);
+                ctx.fillRect(w * 0.75, h * 0.48, w * 0.04, w * 0.04);
+
+                // Cây cổ thụ tán hồng hoa anh đào
+                ctx.fillStyle = '#713f12';
+                ctx.fillRect(w * 0.22, h * 0.42, w * 0.04, h * 0.24);
+                const blossomColors = ['#f472b6', '#f9a8d4', '#ec4899'];
+                [
+                    [0.24, 0.34, 0.11],
+                    [0.16, 0.4, 0.08],
+                    [0.32, 0.4, 0.085]
+                ].forEach(([bx, by, br], idx) => {
+                    ctx.fillStyle = blossomColors[idx];
+                    ctx.beginPath();
+                    ctx.arc(w * bx, h * by, w * br, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Hàng hoa tulip nhiều màu dưới thảm cỏ
+                const flowerCols = ['#ef4444', '#facc15', '#a855f7', '#f97316', '#ec4899'];
+                for (let i = 0; i < 24; i++) {
+                    const fx = w * (0.06 + (i % 12) * 0.078);
+                    const fy = h * (0.74 + Math.floor(i / 12) * 0.12);
+                    ctx.fillStyle = '#15803d';
+                    ctx.fillRect(fx - 2, fy, 4, 24);
+                    ctx.fillStyle = flowerCols[i % flowerCols.length];
+                    ctx.beginPath();
+                    ctx.arc(fx, fy, 11, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        /**
+         * 3. BỘ MÁY TẠO MẢNH GHÉP JIGSAW RĂNG CƯA 3D THỰC THỤ
+         */
+        class JigsawBuilder {
+            /**
+             * Tạo đường dẫn Path2D cho 1 mảnh ghép có 4 cạnh (top, right, bottom, left)
+             * tab = 0 (cạnh phẳng viền ngoài), +1 (lồi ra ngoài), -1 (lõm vào trong)
+             */
+            static createPiecePath(ctxOrPath, x, y, w, h, tabs) {
+                const p = ctxOrPath;
+                const tabW = Math.min(w, h) * 0.22;
+                const tabH = Math.min(w, h) * 0.21;
+
+                p.moveTo(x, y);
+
+                // 1. Cạnh TRÊN (trái -> phải)
+                if (tabs.top === 0) {
+                    p.lineTo(x + w, y);
+                } else {
+                    const dir = tabs.top; // -1 lồi lên trên, +1 lõm xuống dưới
+                    const mid = x + w * 0.5;
+                    p.lineTo(mid - tabW * 0.55, y);
+                    p.bezierCurveTo(
+                        mid - tabW * 0.85, y + dir * tabH * 0.95,
+                        mid + tabW * 0.85, y + dir * tabH * 0.95,
+                        mid + tabW * 0.55, y
+                    );
+                    p.lineTo(x + w, y);
+                }
+
+                // 2. Cạnh PHẢI (trên -> dưới)
+                if (tabs.right === 0) {
+                    p.lineTo(x + w, y + h);
+                } else {
+                    const dir = tabs.right; // +1 lồi sang phải, -1 lõm sang trái
+                    const mid = y + h * 0.5;
+                    p.lineTo(x + w, mid - tabW * 0.55);
+                    p.bezierCurveTo(
+                        x + w + dir * tabH * 0.95, mid - tabW * 0.85,
+                        x + w + dir * tabH * 0.95, mid + tabW * 0.85,
+                        x + w, mid + tabW * 0.55
+                    );
+                    p.lineTo(x + w, y + h);
+                }
+
+                // 3. Cạnh DƯỚI (phải -> trái)
+                if (tabs.bottom === 0) {
+                    p.lineTo(x, y + h);
+                } else {
+                    const dir = tabs.bottom; // +1 lồi xuống dưới, -1 lõm lên trên
+                    const mid = x + w * 0.5;
+                    p.lineTo(mid + tabW * 0.55, y + h);
+                    p.bezierCurveTo(
+                        mid + tabW * 0.85, y + h + dir * tabH * 0.95,
+                        mid - tabW * 0.85, y + h + dir * tabH * 0.95,
+                        mid - tabW * 0.55, y + h
+                    );
+                    p.lineTo(x, y + h);
+                }
+
+                // 4. Cạnh TRÁI (dưới -> trên)
+                if (tabs.left === 0) {
+                    p.lineTo(x, y);
+                } else {
+                    const dir = tabs.left; // -1 lồi sang trái, +1 lõm sang phải
+                    const mid = y + h * 0.5;
+                    p.lineTo(x, mid + tabW * 0.55);
+                    p.bezierCurveTo(
+                        x + dir * tabH * 0.95, mid + tabW * 0.85,
+                        x + dir * tabH * 0.95, mid - tabW * 0.85,
+                        x, mid - tabW * 0.55
+                    );
+                    p.lineTo(x, y);
+                }
+
+                p.closePath();
+            }
+
+            /**
+             * Cắt bức ảnh gốc thành lưới cols x rows mảnh ghép rời hoàn chỉnh kèm viền nổi 3D
+             */
+            static sliceImage(sourceCanvas, cols, rows, boardW, boardH) {
+                const pieceW = boardW / cols;
+                const pieceH = boardH / rows;
+                const pad = Math.ceil(Math.max(pieceW, pieceH) * 0.28);
+
+                // Tạo ma trận khớp nối lồi/lõm giữa các mảnh liền kề
+                const hEdges = Array.from({ length: rows + 1 }, (_, r) =>
+                    Array.from({ length: cols }, () => (r === 0 || r === rows ? 0 : Math.random() < 0.5 ? 1 : -1))
+                );
+                const vEdges = Array.from({ length: rows }, () =>
+                    Array.from({ length: cols + 1 }, (_, c) => (c === 0 || c === cols ? 0 : Math.random() < 0.5 ? 1 : -1))
+                );
+
+                const scaleX = sourceCanvas.width / boardW;
+                const scaleY = sourceCanvas.height / boardH;
+
+                const pieces = [];
+                let idCounter = 0;
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const tabs = {
+                            top: hEdges[r][c],
+                            bottom: hEdges[r + 1][c],
+                            left: vEdges[r][c],
+                            right: vEdges[r][c + 1]
+                        };
+
+                        const isEdge = r === 0 || r === rows - 1 || c === 0 || c === cols - 1;
+
+                        // Render sẵn ảnh mảnh ghép ra offscreen canvas để vẽ 60fps siêu mượt
+                        const off = document.createElement('canvas');
+                        off.width = Math.ceil(pieceW + pad * 2);
+                        off.height = Math.ceil(pieceH + pad * 2);
+                        const octx = off.getContext('2d');
+
+                        octx.save();
+                        octx.beginPath();
+                        this.createPiecePath(octx, pad, pad, pieceW, pieceH, tabs);
+                        octx.clip();
+
+                        // Vẽ phần hình ảnh tương ứng bao gồm cả phần tai lồi (padding)
+                        const srcX = (c * pieceW - pad) * scaleX;
+                        const srcY = (r * pieceH - pad) * scaleY;
+                        const srcW = (pieceW + pad * 2) * scaleX;
+                        const srcH = (pieceH + pad * 2) * scaleY;
+
+                        octx.drawImage(sourceCanvas, srcX, srcY, srcW, srcH, 0, 0, off.width, off.height);
+
+                        // Hiệu ứng viền vát nổi 3D (Bevel highlight & shadow)
+                        octx.lineWidth = 2.2;
+                        octx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+                        octx.stroke();
+
+                        octx.lineWidth = 1.2;
+                        octx.strokeStyle = 'rgba(15, 23, 42, 0.45)';
+                        octx.stroke();
+                        octx.restore();
+
+                        pieces.push({
+                            id: idCounter++,
+                            r,
+                            c,
+                            tabs,
+                            isEdge,
+                            targetX: c * pieceW,
+                            targetY: r * pieceH,
+                            x: 0,
+                            y: 0,
+                            w: pieceW,
+                            h: pieceH,
+                            pad,
+                            sprite: off,
+                            snapped: false,
+                            snapFlash: 0
+                        });
+                    }
+                }
+
+                return pieces;
+            }
+        }
+
+        /**
+         * 4. BỘ ĐIỀU KHIỂN TRÒ CHƠI GHÉP TRANH JIGSAW CHÍNH
+         */
+        class JigsawPuzzleGame {
+            constructor() {
+                this.canvas = document.getElementById('puzzleCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.audio = new AudioMusicManager();
+
+                // Trạng thái nguồn ảnh & cấp độ
+                this.sourceCanvas = null;
+                this.sourceTitle = 'Mẫu: Phong Cảnh Hoàng Hôn';
+                this.gridSize = 4; // 3, 4, 6, 8, 10
+                this.pieces = [];
+
+                // Kích thước khung ghép chuẩn trong không gian World
+                this.boardW = 480;
+                this.boardH = 360;
+                this.showGhostImage = true;
+
+                // Trạng thái ván chơi
+                this.elapsedSeconds = 0;
+                this.timerInterval = null;
+                this.isCompleted = false;
+                this.hintsUsed = 0;
+                this.combo = 0;
+                this.lastSnapTime = 0;
+                this.playerNote = '';
+
+                // Hệ thống Camera Zoom & Pan
+                this.viewW = 800;
+                this.viewH = 600;
+                this.zoom = 1.0;
+                this.minZoom = 0.55;
+                this.maxZoom = 2.6;
+                this.panX = 0;
+                this.panY = 0;
+
+                // Tương tác kéo thả mảnh & đa chạm
+                this.pointers = new Map();
+                this.draggedPiece = null;
+                this.dragOffset = { x: 0, y: 0 };
+                this.isPanningBoard = false;
+                this.panStartScreen = { x: 0, y: 0 };
+                this.panStartOffset = { x: 0, y: 0 };
+                this.isPinching = false;
+                this.pinchStartDist = 0;
+                this.pinchStartZoom = 1.0;
+
+                this.loadSavedTheme();
+                this.renderSampleThumbnails();
+                this.bindEvents();
+                this.resizeViewport();
+
+                // Khởi động với tranh mẫu đầu tiên
+                this.loadSample('sunset');
+                this.startRenderLoop();
+            }
+
+            loadSavedTheme() {
+                try {
+                    const saved = localStorage.getItem('jigsaw_theme_v1');
+                    if (saved) this.applyTheme(saved, false);
+                } catch (_) {}
+            }
+
+            applyTheme(themeId, notify = true) {
+                document.documentElement.setAttribute('data-theme', themeId);
+                document.querySelectorAll('[data-theme-id]').forEach(btn => {
+                    btn.classList.toggle('selected', btn.dataset.themeId === themeId);
+                });
+                const names = {
+                    wood: 'Gỗ Ấm Cổ Điển',
+                    dark: 'Ban Đêm Hiện Đại',
+                    paper: 'Giấy Sáng Tinh Tế',
+                    neon: 'Cyberpunk Neon'
+                };
+                try { localStorage.setItem('jigsaw_theme_v1', themeId); } catch (_) {}
+                if (notify && names[themeId]) {
+                    this.showToast(`Giao diện: ${names[themeId]}`);
+                }
+            }
+
+            renderSampleThumbnails() {
+                [
+                    { id: 'sunset', el: 'thumbSunset' },
+                    { id: 'lantern', el: 'thumbLantern' },
+                    { id: 'garden', el: 'thumbGarden' }
+                ].forEach(item => {
+                    const c = document.getElementById(item.el);
+                    if (!c) return;
+                    const art = SampleGallery.createArt(item.id, 280, 210);
+                    c.getContext('2d').drawImage(art, 0, 0, c.width, c.height);
+                });
+            }
+
+            loadSample(sampleId) {
+                const titles = {
+                    sunset: 'Mẫu: Phong Cảnh Hoàng Hôn',
+                    lantern: 'Mẫu: Đêm Đèn Lồng Phố Cổ',
+                    garden: 'Mẫu: Vườn Hoa Mùa Xuân'
+                };
+                this.sourceTitle = titles[sampleId] || 'Tranh Mẫu';
+                this.sourceCanvas = SampleGallery.createArt(sampleId, 1080, 810);
+                this.startNewPuzzle();
+            }
+
+            handleImageUpload(file) {
+                if (!file || !file.type.startsWith('image/')) {
+                    this.showToast('Vui lòng chọn tệp hình ảnh hợp lệ!');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        // Chuẩn hóa ảnh độ phân giải cao (tối đa 1280px)
+                        const maxSide = 1280;
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (w > maxSide || h > maxSide) {
+                            const ratio = maxSide / Math.max(w, h);
+                            w = Math.round(w * ratio);
+                            h = Math.round(h * ratio);
+                        }
+                        const c = document.createElement('canvas');
+                        c.width = w;
+                        c.height = h;
+                        c.getContext('2d').drawImage(img, 0, 0, w, h);
+
+                        this.sourceCanvas = c;
+                        const cleanName = file.name.replace(/\.[^/.]+$/, '');
+                        this.sourceTitle = `Ảnh của bạn: ${cleanName}`;
+                        this.startNewPuzzle();
+                        this.setComment('🥳', `Đã cắt tấm ảnh "${cleanName}" thành ${this.gridSize * this.gridSize} mảnh cực nét! Bắt đầu trổ tài thôi!`);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            /**
+             * KHỞI TẠO VÁN GHÉP MỚI VỚI CẤP ĐỘ ĐÃ CHỌN
+             */
+            startNewPuzzle() {
+                if (!this.sourceCanvas) return;
+
+                this.resizeViewport();
+                const imgAspect = this.sourceCanvas.width / this.sourceCanvas.height;
+
+                // Tính kích thước khung ghép chuẩn chiếm ~54% cạnh nhỏ bàn chơi để chừa vùng xếp mảnh xung quanh
+                const maxBoardW = this.viewW * 0.62;
+                const maxBoardH = this.viewH * 0.56;
+
+                let bw = maxBoardW;
+                let bh = bw / imgAspect;
+                if (bh > maxBoardH) {
+                    bh = maxBoardH;
+                    bw = bh * imgAspect;
+                }
+                this.boardW = Math.max(200, Math.round(bw));
+                this.boardH = Math.max(160, Math.round(bh));
+
+                // Cắt thành lưới gridSize x gridSize mảnh răng cưa
+                this.pieces = JigsawBuilder.sliceImage(
+                    this.sourceCanvas,
+                    this.gridSize,
+                    this.gridSize,
+                    this.boardW,
+                    this.boardH
+                );
+
+                this.elapsedSeconds = 0;
+                this.isCompleted = false;
+                this.hintsUsed = 0;
+                this.combo = 0;
+                this.draggedPiece = null;
+
+                document.getElementById('victoryModal').classList.add('hidden');
+                document.getElementById('sampleModal').classList.add('hidden');
+                document.getElementById('sourceTitleText').textContent = this.sourceTitle;
+
+                this.centerBoardCamera();
+                this.scatterLoosePieces(false);
+                this.updateHUD();
+                this.startTimer();
+            }
+
+            centerBoardCamera() {
+                this.zoom = 1.0;
+                this.panX = (this.viewW - this.boardW) * 0.5;
+                this.panY = (this.viewH - this.boardH) * 0.5;
+                this.updateZoomText();
+            }
+
+            /**
+             * RẢI / GOM GỌN CÁC MẢNH GHÉP CHƯA KHỚP XUNG QUANH KHUNG TRANH
+             */
+            scatterLoosePieces(onlyEdgesOnTop = false) {
+                const loose = this.pieces.filter(p => !p.snapped);
+                if (loose.length === 0) return;
+
+                // Trộn ngẫu nhiên thứ tự mảnh
+                for (let i = loose.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [loose[i], loose[j]] = [loose[j], loose[i]];
+                }
+
+                const margin = 14;
+                const leftBound = -this.panX / this.zoom + margin;
+                const rightBound = (this.viewW - this.panX) / this.zoom - margin;
+                const topBound = -this.panY / this.zoom + 68; // Tránh đè hộp bình luận
+                const bottomBound = (this.viewH - this.panY) / this.zoom - margin;
+
+                loose.forEach((p, idx) => {
+                    if (onlyEdgesOnTop && p.isEdge) {
+                        // Gom mảnh cạnh viền lên dải phía trên khung ghép
+                        const spanW = Math.max(60, rightBound - leftBound - p.w);
+                        p.x = leftBound + Math.random() * spanW;
+                        p.y = Math.min(-p.h - 10, topBound + Math.random() * Math.max(10, Math.abs(topBound) - p.h));
+                        return;
+                    }
+
+                    // Phân bổ đều quanh 4 vùng bao quanh khung ghép trung tâm (Trái, Phải, Trên, Dưới)
+                    const zone = idx % 4;
+                    if (zone === 0 && leftBound < -p.w - 12) {
+                        // Vùng bên trái khung
+                        p.x = leftBound + Math.random() * Math.max(4, -p.w - 12 - leftBound);
+                        p.y = topBound + Math.random() * Math.max(10, bottomBound - topBound - p.h);
+                    } else if (zone === 1 && rightBound > this.boardW + 12 + p.w) {
+                        // Vùng bên phải khung
+                        const minX = this.boardW + 12;
+                        p.x = minX + Math.random() * Math.max(4, rightBound - p.w - minX);
+                        p.y = topBound + Math.random() * Math.max(10, bottomBound - topBound - p.h);
+                    } else if (zone === 2) {
+                        // Vùng phía dưới khung
+                        const minY = this.boardH + 12;
+                        p.x = leftBound + Math.random() * Math.max(10, rightBound - leftBound - p.w);
+                        p.y = minY + Math.random() * Math.max(4, bottomBound - p.h - minY);
+                    } else {
+                        // Vùng phía trên khung
+                        p.x = leftBound + Math.random() * Math.max(10, rightBound - leftBound - p.w);
+                        p.y = topBound + Math.random() * Math.max(4, -p.h - 10 - topBound);
+                    }
+                });
+            }
+
+            startTimer() {
+                if (this.timerInterval) clearInterval(this.timerInterval);
+                this.timerInterval = setInterval(() => {
+                    if (!this.isCompleted) {
+                        this.elapsedSeconds++;
+                        this.updateTimerDisplay();
+
+                        // Bình luận động viên định kỳ nếu người chơi đang suy nghĩ lâu
+                        if (this.elapsedSeconds > 0 && this.elapsedSeconds % 45 === 0) {
+                            const tips = [
+                                'Mẹo nhỏ: Bấm "Tách viền" để xếp 4 cạnh khung trước sẽ nhanh hơn gấp đôi đấy!',
+                                'Bạn có thể chụm 2 ngón tay hoặc lăn chuột để phóng to soi từng chi tiết nhỏ nhé!',
+                                'Bí quá thì bấm nút "Gợi ý" để trợ lý tự ráp giúp 1 mảnh nhé 😉'
+                            ];
+                            this.setComment('💡', tips[Math.floor(Math.random() * tips.length)]);
+                        }
+                    }
+                }, 1000);
+            }
+
+            updateTimerDisplay() {
+                const m = String(Math.floor(this.elapsedSeconds / 60)).padStart(2, '0');
+                const s = String(this.elapsedSeconds % 60).padStart(2, '0');
+                document.getElementById('timerText').textContent = `${m}:${s}`;
+            }
+
+            updateHUD() {
+                const snapped = this.pieces.filter(p => p.snapped).length;
+                document.getElementById('placedCountText').textContent = snapped;
+                document.getElementById('totalPiecesText').textContent = this.pieces.length;
+                this.updateTimerDisplay();
+            }
+
+            resizeViewport() {
+                const arena = document.getElementById('puzzleArena');
+                this.viewW = Math.max(280, arena.clientWidth);
+                this.viewH = Math.max(240, arena.clientHeight);
+                const dpr = window.devicePixelRatio || 1;
+                this.canvas.width = this.viewW * dpr;
+                this.canvas.height = this.viewH * dpr;
+            }
+
+            /**
+             * HỆ THỐNG ZOOM & KÉO BÀN CHƠI
+             */
+            clampZoom(z) {
+                const clamped = Math.min(this.maxZoom, Math.max(this.minZoom, z));
+                return Math.abs(clamped - 1.0) < 0.03 ? 1.0 : clamped;
+            }
+
+            zoomAtPoint(newZoom, sx, sy) {
+                const z = this.clampZoom(newZoom);
+                const wx = (sx - this.panX) / this.zoom;
+                const wy = (sy - this.panY) / this.zoom;
+                this.zoom = z;
+                this.panX = sx - wx * this.zoom;
+                this.panY = sy - wy * this.zoom;
+                this.updateZoomText();
+            }
+
+            stepZoom(delta) {
+                this.zoomAtPoint(this.zoom + delta, this.viewW * 0.5, this.viewH * 0.5);
+            }
+
+            updateZoomText() {
+                document.getElementById('zoomPercentText').textContent = `${Math.round(this.zoom * 100)}%`;
+            }
+
+            screenToWorld(sx, sy) {
+                return {
+                    x: (sx - this.panX) / this.zoom,
+                    y: (sy - this.panY) / this.zoom
+                };
+            }
+
+            /**
+             * KIỂM TRA KHỚP MẢNH TỰ ĐỘNG KHI THẢ GẦN ĐÚNG VỊ TRÍ
+             */
+            trySnapPiece(piece) {
+                const snapThreshold = Math.max(20, Math.min(piece.w, piece.h) * 0.34);
+                const dist = Math.hypot(piece.x - piece.targetX, piece.y - piece.targetY);
+
+                if (dist <= snapThreshold) {
+                    piece.x = piece.targetX;
+                    piece.y = piece.targetY;
+                    piece.snapped = true;
+                    piece.snapFlash = 1.0;
+
+                    // Đưa mảnh đã khớp xuống lớp dưới cùng để không che mảnh rời
+                    const idx = this.pieces.indexOf(piece);
+                    if (idx > -1) {
+                        this.pieces.splice(idx, 1);
+                        this.pieces.unshift(piece);
+                    }
+
+                    const now = performance.now();
+                    if (now - this.lastSnapTime < 5500) {
+                        this.combo++;
+                    } else {
+                        this.combo = 1;
+                    }
+                    this.lastSnapTime = now;
+
+                    this.audio.playSnap(this.combo);
+                    this.updateHUD();
+                    this.triggerDynamicComment();
+
+                    if (this.pieces.every(p => p.snapped)) {
+                        this.handlePuzzleComplete();
+                    }
+                    return true;
+                }
+                return false;
+            }
+
+            triggerDynamicComment() {
+                const snapped = this.pieces.filter(p => p.snapped).length;
+                const total = this.pieces.length;
+                const pct = Math.round((snapped / total) * 100);
+
+                if (this.combo >= 3) {
+                    this.setComment('🔥', `Combo ×${this.combo} liên tiếp! Mắt quan sát siêu nhạy luôn!`);
+                } else if (pct >= 50 && pct < 60) {
+                    this.setComment('🚀', 'Đã đi được nửa chặng đường rồi! Bức tranh đang hiện ra rõ nét!');
+                } else if (total - snapped === 1) {
+                    this.setComment('🎯', 'Chỉ còn đúng 1 mảnh cuối cùng nữa thôi! Chốt hạ nào!');
+                } else {
+                    const praises = [
+                        'Khớp "tách" chuẩn không cần chỉnh!',
+                        'Tuyệt vời! Lại thêm một mảnh nữa vào đúng vị trí.',
+                        'Quá mượt! Tiếp tục phát huy nhé bạn ơi!'
+                    ];
+                    if (snapped % 2 === 1) {
+                        this.setComment('✨', praises[snapped % praises.length]);
+                    }
+                }
+            }
+
+            useHintPiece() {
+                if (this.isCompleted) return;
+                const unplaced = this.pieces.filter(p => !p.snapped);
+                if (unplaced.length === 0) return;
+
+                // Ưu tiên gợi ý mảnh viền trước nếu còn
+                const edgeCandidates = unplaced.filter(p => p.isEdge);
+                const pool = edgeCandidates.length > 0 ? edgeCandidates : unplaced;
+                const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+                this.hintsUsed++;
+                chosen.x = chosen.targetX;
+                chosen.y = chosen.targetY;
+                chosen.snapped = true;
+                chosen.snapFlash = 1.2;
+
+                const idx = this.pieces.indexOf(chosen);
+                if (idx > -1) {
+                    this.pieces.splice(idx, 1);
+                    this.pieces.unshift(chosen);
+                }
+
+                this.audio.playSnap(2);
+                this.updateHUD();
+                this.setComment('🪄', `Đã tự động ráp giúp bạn mảnh hàng ${chosen.r + 1}, cột ${chosen.c + 1}!`);
+
+                if (this.pieces.every(p => p.snapped)) {
+                    this.handlePuzzleComplete();
+                }
+            }
+
+            handlePuzzleComplete() {
+                this.isCompleted = true;
+                this.audio.playWin();
+
+                const timeStr = document.getElementById('timerText').textContent;
+                document.getElementById('winLevelStat').textContent = `${this.gridSize}×${this.gridSize} (${this.pieces.length})`;
+                document.getElementById('winTimeStat').textContent = timeStr;
+                document.getElementById('winHintStat').textContent = `${this.hintsUsed} lần`;
+
+                const praise = this.hintsUsed === 0
+                    ? 'Đỉnh cao! Bạn tự tay hoàn thành toàn bộ bức tranh mà không cần dùng gợi ý!'
+                    : `Chúc mừng bạn đã ghép hoàn chỉnh ${this.pieces.length} mảnh trong ${timeStr}!`;
+                document.getElementById('victoryCommentPraise').textContent = praise;
+                this.setComment('🏆', 'Hoàn thành xuất sắc! Hãy viết lời bình luận kỷ niệm và lưu ảnh về máy nhé!');
+
+                // Đồng bộ ô nhập bình luận với ghi chú hiện có
+                const commentInput = document.getElementById('playerCommentInput');
+                if (this.playerNote && !commentInput.value) {
+                    commentInput.value = this.playerNote;
+                }
+
+                setTimeout(() => {
+                    document.getElementById('victoryModal').classList.remove('hidden');
+                }, 480);
+            }
+
+            /**
+             * XUẤT & LƯU ẢNH THÀNH QUẢ CHẤT LƯỢNG CAO KÈM KHUNG & BÌNH LUẬN (.PNG)
+             */
+            exportResultImage() {
+                if (!this.sourceCanvas) return;
+
+                const inputVal = document.getElementById('playerCommentInput').value.trim();
+                const noteVal = document.getElementById('noteTextarea').value.trim();
+                const finalComment = inputVal || noteVal || this.playerNote || 'Hoàn thành thử thách Ghép Tranh Jigsaw! 🧩✨';
+                this.playerNote = finalComment;
+
+                const imgW = this.sourceCanvas.width;
+                const imgH = this.sourceCanvas.height;
+                const border = Math.round(Math.min(imgW, imgH) * 0.045);
+                const footerH = Math.round(Math.max(115, imgH * 0.17));
+
+                const outCanvas = document.createElement('canvas');
+                outCanvas.width = imgW + border * 2;
+                outCanvas.height = imgH + border * 2 + footerH;
+                const octx = outCanvas.getContext('2d');
+
+                // Màu khung theo Theme hiện tại
+                const themeId = document.documentElement.getAttribute('data-theme') || 'wood';
+                const framePalettes = {
+                    wood: { bg: '#fffaf3', accent: '#b45309', text: '#3d2516', sub: '#7f5539' },
+                    dark: { bg: '#131c2e', accent: '#38bdf8', text: '#f1f5f9', sub: '#94a3b8' },
+                    paper: { bg: '#ffffff', accent: '#2563eb', text: '#0f172a', sub: '#475569' },
+                    neon: { bg: '#0f0722', accent: '#ff2a85', text: '#f8fafc', sub: '#a78bfa' }
+                };
+                const pal = framePalettes[themeId] || framePalettes.wood;
+
+                // 1. Nền khung ảnh Polaroid nghệ thuật
+                octx.fillStyle = pal.bg;
+                octx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+
+                // 2. Vẽ bức ảnh gốc sắc nét
+                octx.drawImage(this.sourceCanvas, border, border, imgW, imgH);
+
+                // Viền mảnh quanh ảnh
+                octx.strokeStyle = pal.accent;
+                octx.lineWidth = Math.max(3, Math.round(border * 0.1));
+                octx.strokeRect(border, border, imgW, imgH);
+
+                // 3. In dòng Bình luận / Kỷ niệm của người chơi ở phần chân ảnh
+                const textStartY = border * 1.45 + imgH;
+                const fontSizeMain = Math.max(20, Math.round(imgW * 0.028));
+                const fontSizeSub = Math.max(15, Math.round(imgW * 0.019));
+
+                octx.fillStyle = pal.text;
+                octx.font = `700 ${fontSizeMain}px "Be Vietnam Pro", sans-serif`;
+                octx.textAlign = 'left';
+                octx.fillText(`“${finalComment}”`, border, textStartY + fontSizeMain * 0.8);
+
+                // Thông tin cấp độ & thời gian hoàn thành
+                const timeStr = document.getElementById('timerText').textContent;
+                const statusBadge = this.isCompleted ? `Hoàn thành trong ${timeStr}` : `Đang xếp (${timeStr})`;
+                octx.fillStyle = pal.sub;
+                octx.font = `600 ${fontSizeSub}px "Be Vietnam Pro", sans-serif`;
+                octx.fillText(
+                    `🧩 Cấp độ ${this.gridSize}×${this.gridSize} (${this.pieces.length} mảnh)  •  ⏱️ ${statusBadge}`,
+                    border,
+                    textStartY + fontSizeMain * 0.8 + fontSizeSub * 1.65
+                );
+
+                // Tải file PNG xuống máy
+                const link = document.createElement('a');
+                link.download = `ghep-tranh-jigsaw-${this.gridSize}x${this.gridSize}.png`;
+                link.href = outCanvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                this.showToast('Đã lưu ảnh thành quả kèm bình luận về máy!');
+            }
+
+            setComment(avatar, text) {
+                const box = document.getElementById('commentatorBox');
+                document.getElementById('commentAvatar').textContent = avatar;
+                document.getElementById('commentText').textContent = text;
+                box.classList.remove('comment-pop');
+                void box.offsetWidth;
+                box.classList.add('comment-pop');
+            }
+
+            /**
+             * GẮN SỰ KIỆN TƯƠNG TÁC KÉO THẢ MẢNH, ZOOM, NHẠC & MODAL
+             */
+            bindEvents() {
+                window.addEventListener('resize', () => this.resizeViewport());
+
+                // Chọn ảnh từ máy
+                const imgInput = document.getElementById('imageFileInput');
+                document.getElementById('btnSelectImage').addEventListener('click', () => imgInput.click());
+                document.getElementById('btnSampleModalUpload').addEventListener('click', () => imgInput.click());
+                imgInput.addEventListener('change', (e) => {
+                    if (e.target.files && e.target.files[0]) {
+                        this.handleImageUpload(e.target.files[0]);
+                        imgInput.value = '';
+                    }
+                });
+
+                // Kéo thả file ảnh trực tiếp vào bàn chơi
+                const appRoot = document.getElementById('appRoot');
+                appRoot.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    appRoot.classList.add('drop-active');
+                });
+                appRoot.addEventListener('dragleave', () => appRoot.classList.remove('drop-active'));
+                appRoot.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    appRoot.classList.remove('drop-active');
+                    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                        this.handleImageUpload(e.dataTransfer.files[0]);
+                    }
+                });
+
+                // Tranh mẫu
+                document.getElementById('btnOpenSamples').addEventListener('click', () => {
+                    document.getElementById('sampleModal').classList.remove('hidden');
+                });
+                document.getElementById('btnCloseSampleModal').addEventListener('click', () => {
+                    document.getElementById('sampleModal').classList.add('hidden');
+                });
+                document.querySelectorAll('.sample-item').forEach(btn => {
+                    btn.addEventListener('click', () => this.loadSample(btn.dataset.sample));
+                });
+
+                // Đổi cấp độ chia mảnh
+                document.getElementById('levelSelect').addEventListener('change', (e) => {
+                    this.gridSize = parseInt(e.target.value, 10) || 4;
+                    this.startNewPuzzle();
+                    this.setComment('🧩', `Đã chuyển sang cấp độ ${this.gridSize}×${this.gridSize} (${this.gridSize * this.gridSize} mảnh)! Chúc bạn chinh phục thành công!`);
+                });
+
+                // Đổi Theme
+                document.querySelectorAll('[data-theme-id]').forEach(btn => {
+                    btn.addEventListener('click', () => this.applyTheme(btn.dataset.themeId, true));
+                });
+
+                // Điều khiển Zoom
+                document.getElementById('btnZoomIn').addEventListener('click', () => this.stepZoom(0.25));
+                document.getElementById('btnZoomOut').addEventListener('click', () => this.stepZoom(-0.25));
+                document.getElementById('btnZoomReset').addEventListener('click', () => this.centerBoardCamera());
+
+                // Nút công cụ dưới đáy
+                document.getElementById('btnToggleGhost').addEventListener('click', () => {
+                    this.showGhostImage = !this.showGhostImage;
+                    this.showToast(this.showGhostImage ? 'Đã hiện bóng mờ ảnh mẫu' : 'Đã ẩn bóng mờ ảnh mẫu');
+                });
+
+                document.getElementById('btnHintPiece').addEventListener('click', () => this.useHintPiece());
+
+                document.getElementById('btnSortEdges').addEventListener('click', () => {
+                    this.scatterLoosePieces(true);
+                    this.setComment('📐', 'Đã gom các mảnh cạnh viền lên phía trên để bạn dựng khung trước!');
+                });
+
+                document.getElementById('btnScatterReset').addEventListener('click', () => {
+                    this.centerBoardCamera();
+                    this.scatterLoosePieces(false);
+                    this.showToast('Đã gom gọn lại các mảnh chưa ghép!');
+                });
+
+                document.getElementById('btnQuickSaveImage').addEventListener('click', () => this.exportResultImage());
+
+                // Popover Nhạc & Âm thanh từ máy
+                const audioPop = document.getElementById('audioPopover');
+                document.getElementById('btnAudioPanel').addEventListener('click', () => {
+                    audioPop.classList.toggle('hidden');
+                });
+                document.getElementById('btnCloseAudioPopover').addEventListener('click', () => {
+                    audioPop.classList.add('hidden');
+                });
+
+                const btnSfx = document.getElementById('btnToggleSfx');
+                btnSfx.addEventListener('click', () => {
+                    this.audio.sfxEnabled = !this.audio.sfxEnabled;
+                    btnSfx.textContent = this.audio.sfxEnabled ? 'Đang Bật' : 'Đang Tắt';
+                    btnSfx.className = this.audio.sfxEnabled
+                        ? 'px-3 py-1.5 rounded-lg text-xs font-bold theme-primary-cta'
+                        : 'px-3 py-1.5 rounded-lg text-xs font-bold theme-btn border';
+                    if (this.audio.sfxEnabled) this.audio.playPickup();
+                });
+
+                const btnMusic = document.getElementById('btnToggleMusic');
+                btnMusic.addEventListener('click', () => {
+                    const playing = this.audio.toggleMusic();
+                    btnMusic.textContent = playing ? '⏸️ Tạm dừng' : '▶️ Phát nhạc';
+                    document.getElementById('musicStatusIcon').textContent = playing ? '🎶' : '🎵';
+                });
+
+                document.getElementById('musicVolumeSlider').addEventListener('input', (e) => {
+                    this.audio.setVolume(parseFloat(e.target.value));
+                });
+
+                const audioInput = document.getElementById('audioFileInput');
+                document.getElementById('btnUploadMusic').addEventListener('click', () => audioInput.click());
+                audioInput.addEventListener('change', (e) => {
+                    if (e.target.files && e.target.files[0]) {
+                        const file = e.target.files[0];
+                        this.audio.loadCustomAudioFile(file);
+                        document.getElementById('currentTrackName').textContent = `🎵 ${file.name}`;
+                        btnMusic.textContent = '⏸️ Tạm dừng';
+                        document.getElementById('musicStatusIcon').textContent = '🎶';
+                        this.showToast(`Đang phát: ${file.name}`);
+                        audioInput.value = '';
+                    }
+                });
+
+                // Modal Ghi chú / Bình luận
+                document.getElementById('btnOpenNoteModal').addEventListener('click', () => {
+                    document.getElementById('noteTextarea').value = this.playerNote;
+                    document.getElementById('noteModal').classList.remove('hidden');
+                });
+                document.getElementById('btnCloseNoteModal').addEventListener('click', () => {
+                    document.getElementById('noteModal').classList.add('hidden');
+                });
+                document.getElementById('btnSaveNoteOnly').addEventListener('click', () => {
+                    this.playerNote = document.getElementById('noteTextarea').value.trim();
+                    document.getElementById('noteModal').classList.add('hidden');
+                    if (this.playerNote) {
+                        this.setComment('📝', `Ghi chú của bạn: "${this.playerNote}"`);
+                    }
+                });
+                document.getElementById('btnSaveNoteAndDownload').addEventListener('click', () => {
+                    this.playerNote = document.getElementById('noteTextarea').value.trim();
+                    document.getElementById('noteModal').classList.add('hidden');
+                    this.exportResultImage();
+                });
+
+                // Modal Chiến thắng
+                document.getElementById('btnSaveResultImage').addEventListener('click', () => this.exportResultImage());
+                document.getElementById('btnVictoryReplay').addEventListener('click', () => this.startNewPuzzle());
+                document.getElementById('btnVictoryClose').addEventListener('click', () => {
+                    document.getElementById('victoryModal').classList.add('hidden');
+                });
+                document.getElementById('btnVictoryNextLevel').addEventListener('click', () => {
+                    const levels = [3, 4, 6, 8, 10];
+                    const nextIdx = Math.min(levels.length - 1, levels.indexOf(this.gridSize) + 1);
+                    this.gridSize = levels[nextIdx];
+                    document.getElementById('levelSelect').value = String(this.gridSize);
+                    this.startNewPuzzle();
+                });
+
+                // =========================================================
+                // TƯƠNG TÁC POINTER TRÊN CANVAS (KÉO MẢNH, PAN BÀN, PINCH ZOOM)
+                // =========================================================
+                this.canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+                this.canvas.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    const rect = this.canvas.getBoundingClientRect();
+                    const sx = e.clientX - rect.left;
+                    const sy = e.clientY - rect.top;
+                    const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+                    this.zoomAtPoint(this.zoom * factor, sx, sy);
+                }, { passive: false });
+
+                this.canvas.addEventListener('pointerdown', (e) => {
+                    this.audio.initContext();
+                    const rect = this.canvas.getBoundingClientRect();
+                    const sx = e.clientX - rect.left;
+                    const sy = e.clientY - rect.top;
+
+                    this.pointers.set(e.pointerId, { x: sx, y: sy });
+                    try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+                    // 2 ngón tay -> Pinch Zoom
+                    if (this.pointers.size === 2) {
+                        const pts = Array.from(this.pointers.values());
+                        this.isPinching = true;
+                        this.draggedPiece = null;
+                        this.isPanningBoard = false;
+                        this.pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                        this.pinchStartZoom = this.zoom;
+                        return;
+                    }
+
+                    const worldPt = this.screenToWorld(sx, sy);
+
+                    // Tìm mảnh ghép chưa khóa ở lớp trên cùng trúng điểm chạm
+                    if (e.button === undefined || e.button === 0) {
+                        for (let i = this.pieces.length - 1; i >= 0; i--) {
+                            const p = this.pieces[i];
+                            if (p.snapped) continue;
+
+                            const hitMargin = Math.min(p.w, p.h) * 0.14;
+                            if (
+                                worldPt.x >= p.x - hitMargin &&
+                                worldPt.x <= p.x + p.w + hitMargin &&
+                                worldPt.y >= p.y - hitMargin &&
+                                worldPt.y <= p.y + p.h + hitMargin
+                            ) {
+                                this.draggedPiece = p;
+                                this.dragOffset = {
+                                    x: worldPt.x - p.x,
+                                    y: worldPt.y - p.y
+                                };
+
+                                // Đưa mảnh đang kéo lên trên cùng
+                                this.pieces.splice(i, 1);
+                                this.pieces.push(p);
+
+                                this.canvas.classList.add('is-dragging');
+                                this.audio.playPickup();
+                                return;
+                            }
+                        }
+                    }
+
+                    // Nếu chạm vào vùng trống -> Kéo di chuyển toàn bộ bàn chơi (Pan)
+                    this.isPanningBoard = true;
+                    this.panStartScreen = { x: sx, y: sy };
+                    this.panStartOffset = { x: this.panX, y: this.panY };
+                    this.canvas.classList.add('is-dragging');
+                });
+
+                this.canvas.addEventListener('pointermove', (e) => {
+                    if (!this.pointers.has(e.pointerId)) return;
+                    const rect = this.canvas.getBoundingClientRect();
+                    const sx = e.clientX - rect.left;
+                    const sy = e.clientY - rect.top;
+                    this.pointers.set(e.pointerId, { x: sx, y: sy });
+
+                    if (this.isPinching && this.pointers.size >= 2) {
+                        const pts = Array.from(this.pointers.values());
+                        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                        const midX = (pts[0].x + pts[1].x) * 0.5;
+                        const midY = (pts[0].y + pts[1].y) * 0.5;
+                        if (this.pinchStartDist > 10) {
+                            this.zoomAtPoint(this.pinchStartZoom * (dist / this.pinchStartDist), midX, midY);
+                        }
+                        return;
+                    }
+
+                    if (this.draggedPiece) {
+                        const worldPt = this.screenToWorld(sx, sy);
+                        this.draggedPiece.x = worldPt.x - this.dragOffset.x;
+                        this.draggedPiece.y = worldPt.y - this.dragOffset.y;
+                        return;
+                    }
+
+                    if (this.isPanningBoard) {
+                        this.panX = this.panStartOffset.x + (sx - this.panStartScreen.x);
+                        this.panY = this.panStartOffset.y + (sy - this.panStartScreen.y);
+                    }
+                });
+
+                const releasePointer = (e) => {
+                    this.pointers.delete(e.pointerId);
+                    this.canvas.classList.remove('is-dragging');
+
+                    if (this.isPinching) {
+                        if (this.pointers.size < 2) this.isPinching = false;
+                        return;
+                    }
+
+                    if (this.draggedPiece) {
+                        const snapped = this.trySnapPiece(this.draggedPiece);
+                        if (!snapped) {
+                            this.audio.playDrop();
+                        }
+                        this.draggedPiece = null;
+                    }
+
+                    this.isPanningBoard = false;
+                };
+
+                this.canvas.addEventListener('pointerup', releasePointer);
+                this.canvas.addEventListener('pointercancel', releasePointer);
+            }
+
+            /**
+             * VÒNG LẶP VẼ BÀN CHƠI & MẢNH GHÉP 60FPS
+             */
+            startRenderLoop() {
+                const render = () => {
+                    this.draw();
+                    requestAnimationFrame(render);
+                };
+                requestAnimationFrame(render);
+            }
+
+            draw() {
+                const ctx = this.ctx;
+                const dpr = window.devicePixelRatio || 1;
+                const w = this.viewW;
+                const h = this.viewH;
+
+                ctx.save();
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, w, h);
+
+                // Lấy biến màu từ Theme hiện tại
+                const styles = getComputedStyle(document.documentElement);
+                const gridColor = styles.getPropertyValue('--board-grid').trim() || 'rgba(0,0,0,0.08)';
+                const slotBg = styles.getPropertyValue('--slot-bg').trim() || 'rgba(255,255,255,0.4)';
+                const slotBorder = styles.getPropertyValue('--slot-border').trim() || 'rgba(0,0,0,0.3)';
+
+                // Áp dụng ma trận Camera Zoom & Pan
+                ctx.translate(this.panX, this.panY);
+                ctx.scale(this.zoom, this.zoom);
+
+                // 1. Vẽ lưới nền tinh tế của bàn xếp
+                const step = 40;
+                const startX = Math.floor((-this.panX / this.zoom) / step) * step - step;
+                const endX = startX + w / this.zoom + step * 3;
+                const startY = Math.floor((-this.panY / this.zoom) / step) * step - step;
+                const endY = startY + h / this.zoom + step * 3;
+
+                ctx.strokeStyle = gridColor;
+                ctx.lineWidth = 1 / this.zoom;
+                ctx.beginPath();
+                for (let gx = startX; gx <= endX; gx += step) {
+                    ctx.moveTo(gx, startY);
+                    ctx.lineTo(gx, endY);
+                }
+                for (let gy = startY; gy <= endY; gy += step) {
+                    ctx.moveTo(startX, gy);
+                    ctx.lineTo(endX, gy);
+                }
+                ctx.stroke();
+
+                // 2. Vẽ Khung Ghép Trung Tâm (Nơi đặt tranh hoàn chỉnh)
+                ctx.save();
+                ctx.fillStyle = slotBg;
+                ctx.fillRect(0, 0, this.boardW, this.boardH);
+
+                // Bóng mờ ảnh mẫu để người chơi dễ căn chỉnh
+                if (this.showGhostImage && this.sourceCanvas) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.22;
+                    ctx.drawImage(this.sourceCanvas, 0, 0, this.boardW, this.boardH);
+                    ctx.restore();
+                }
+
+                // Viền khung ghép & lưới chia ô mờ
+                ctx.strokeStyle = slotBorder;
+                ctx.lineWidth = 2.5 / this.zoom;
+                ctx.strokeRect(0, 0, this.boardW, this.boardH);
+
+                if (!this.isCompleted) {
+                    ctx.lineWidth = 1 / this.zoom;
+                    ctx.setLineDash([4, 4]);
+                    const cw = this.boardW / this.gridSize;
+                    const ch = this.boardH / this.gridSize;
+                    ctx.beginPath();
+                    for (let i = 1; i < this.gridSize; i++) {
+                        ctx.moveTo(i * cw, 0);
+                        ctx.lineTo(i * cw, this.boardH);
+                        ctx.moveTo(0, i * ch);
+                        ctx.lineTo(this.boardW, i * ch);
+                    }
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+                ctx.restore();
+
+                // 3. Vẽ toàn bộ các mảnh ghép Jigsaw
+                for (const p of this.pieces) {
+                    const isDragging = this.draggedPiece === p;
+                    ctx.save();
+
+                    if (!p.snapped) {
+                        // Đổ bóng 3D nổi bật cho mảnh rời / mảnh đang cầm trên tay
+                        ctx.shadowColor = isDragging ? 'rgba(0, 0, 0, 0.52)' : 'rgba(0, 0, 0, 0.28)';
+                        ctx.shadowBlur = isDragging ? 18 : 7;
+                        ctx.shadowOffsetX = isDragging ? 6 : 2;
+                        ctx.shadowOffsetY = isDragging ? 10 : 4;
+                    }
+
+                    const liftScale = isDragging ? 1.04 : 1.0;
+                    if (isDragging) {
+                        const cx = p.x + p.w * 0.5;
+                        const cy = p.y + p.h * 0.5;
+                        ctx.translate(cx, cy);
+                        ctx.scale(liftScale, liftScale);
+                        ctx.translate(-cx, -cy);
+                    }
+
+                    ctx.drawImage(p.sprite, p.x - p.pad, p.y - p.pad);
+
+                    // Hiệu ứng lóe sáng vàng ngọc khi mảnh vừa hút khớp vào vị trí
+                    if (p.snapFlash > 0) {
+                        ctx.fillStyle = `rgba(250, 204, 21, ${p.snapFlash * 0.45})`;
+                        ctx.fillRect(p.x, p.y, p.w, p.h);
+                        p.snapFlash = Math.max(0, p.snapFlash - 0.035);
+                    }
+
+                    ctx.restore();
+                }
+
+                // 4. Khi hoàn thành toàn bộ, vẽ thêm viền ánh kim lung linh quanh tranh
+                if (this.isCompleted) {
+                    ctx.save();
+                    ctx.strokeStyle = '#facc15';
+                    ctx.lineWidth = 4 / this.zoom;
+                    ctx.shadowColor = 'rgba(250, 204, 21, 0.8)';
+                    ctx.shadowBlur = 16;
+                    ctx.strokeRect(0, 0, this.boardW, this.boardH);
+                    ctx.restore();
+                }
+
+                ctx.restore();
+            }
+
+            showToast(msg) {
+                const toast = document.getElementById('toastMessage');
+                toast.textContent = msg;
+                toast.classList.remove('opacity-0');
+                if (this.toastTimer) clearTimeout(this.toastTimer);
+                this.toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2200);
+            }
+        }
+
+        window.onload = function () {
+            window.jigsawGame = new JigsawPuzzleGame();
+        };
+    </script>
+</body>
+</html>
