@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chuyến Tàu Thiên Hà: Hành Trình Qua Hệ Mặt Trời</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & BASE RESET (100% OFFLINE PURE CSS)
+       ===================================================================== */
+    :root {
+      --bg-deep: #070b18;
+      --bg-mid: #101933;
+      --card-bg: rgba(14, 22, 46, 0.82);
+      --dock-bg: rgba(7, 11, 24, 0.9);
+      --gold: #f5c869;
+      --gold-soft: #ffe4a3;
+      --gold-glow: rgba(245, 200, 105, 0.35);
+      --text-main: #edf1f9;
+      --text-muted: #a3b0cb;
+      --border-gold: rgba(245, 200, 105, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --danger: #f87171;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(84, 62, 175, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(245, 200, 105, 0.12) 0%, transparent 42%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 50%, var(--bg-deep) 100%);
+      line-height: 1.65;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(245, 200, 105, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold);
+    }
+
+    /* =====================================================================
+       2. ANIMATED STARFIELD CANVAS
+       ===================================================================== */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =====================================================================
+       3. FIXED HEADER NAVIGATION & SCROLL PROGRESS BAR
+       ===================================================================== */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--dock-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(245, 200, 105, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .brand-title {
+      display: none;
+      font-family: var(--font-serif);
+    }
+    @media (min-width: 520px) {
+      .brand-title {
+        display: inline;
+      }
+    }
+
+    .chapter-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+      flex: 1;
+      justify-content: flex-start;
+    }
+    .chapter-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ch-pill {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .ch-pill:hover {
+      color: var(--gold);
+      border-color: var(--border-gold);
+    }
+    .ch-pill.active {
+      background: var(--gold);
+      color: var(--bg-deep);
+      box-shadow: 0 0 12px var(--gold-glow);
+      font-weight: 800;
+    }
+
+    .info-btn {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: rgba(245, 200, 105, 0.14);
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .info-btn:hover {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d89b32, var(--gold), var(--gold-soft));
+      box-shadow: 0 0 8px var(--gold-glow);
+      transition: width 0.08s linear;
+    }
+
+    /* =====================================================================
+       4. MAIN CONTENT & HERO SECTION
+       ===================================================================== */
+    main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 78px 14px 128px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 12px 44px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(245, 200, 105, 0.1);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 6.2vw, 2.75rem);
+      color: #ffffff;
+      line-height: 1.24;
+      margin-bottom: 14px;
+      text-shadow: 0 0 22px rgba(245, 200, 105, 0.3);
+    }
+    .hero h1 span {
+      color: var(--gold);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--gold-soft);
+      background: rgba(245, 200, 105, 0.08);
+      border: 1px solid var(--border-gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-secondary, .btn-danger {
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f5c869, #d89b32);
+      color: #070b18;
+      border: none;
+      box-shadow: 0 6px 20px rgba(245, 200, 105, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(245, 200, 105, 0.42);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+    }
+    .btn-secondary:hover {
+      background: rgba(245, 200, 105, 0.14);
+    }
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.38);
+    }
+    .btn-danger:hover {
+      background: rgba(248, 113, 113, 0.22);
+    }
+
+    /* =====================================================================
+       5. CHAPTER CARDS & PERSISTENT INDEXEDDB IMAGE FRAME
+       ===================================================================== */
+    .chapters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .chapter-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+      scroll-margin-top: 66px;
+      opacity: 0.45;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .chapter-card.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .img-frame {
+      position: relative;
+      width: 100%;
+      background: #050914;
+      border-bottom: 1px solid var(--border-subtle);
+      aspect-ratio: 3 / 4;
+      max-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .img-frame img.loaded {
+      display: block;
+    }
+
+    .img-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(7, 11, 24, 0.78);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+
+    .replace-img-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(7, 11, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      display: none;
+      transition: all 0.18s ease;
+    }
+    .replace-img-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .replace-img-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .img-placeholder {
+      position: absolute;
+      inset: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      background: radial-gradient(circle at center, rgba(245, 200, 105, 0.12) 0%, rgba(7, 11, 24, 0.96) 72%);
+    }
+    .img-placeholder.hidden {
+      display: none;
+    }
+    .ph-icon {
+      font-size: 2.2rem;
+      color: var(--gold);
+    }
+    .ph-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+    .ph-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-width: 280px;
+    }
+    .choose-img-btn {
+      margin-top: 4px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold);
+      background: rgba(245, 200, 105, 0.16);
+      color: var(--gold);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .choose-img-btn:hover {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    .card-body {
+      padding: 20px 20px 24px;
+    }
+    .card-body h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 3.8vw, 1.55rem);
+      color: var(--gold);
+      margin-bottom: 10px;
+      line-height: 1.32;
+    }
+    .card-body p {
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.72;
+    }
+
+    /* Footer */
+    .story-footer {
+      margin-top: 44px;
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+    }
+    .story-footer h3 {
+      font-family: var(--font-serif);
+      color: var(--gold);
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+    .story-footer p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    /* =====================================================================
+       6. FLOATING BOTTOM CONTROL DOCK
+       ===================================================================== */
+    .bottom-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      width: calc(100% - 16px);
+      max-width: 680px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 7px 9px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dock-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dock-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .dock-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .dock-btn.active {
+      background: var(--gold);
+      color: var(--bg-deep);
+      border-color: var(--gold);
+    }
+
+    .speed-group {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .speed-btn.active {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    /* =====================================================================
+       7. SOUND MIXER PANEL & AUTHOR / IMAGE MANAGER MODAL
+       ===================================================================== */
+    .mixer-panel {
+      position: fixed;
+      bottom: 74px;
+      right: 12px;
+      z-index: 50;
+      width: 290px;
+      max-width: calc(100vw - 24px);
+      background: rgba(10, 16, 34, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8);
+      display: none;
+    }
+    .mixer-panel.open {
+      display: block;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .close-btn:hover {
+      color: #fff;
+    }
+
+    .slider-row {
+      margin-bottom: 14px;
+    }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+    .slider-label span:last-child {
+      color: var(--gold);
+      font-family: monospace;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      box-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    .whistle-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), #d89b32);
+      color: var(--bg-deep);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* Author Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(4, 7, 16, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #0c142c;
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+    .portrait-wrap {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 18px var(--gold-glow);
+      overflow: hidden;
+      background: rgba(245, 200, 105, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .modal-box h3 {
+      font-family: var(--font-serif);
+      color: var(--gold);
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+    }
+    .modal-box p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .modal-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 16px 0;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Custom Confirm Dialog (never uses alert/confirm) */
+    .confirm-text {
+      color: var(--text-main);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 62px;
+      right: 12px;
+      z-index: 70;
+      background: rgba(10, 16, 34, 0.95);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Starfield Background -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Fixed Header Navigation -->
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand" title="Về đầu trang">
+        <span class="brand-dot">✦</span>
+        <span class="brand-title">Chuyến Tàu Thiên Hà</span>
+      </a>
+
+      <div id="chapter-pills" class="chapter-pills" aria-label="Chọn chương 1 đến 12"></div>
+
+      <button id="open-author-btn" class="info-btn" title="Tác giả & Quản lý ảnh" aria-label="Tác giả và Quản lý ảnh">i</button>
+    </div>
+    <div class="progress-track">
+      <div id="progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Main Story Container -->
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-badge">✦ 12 Chương • Lưu ảnh vĩnh viễn Offline (IndexedDB) ✦</div>
+      <h1>
+        Chuyến Tàu Thiên Hà:
+        <span>Hành Trình Qua Hệ Mặt Trời</span>
+      </h1>
+      <p>
+        Cùng Tàu trưởng <strong>Dagdam</strong>, cô gái <strong>Astraea</strong> và chú robot nhỏ băng qua 8 hành tinh rực rỡ trong Hệ Mặt Trời và thưởng trà giữa dải Ngân Hà.
+      </p>
+      <div id="hero-saved-count" class="hero-status">💾 Đang kiểm tra kho ảnh offline...</div>
+      <div class="hero-actions">
+        <a href="#part-1" class="btn-primary">Bắt đầu hành trình ▼</a>
+        <button id="hero-audio-btn" class="btn-secondary">🔊 Bật âm thanh</button>
+      </div>
+    </section>
+
+    <div id="chapters-container" class="chapters-list"></div>
+
+    <footer class="story-footer">
+      <h3>✦ Hết Chặng Hệ Mặt Trời ✦</h3>
+      <p>Con tàu thiên hà vẫn tiếp tục lăn bánh vào những miền sao vô tận.</p>
+      <button id="footer-top-btn" class="btn-secondary">▲ Trở về Ga Tàu Tinh Tú</button>
+    </footer>
+  </main>
+
+  <!-- Floating Bottom Control Bar -->
+  <div class="bottom-dock" role="toolbar" aria-label="Điều khiển hành trình">
+    <div class="dock-group">
+      <button id="btn-prev" class="dock-btn" title="Phần trước">▲</button>
+      <button id="btn-next" class="dock-btn" title="Phần tiếp theo">▼</button>
+    </div>
+
+    <div class="dock-group">
+      <button id="btn-auto" class="dock-btn" title="Tự động cuộn">▶</button>
+      <div class="speed-group">
+        <button class="speed-btn" data-speed="0.5">x0.5</button>
+        <button class="speed-btn active" data-speed="1">x1</button>
+        <button class="speed-btn" data-speed="2">x2</button>
+      </div>
+    </div>
+
+    <div class="dock-group">
+      <button id="btn-mute" class="dock-btn" title="Bật/Tắt âm thanh">🔇</button>
+      <button id="btn-mixer" class="dock-btn" title="Bộ trộn âm thanh">🎚️</button>
+      <button id="btn-fs" class="dock-btn" title="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+
+  <!-- Sound Mixer Panel -->
+  <div id="mixer-panel" class="mixer-panel">
+    <div class="panel-header">
+      <span>🎚️ Âm Thanh Vũ Trụ & Tàu Lửa</span>
+      <button id="close-mixer-btn" class="close-btn" aria-label="Đóng">✕</button>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-label">
+        <span>🌌 Âm thanh vũ trụ (Space Drone)</span>
+        <span id="val-space">60%</span>
+      </div>
+      <input id="vol-space" type="range" min="0" max="100" value="60" />
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-label">
+        <span>🌬️ Tiếng gió (Cosmic Wind)</span>
+        <span id="val-wind">45%</span>
+      </div>
+      <input id="vol-wind" type="range" min="0" max="100" value="45" />
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-label">
+        <span>🚂 Tiếng xe lửa chạy (Train Chug)</span>
+        <span id="val-train">55%</span>
+      </div>
+      <input id="vol-train" type="range" min="0" max="100" value="55" />
+    </div>
+
+    <button id="whistle-btn" class="whistle-btn">🎺 Kéo còi tàu</button>
+  </div>
+
+  <!-- Author & Image Management Modal -->
+  <div id="author-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="author-title">
+    <div class="modal-box">
+      <div class="portrait-wrap">
+        <span id="portrait-placeholder">✦</span>
+        <img id="portrait-img" alt="Ảnh chân dung tác giả" />
+      </div>
+      <h3 id="author-title">Dagdam & Astraea – Chuyến Tàu Thiên Hà</h3>
+      <p>
+        12 bức tranh bạn chọn sẽ được lưu vĩnh viễn trong bộ nhớ <strong>IndexedDB</strong> trên trình duyệt này. Tắt app hoặc tải lại trang vẫn giữ nguyên hình ảnh.
+      </p>
+      <div class="modal-actions">
+        <button id="change-portrait-btn" class="btn-primary">Đổi ảnh chân dung</button>
+        <button id="close-author-btn" class="btn-secondary">Đóng</button>
+      </div>
+      <div class="modal-divider"></div>
+      <div class="modal-actions">
+        <button id="ask-clear-db-btn" class="btn-danger">🗑️ Xóa toàn bộ ảnh đã lưu</button>
+      </div>
+      <input id="portrait-file-input" type="file" accept="image/*" style="display:none;" />
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal for Clearing IndexedDB -->
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Xác nhận xóa kho ảnh</h3>
+      <p class="confirm-text">Bạn có chắc muốn xóa toàn bộ ảnh 12 chương đã lưu trong IndexedDB không?</p>
+      <div class="modal-actions">
+        <button id="confirm-clear-yes" class="btn-danger">Xóa toàn bộ</button>
+        <button id="confirm-clear-no" class="btn-secondary">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for chapter images -->
+  <input id="chapter-file-input" type="file" accept="image/*" style="display:none;" />
+
+  <!-- Toast Notification -->
+  <div id="toast"></div>
+
+  <script>
+    // =====================================================================
+    // 1. EXACT 12 CHAPTERS DATA
+    // =====================================================================
+    const CHAPTERS = [
+      {
+        id: 1,
+        planet: 'Ga Tàu Tinh Tú',
+        title: 'Phần 1: Khởi hành từ Ga Tàu Tinh Tú',
+        text: 'Tại sân ga lơ lửng giữa biển sao ngút ngàn, Tàu trưởng Dagdam trong bộ đồng phục nghiêm trang, vui vẻ kéo còi tàu báo hiệu giờ khởi hành. Astraea rạng rỡ vẫy tay chào tạm biệt từ ô cửa sổ, cùng chú robot nhỏ chuẩn bị cho chuyến phiêu lưu không tưởng. Con tàu hơi nước thiên hà rít lên, nhả khói vàng lấp lánh và lăn bánh trên những đường ray ánh sáng.'
+      },
+      {
+        id: 2,
+        planet: 'Mặt Trời',
+        title: 'Phần 2: Chinh phục Mặt Trời rực rỡ',
+        text: 'Con tàu tiến gần đến trung tâm của Hệ Mặt Trời. Quả cầu lửa khổng lồ rực cháy với những quầng lửa cuộn xoáy tráng lệ. Dagdam giữ chắc tay lái, đưa tàu lướt qua luồng nhiệt lượng ấm áp, trong khi những toa tàu chở đầy tinh tú lấp lánh phản chiếu ánh hào quang vàng rực của Thái Dương.'
+      },
+      {
+        id: 3,
+        planet: 'Sao Thủy',
+        title: 'Phần 3: Vượt qua Sao Thủy – Hành tinh đá bạc',
+        text: 'Rời khỏi Mặt Trời, tàu rẽ lối qua Sao Thủy (Mercury) – hành tinh nhỏ bé mang bề mặt sần sùi đầy hố va chạm lấp lánh dưới ánh nắng rạng ngời. Từ buồng lái, hai người kinh ngạc ngắm nhìn hành tinh gần Mặt Trời nhất trôi qua êm đềm trong không gian tĩnh lặng.'
+      },
+      {
+        id: 4,
+        planet: 'Sao Kim',
+        title: 'Phần 4: Xuyên qua làn sương vàng Sao Kim',
+        text: 'Con tàu bay xuyên qua bầu khí quyển dày đặc, rực sắc hổ phách và vàng đồng của Sao Kim (Venus). Những đám mây cuồn cuộn như biển sương mù phát sáng bao bọc lấy đoàn tàu, tạo nên một khung cảnh lung linh, kỳ ảo như trong giấc mơ.'
+      },
+      {
+        id: 5,
+        planet: 'Trái Đất',
+        title: 'Phần 5: Ngắm nhìn Trái Đất – Viên ngọc xanh hiền hòa',
+        text: 'Toa đầu máy lướt chậm trên đường ray ánh sáng phía trên Trái Đất. Từ ban công buồng lái, Dagdam chỉ tay hướng về hành tinh mẹ màu xanh lam rực rỡ với những dải mây trắng bồng bềnh và lục địa quen thuộc. Astraea tựa người ngắm nhìn đầy xúc động, thầm cảm ơn vì được cùng nhau chia sẻ khoảnh khắc kỳ diệu này.'
+      },
+      {
+        id: 6,
+        planet: 'Sao Hỏa',
+        title: 'Phần 6: Sao Hỏa đỏ và Vành đai Tiểu hành tinh',
+        text: 'Tàu đi vào không gian của Sao Hỏa (Mars) với bề mặt đỏ rực hoang sơ. Con tàu lướt khéo léo qua vành đai tiểu hành tinh – những tảng đá vũ trụ trôi nổi như những hòn ngọc thô phản chiếu ánh sáng từ đèn pha tàu, mang lại cảm giác phiêu lưu đầy phấn khích.'
+      },
+      {
+        id: 7,
+        planet: 'Sao Mộc',
+        title: 'Phần 7: Sao Mộc vĩ đại và Cơn bão vĩnh cửu',
+        text: 'Gã khổng lồ khí Sao Mộc (Jupiter) hiện ra sừng sững với những đường vân sọc khổng lồ và Vết Đỏ Lớn cuộn xoáy. Đứng trên ban công đầu máy, Dagdam, Astraea và chú robot ngước nhìn trong sự choáng ngợp trước quy mô vĩ đại của tự nhiên vũ trụ.'
+      },
+      {
+        id: 8,
+        planet: 'Sao Thổ',
+        title: 'Phần 8: Lướt trên Vành đai Sao Thổ',
+        text: 'Đoàn tàu lướt song song dọc theo vành đai băng đá lấp lánh của Sao Thổ (Saturn). Astraea thích thú nghiêng người vẫy tay và ngắm nhìn hàng triệu mảnh bụi băng lấp lánh như bụi kim cương bay lượn bên ngoài, trong khi Dagdam nở nụ cười ấm áp ngắm nhìn niềm vui của cô.'
+      },
+      {
+        id: 9,
+        planet: 'Sao Thiên Vương',
+        title: 'Phần 9: Miền lạnh giá của Sao Thiên Vương',
+        text: 'Tiến vào vùng lạnh giá bên ngoài, tàu lướt qua Sao Thiên Vương (Uranus) mang sắc xanh ngọc bích băng giá cùng vành đai mỏng manh nghiêng nghiêng đặc trưng. Trong buồng lái ấm áp ngập ánh đèn dầu, Dagdam cùng Astraea thư thái ngắm nhìn thế giới băng thanh khiết bên ngoài.'
+      },
+      {
+        id: 10,
+        planet: 'Sao Hải Vương',
+        title: 'Phần 10: Sao Hải Vương nơi rìa Hệ Mặt Trời',
+        text: 'Chạm đến Sao Hải Vương (Neptune) – hành tinh xanh thẳm huyền bí nơi biên cương của Hệ Mặt Trời, với những cơn bão mây trắng vắt ngang nền xanh thẳm. Chiếc tàu thiên hà dường như đang lướt trên một đại dương sao vô tận, rực rỡ và lãng mạn.'
+      },
+      {
+        id: 11,
+        planet: 'Bữa Tiệc Trà',
+        title: 'Phần 11: Bữa tiệc trà giữa muôn vì tinh tú',
+        text: 'Sau hành trình dài qua các hành tinh, Dagdam giao lái cho hệ thống tự động và cùng Astraea ngồi lại trong toa trà ấm cúng với vòm kính nhìn ra vũ trụ. Chàng tàu trưởng nhẹ nhàng rót trà nóng, Astraea mỉm cười đón lấy tách trà thơm, cùng thưởng thức bánh ngọt và trò chuyện dưới bầu trời ngập tràn dải Ngân Hà.'
+      },
+      {
+        id: 12,
+        planet: 'Thiên Hà Vô Tận',
+        title: 'Phần 12: Hành trình vô tận vào Thiên Hà',
+        text: 'Kết thúc chặng đường Hệ Mặt Trời, hai người bước ra đầu tàu, ngắm nhìn vũ trụ rộng lớn phía trước. Con tàu thiên hà chở đầy những ngôi sao lấp lánh tiếp tục lướt xa vào dải Ngân Hà sâu thẳm, vẫy chào những vùng đất mới trên con đường ray ánh sáng vô tận.'
+      }
+    ];
+
+    // Toast notification helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    // =====================================================================
+    // 2. PERSISTENT INDEXEDDB IMAGE STORAGE ("ChuyenTauThienHaDB" / "images")
+    // =====================================================================
+    const DB_NAME = 'ChuyenTauThienHaDB';
+    const STORE_NAME = 'images';
+    let dbInstance = null;
+    const savedChapterSet = new Set();
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = (e) => {
+          dbInstance = e.target.result;
+          resolve(dbInstance);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveImageToDB(key, dataUrl) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(dataUrl, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getImageFromDB(key) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function clearAllImagesFromDB() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function updateSavedCounter() {
+      const el = document.getElementById('hero-saved-count');
+      if (el) {
+        el.textContent = `💾 Đã lưu vĩnh viễn: ${savedChapterSet.size}/12 ảnh trên máy`;
+      }
+    }
+
+    function displayChapterImage(chapterId, dataUrl) {
+      const img = document.getElementById(`img-ch-${chapterId}`);
+      const ph = document.getElementById(`ph-ch-${chapterId}`);
+      const replaceBtn = document.getElementById(`replace-ch-${chapterId}`);
+      if (!img || !ph || !replaceBtn) return;
+
+      img.src = dataUrl;
+      img.classList.add('loaded');
+      ph.classList.add('hidden');
+      replaceBtn.classList.add('visible');
+      savedChapterSet.add(chapterId);
+      updateSavedCounter();
+    }
+
+    function resetChapterImageUI(chapterId) {
+      const img = document.getElementById(`img-ch-${chapterId}`);
+      const ph = document.getElementById(`ph-ch-${chapterId}`);
+      const replaceBtn = document.getElementById(`replace-ch-${chapterId}`);
+      if (!img || !ph || !replaceBtn) return;
+
+      img.removeAttribute('src');
+      img.classList.remove('loaded');
+      ph.classList.remove('hidden');
+      replaceBtn.classList.remove('visible');
+      savedChapterSet.delete(chapterId);
+      updateSavedCounter();
+    }
+
+    async function loadAllSavedChapterImages() {
+      try {
+        for (const ch of CHAPTERS) {
+          const savedData = await getImageFromDB(`chapter_${ch.id}`);
+          if (savedData) {
+            displayChapterImage(ch.id, savedData);
+          }
+        }
+        updateSavedCounter();
+      } catch (err) {
+        console.error('Lỗi đọc IndexedDB:', err);
+        updateSavedCounter();
+      }
+    }
+
+    // =====================================================================
+    // 3. RENDER CHAPTER PILLS & CARDS
+    // =====================================================================
+    const pillsEl = document.getElementById('chapter-pills');
+    const chaptersEl = document.getElementById('chapters-container');
+    const chapterFileInput = document.getElementById('chapter-file-input');
+    let activePickChapterId = null;
+
+    function triggerPickForChapter(chapterId) {
+      activePickChapterId = chapterId;
+      chapterFileInput.value = '';
+      chapterFileInput.click();
+    }
+
+    CHAPTERS.forEach((ch) => {
+      // Top Nav Pill
+      const pill = document.createElement('a');
+      pill.href = `#part-${ch.id}`;
+      pill.className = 'ch-pill';
+      pill.dataset.id = ch.id;
+      pill.textContent = ch.id;
+      pill.title = ch.title;
+      pillsEl.appendChild(pill);
+
+      // Chapter Card
+      const card = document.createElement('article');
+      card.id = `part-${ch.id}`;
+      card.className = 'chapter-card';
+      card.innerHTML = `
+        <div class="img-frame">
+          <span class="img-badge">${ch.id}/12 • ${ch.planet}</span>
+          <button type="button" id="replace-ch-${ch.id}" class="replace-img-btn" data-ch="${ch.id}">
+            🔄 Đổi ảnh
+          </button>
+          <img id="img-ch-${ch.id}" alt="${ch.title}" />
+          <div id="ph-ch-${ch.id}" class="img-placeholder">
+            <div class="ph-icon">✦</div>
+            <div class="ph-title">${ch.planet}</div>
+            <div class="ph-hint">Chưa có ảnh được lưu cho phần này. Chọn 1 lần sẽ lưu vĩnh viễn vào máy.</div>
+            <button type="button" class="choose-img-btn" data-ch="${ch.id}">
+              📁 Chọn ảnh Phần ${ch.id}
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>${ch.title}</h2>
+          <p>${ch.text}</p>
+        </div>
+      `;
+      chaptersEl.appendChild(card);
+
+      card.querySelector('.choose-img-btn').addEventListener('click', () => triggerPickForChapter(ch.id));
+      card.querySelector('.replace-img-btn').addEventListener('click', () => triggerPickForChapter(ch.id));
+    });
+
+    // Save selected image permanently into IndexedDB as DataURL
+    chapterFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || activePickChapterId === null) return;
+
+      const targetId = activePickChapterId;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const dataUrl = reader.result;
+        try {
+          await saveImageToDB(`chapter_${targetId}`, dataUrl);
+          displayChapterImage(targetId, dataUrl);
+          showToast(`Đã lưu vĩnh viễn ảnh Phần ${targetId}!`);
+        } catch (err) {
+          console.error('Lỗi lưu IndexedDB:', err);
+          displayChapterImage(targetId, dataUrl);
+          showToast(`Đã hiển thị ảnh Phần ${targetId} (không thể ghi DB)`);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // =====================================================================
+    // 4. STARFIELD CANVAS ANIMATION
+    // =====================================================================
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeStarfield() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(170, Math.floor((canvas.width * canvas.height) / 7800));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5 + 0.3,
+        a: Math.random(),
+        da: (Math.random() * 0.015 + 0.004) * (Math.random() > 0.5 ? 1 : -1),
+        vy: Math.random() * 0.14 + 0.04,
+        color: Math.random() > 0.78 ? '#f5c869' : '#edf1f9'
+      }));
+    }
+
+    function drawStarfield() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        s.a += s.da;
+        if (s.a <= 0.15 || s.a >= 1) s.da *= -1;
+        s.y -= s.vy;
+        if (s.y < -4) {
+          s.y = canvas.height + 4;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = s.a;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(drawStarfield);
+    }
+
+    window.addEventListener('resize', resizeStarfield);
+    window.addEventListener('load', () => {
+      resizeStarfield();
+      drawStarfield();
+      loadAllSavedChapterImages();
+    });
+
+    // =====================================================================
+    // 5. SCROLL PROGRESS & ACTIVE CHAPTER HIGHLIGHTING
+    // =====================================================================
+    const progressBar = document.getElementById('progress-bar');
+    const allPills = Array.from(document.querySelectorAll('.ch-pill'));
+    const allCards = Array.from(document.querySelectorAll('.chapter-card'));
+
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          const id = entry.target.id.replace('part-', '');
+          allPills.forEach((p) => p.classList.toggle('active', p.dataset.id === id));
+        }
+      });
+    }, { threshold: 0.2 });
+
+    allCards.forEach((c) => observer.observe(c));
+
+    function getCurrentChapterIndex() {
+      let bestIdx = 0;
+      let minDist = Infinity;
+      allCards.forEach((card, i) => {
+        const dist = Math.abs(card.getBoundingClientRect().top - 72);
+        if (dist < minDist) {
+          minDist = dist;
+          bestIdx = i;
+        }
+      });
+      return bestIdx;
+    }
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      const idx = getCurrentChapterIndex();
+      if (idx > 0) allCards[idx - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      const idx = getCurrentChapterIndex();
+      if (idx < allCards.length - 1) allCards[idx + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('footer-top-btn').addEventListener('click', () => {
+      stopAutoScroll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // =====================================================================
+    // 6. AUTO-SCROLL ENGINE (x0.5 / x1 / x2)
+    // =====================================================================
+    let autoScrolling = false;
+    let scrollSpeed = 1;
+    let lastTime = null;
+    let scrollRaf = null;
+
+    const btnAuto = document.getElementById('btn-auto');
+    const speedButtons = Array.from(document.querySelectorAll('.speed-btn'));
+
+    function tickAutoScroll(ts) {
+      if (!autoScrolling) return;
+      if (lastTime !== null) {
+        const dt = (ts - lastTime) / 1000;
+        window.scrollBy(0, 88 * scrollSpeed * dt);
+      }
+      lastTime = ts;
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        stopAutoScroll();
+        showToast('Đã đến cuối hành trình! ✦');
+        return;
+      }
+      scrollRaf = requestAnimationFrame(tickAutoScroll);
+    }
+
+    function startAutoScroll() {
+      autoScrolling = true;
+      lastTime = null;
+      btnAuto.textContent = '❚❚';
+      btnAuto.classList.add('active');
+      scrollRaf = requestAnimationFrame(tickAutoScroll);
+      showToast(`Tự cuộn: x${scrollSpeed}`);
+    }
+
+    function stopAutoScroll() {
+      autoScrolling = false;
+      lastTime = null;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      btnAuto.textContent = '▶';
+      btnAuto.classList.remove('active');
+    }
+
+    btnAuto.addEventListener('click', () => {
+      if (autoScrolling) stopAutoScroll();
+      else startAutoScroll();
+    });
+
+    speedButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        scrollSpeed = parseFloat(btn.dataset.speed);
+        speedButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        restartChugInterval();
+        showToast(`Tốc độ: x${scrollSpeed}`);
+      });
+    });
+
+    // =====================================================================
+    // 7. FULLSCREEN TOGGLE
+    // =====================================================================
+    document.getElementById('btn-fs').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast('Trình duyệt không hỗ trợ toàn màn hình');
+        });
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // =====================================================================
+    // 8. AUTHOR MODAL, PORTRAIT (localStorage) & CLEAR INDEXEDDB CONFIRM
+    // =====================================================================
+    const authorModal = document.getElementById('author-modal');
+    const confirmModal = document.getElementById('confirm-modal');
+    const portraitImg = document.getElementById('portrait-img');
+    const portraitPlaceholder = document.getElementById('portrait-placeholder');
+    const portraitFileInput = document.getElementById('portrait-file-input');
+    const PORTRAIT_KEY = 'chuyen_tau_thien_ha_portrait';
+
+    try {
+      const savedPortrait = localStorage.getItem(PORTRAIT_KEY);
+      if (savedPortrait) {
+        portraitImg.src = savedPortrait;
+        portraitImg.style.display = 'block';
+        portraitPlaceholder.style.display = 'none';
+      }
+    } catch (e) {}
+
+    document.getElementById('open-author-btn').addEventListener('click', () => authorModal.classList.add('open'));
+    document.getElementById('close-author-btn').addEventListener('click', () => authorModal.classList.remove('open'));
+    authorModal.addEventListener('click', (e) => {
+      if (e.target === authorModal) authorModal.classList.remove('open');
+    });
+
+    document.getElementById('change-portrait-btn').addEventListener('click', () => {
+      portraitFileInput.value = '';
+      portraitFileInput.click();
+    });
+    portraitFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        portraitImg.src = reader.result;
+        portraitImg.style.display = 'block';
+        portraitPlaceholder.style.display = 'none';
+        try {
+          localStorage.setItem(PORTRAIT_KEY, reader.result);
+          showToast('Đã lưu ảnh chân dung!');
+        } catch (err) {
+          showToast('Đã đổi ảnh chân dung');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('ask-clear-db-btn').addEventListener('click', () => {
+      authorModal.classList.remove('open');
+      confirmModal.classList.add('open');
+    });
+    document.getElementById('confirm-clear-no').addEventListener('click', () => {
+      confirmModal.classList.remove('open');
+    });
+    document.getElementById('confirm-clear-yes').addEventListener('click', async () => {
+      try {
+        await clearAllImagesFromDB();
+        CHAPTERS.forEach((ch) => resetChapterImageUI(ch.id));
+        confirmModal.classList.remove('open');
+        showToast('Đã xóa toàn bộ ảnh trong IndexedDB');
+      } catch (err) {
+        confirmModal.classList.remove('open');
+        showToast('Không thể xóa dữ liệu');
+      }
+    });
+
+    // =====================================================================
+    // 9. PURE WEB AUDIO API PROCEDURAL SOUND SYNTHESIZER
+    // =====================================================================
+    let audioCtx = null;
+    let isSoundOn = false;
+    let masterGain = null;
+    let spaceGain = null;
+    let windGain = null;
+    let trainGain = null;
+    let noiseBuffer = null;
+    let chugTimer = null;
+
+    function createNoise(context) {
+      const len = context.sampleRate * 2;
+      const buf = context.createBuffer(1, len, context.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      return buf;
+    }
+
+    function initAudio() {
+      if (audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      noiseBuffer = createNoise(audioCtx);
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0;
+      masterGain.connect(audioCtx.destination);
+
+      // Space Drone
+      spaceGain = audioCtx.createGain();
+      spaceGain.gain.value = (document.getElementById('vol-space').value / 100) * 0.25;
+      const droneFilter = audioCtx.createBiquadFilter();
+      droneFilter.type = 'lowpass';
+      droneFilter.frequency.value = 240;
+
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = 'sine';
+      osc1.frequency.value = 55;
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = 'triangle';
+      osc2.frequency.value = 82.41;
+
+      osc1.connect(droneFilter);
+      osc2.connect(droneFilter);
+      droneFilter.connect(spaceGain);
+      spaceGain.connect(masterGain);
+      osc1.start();
+      osc2.start();
+
+      // Cosmic Wind
+      windGain = audioCtx.createGain();
+      windGain.gain.value = (document.getElementById('vol-wind').value / 100) * 0.18;
+      const windSrc = audioCtx.createBufferSource();
+      windSrc.buffer = noiseBuffer;
+      windSrc.loop = true;
+
+      const windFilter = audioCtx.createBiquadFilter();
+      windFilter.type = 'bandpass';
+      windFilter.frequency.value = 360;
+      windFilter.Q.value = 3.0;
+
+      const windLfo = audioCtx.createOscillator();
+      windLfo.frequency.value = 0.12;
+      const windLfoGain = audioCtx.createGain();
+      windLfoGain.gain.value = 160;
+      windLfo.connect(windLfoGain);
+      windLfoGain.connect(windFilter.frequency);
+
+      windSrc.connect(windFilter);
+      windFilter.connect(windGain);
+      windGain.connect(masterGain);
+      windSrc.start();
+      windLfo.start();
+
+      // Train Chug
+      trainGain = audioCtx.createGain();
+      trainGain.gain.value = (document.getElementById('vol-train').value / 100) * 0.42;
+      trainGain.connect(masterGain);
+
+      restartChugInterval();
+    }
+
+    let chugStep = 0;
+    function restartChugInterval() {
+      if (chugTimer) clearInterval(chugTimer);
+      if (!audioCtx) return;
+      const intervalMs = Math.max(115, Math.round(230 / scrollSpeed));
+      chugTimer = setInterval(() => {
+        if (!isSoundOn || !audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        const src = audioCtx.createBufferSource();
+        src.buffer = noiseBuffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = chugStep % 4 === 0 ? 500 : 320;
+
+        const env = audioCtx.createGain();
+        const peak = chugStep % 4 === 0 ? 0.52 : 0.28;
+        env.gain.setValueAtTime(0.001, now);
+        env.gain.exponentialRampToValueAtTime(peak, now + 0.025);
+        env.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+        src.connect(filter);
+        filter.connect(env);
+        env.connect(trainGain);
+        src.start(now, Math.random() * 0.5, 0.18);
+        chugStep++;
+      }, intervalMs);
+    }
+
+    function playWhistle() {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const wGain = audioCtx.createGain();
+      wGain.gain.setValueAtTime(0.001, now);
+      wGain.gain.linearRampToValueAtTime(0.22, now + 0.15);
+      wGain.gain.setValueAtTime(0.2, now + 1.0);
+      wGain.gain.exponentialRampToValueAtTime(0.001, now + 1.7);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 1100;
+      wGain.connect(filter);
+      filter.connect(audioCtx.destination);
+
+      [293.66, 369.99].forEach((freq) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.96, now + 1.65);
+        osc.connect(wGain);
+        osc.start(now);
+        osc.stop(now + 1.75);
+      });
+      showToast('🎺 Tu... tu... Còi tàu thiên hà!');
+    }
+
+    function toggleSound() {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      isSoundOn = !isSoundOn;
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.linearRampToValueAtTime(isSoundOn ? 1.0 : 0.0, now + 0.35);
+      document.getElementById('btn-mute').textContent = isSoundOn ? '🔊' : '🔇';
+      showToast(isSoundOn ? 'Đã bật âm thanh vũ trụ & tàu lửa' : 'Đã tắt âm thanh');
+    }
+
+    document.getElementById('btn-mute').addEventListener('click', toggleSound);
+    document.getElementById('hero-audio-btn').addEventListener('click', () => {
+      if (!isSoundOn) toggleSound();
+      document.getElementById('mixer-panel').classList.add('open');
+    });
+    document.getElementById('whistle-btn').addEventListener('click', playWhistle);
+
+    const mixerPanel = document.getElementById('mixer-panel');
+    document.getElementById('btn-mixer').addEventListener('click', () => mixerPanel.classList.toggle('open'));
+    document.getElementById('close-mixer-btn').addEventListener('click', () => mixerPanel.classList.remove('open'));
+
+    document.getElementById('vol-space').addEventListener('input', (e) => {
+      document.getElementById('val-space').textContent = `${e.target.value}%`;
+      if (spaceGain) spaceGain.gain.value = (e.target.value / 100) * 0.25;
+    });
+    document.getElementById('vol-wind').addEventListener('input', (e) => {
+      document.getElementById('val-wind').textContent = `${e.target.value}%`;
+      if (windGain) windGain.gain.value = (e.target.value / 100) * 0.18;
+    });
+    document.getElementById('vol-train').addEventListener('input', (e) => {
+      document.getElementById('val-train').textContent = `${e.target.value}%`;
+      if (trainGain) trainGain.gain.value = (e.target.value / 100) * 0.42;
+    });
+  </script>
+</body>
+</html>
